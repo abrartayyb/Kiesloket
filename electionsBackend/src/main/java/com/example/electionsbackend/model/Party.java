@@ -9,8 +9,14 @@ public class Party {
     @Id
     @GeneratedValue(strategy= GenerationType.AUTO)
     private int partyId;
+
+    @Column(name = "party_name", nullable = false, unique = true, length = 50)
     private String name;
+
+    @Column(name = "party_discription", nullable = false, length = 300)
     private String discription;
+
+    @Column(name = "party_logo", unique = true)
     private String logo;
 
 
