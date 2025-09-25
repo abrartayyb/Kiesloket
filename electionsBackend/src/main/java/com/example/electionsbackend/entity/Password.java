@@ -6,13 +6,8 @@ import java.util.Date;
 
 @Entity(name = "password")
 public class Password {
-    // Separate primary key
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "password_id")
-    private Long passwordId;
-
     // FK userID
+    @Id
     @Column(name = "user_email", nullable = false, unique = true)
     private String userEmail;
 
@@ -29,4 +24,37 @@ public class Password {
 
     @Column(name = "expiresAt", nullable = false)
     private Date expiresAt;
+
+    public Password() {
+    }
+
+    public Password(String userEmail, String password, Date expiresAt) {
+        this.userEmail = userEmail;
+        this.password = password;
+        this.expiresAt = expiresAt;
+    }
+
+    public String getUserEmail() {
+        return userEmail;
+    }
+
+    public void setUserEmail(String userEmail) {
+        this.userEmail = userEmail;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public Date getExpiresAt() {
+        return expiresAt;
+    }
+
+    public void setExpiresAt(Date expiresAt) {
+        this.expiresAt = expiresAt;
+    }
 }
