@@ -16,15 +16,19 @@ public class Party {
     @Column(name = "party_discription", nullable = false, length = 300)
     private String discription;
 
-    @Column(name = "party_logo", unique = true)
+    @Column(name = "logo_url", unique = true)
     private String logo;
 
 
-
-    public Party() {
+    public Party(String name, String discription, String logo) {
         this.partyId = partyId;
         this.name = name;
         this.discription = discription;
         this.logo = logo;
     }
+
+public Party() {
+}
+
+
 }
