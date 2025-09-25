@@ -7,11 +7,13 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
-
-    <h1>
-      You’ve successfully created a start for the forum overview page
-    </h1>
+  <div id="content">
+    <div id="posts">
+      <h2>The box in which content will be shown.</h2>
+    </div>
+    <h3>
+      A post ___
+    </h3>
   </div>
 </template>
 
