@@ -11,7 +11,7 @@ public class Party {
     @Id
 //    @GeneratedValue(strategy= GenerationType.AUTO)
     @Column(name = "idParty", nullable = false, unique = true)
-    private String party;
+    private int party;
 
     @Column(name = "name", nullable = false, unique = true, length = 50)
     private String name;
@@ -33,7 +33,7 @@ public class Party {
 
 
 
-    public Party(String Party, String name, String discription, String logo, int leader,  Date activeSince, Date activeUntil ) {
+    public Party(int Party, String name, String discription, String logo, int leader,  Date activeSince, Date activeUntil ) {
         this.party = party;
         this.name = name;
         this.discription = discription;
@@ -46,11 +46,11 @@ public class Party {
 public Party() {
 }
 
-public String getParty() {
+public int getParty() {
         return party;
 }
 
-public void setParty(String party) {
+public void setParty(int party) {
         this.party = party;
 }
 
@@ -101,6 +101,7 @@ public Date getActiveUntil() {
 public void setActiveUntil(Date activeUntil) {
         this.activeUntil = activeUntil;
 }
+
 
 }
 
