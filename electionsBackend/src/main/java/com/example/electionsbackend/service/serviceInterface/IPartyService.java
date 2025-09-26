@@ -5,11 +5,13 @@ import com.example.electionsbackend.model.Party;
 import java.util.List;
 import java.util.Optional;
 
-public interface IPartyServiceInterface {
+public interface IPartyService {
 
+    public Party saveParty(Party party);
     List<Party> getLatestParties();
-    Optional<Party> getPartyById(String id);
+    Party getPartyById(int id);
     public void updateParty(Party party);
+
 
 
 }
