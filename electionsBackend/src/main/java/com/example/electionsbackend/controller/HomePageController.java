@@ -3,13 +3,14 @@ package com.example.electionsbackend.controller;
 
 import com.example.electionsbackend.model.Party;
 import com.example.electionsbackend.service.serviceInterface.IPartyService;
+import org.hibernate.metamodel.model.domain.AbstractIdentifiableType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/party")
@@ -30,7 +31,6 @@ public class HomePageController {
      * @ModelAttribute is an annotation that binds a method parameter or method
      return value to a named model attribute, and then it exposes it to a web view
      */
-
     @PostMapping("/save")
     public String saveParty(
             @ModelAttribute Party party,
@@ -41,6 +41,28 @@ public class HomePageController {
         return "homePage";
     }
 
+    @GetMapping("/getLatestParties")
+    public String getLatestParties (
+    ) {
+        List<Party> parties= service.getLatestParties();
+                return "latestParties";
+    }
+
+
+    /*
+    * ref: https://www.baeldung.com/spring-mvc-and-the-modelattribute-annotation
+     */
+    @PostMapping("/update")
+    public String updateParty(
+
+            @ModelAttribute Party party,
+            RedirectAttributes redirectAttributes
+    ) {
+        service.updateParty(party);
+        int id = service.getPartyById( party.getParty()).getParty();
+        redirectAttributes.addAttribute("id", id);
+        return "redirect:/party/getLatestParties";
+    }
 
 
 
