@@ -38,7 +38,7 @@
 @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
 
 .hero {
-  background:#66bb8a; color:white; border-radius:16px;
+  background:dodgerblue; color:white; border-radius:16px;
   padding: 2rem; box-shadow: 0 8px 24px rgba(0,0,0,.08);
 }
 .hero h1 { line-height:1.2; margin:0 0 .5rem; font-size: clamp(28px, 4vw, 44px); }
@@ -46,7 +46,7 @@
 
 .links { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.5rem; }
 .btn {
-  background: white; color:#2c3e50; text-decoration:none; font-weight:600;
+  background: white; color:dodgerblue; text-decoration:none; font-weight:600;
   padding:.5rem .9rem; border-radius:999px; border:1px solid rgba(0,0,0,.06);
 }
 .btn:hover { transform: translateY(-1px); }
