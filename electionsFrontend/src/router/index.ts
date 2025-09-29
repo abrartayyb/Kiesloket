@@ -10,8 +10,8 @@ import { h } from 'vue'
 
 const routes = [
   { path: '/', name: 'home', component: HomeView },
-  { path: '/about', name: 'about', component: Simple('About') },
-  { path: '/contact', name: 'contact', component: Simple('Contact') },
+  { path: '/about', name: 'about', component: Simple('Profiel') },
+
 ]
 
 export default createRouter({
