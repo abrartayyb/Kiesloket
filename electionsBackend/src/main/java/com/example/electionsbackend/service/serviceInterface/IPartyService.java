@@ -11,6 +11,7 @@ public interface IPartyService {
     List<Party> getLatestParties();
     Party getPartyById(int id);
     public void updateParty(Party party);
+    public void deleteParty(int id);
 
 
 

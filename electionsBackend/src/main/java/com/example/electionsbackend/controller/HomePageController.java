@@ -12,6 +12,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
+import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
+
 @Controller
 @RequestMapping("/party")
 public class HomePageController {
@@ -56,12 +58,29 @@ public class HomePageController {
     public String updateParty(
 
             @ModelAttribute Party party,
-            RedirectAttributes redirectAttributes
+           RedirectAttributes redirectAttributes
     ) {
         service.updateParty(party);
         int id = service.getPartyById( party.getParty()).getParty();
         redirectAttributes.addAttribute("id", id);
         return "redirect:/party/getLatestParties";
+    }
+
+    @GetMapping("/delete")
+    public String deleteParty(
+            @RequestParam Integer partyId,
+            RedirectAttributes  redirectAttributes
+    ) {
+        try {
+            service.deleteParty(partyId);
+
+            redirectAttributes.addAttribute("message", "party with id: '" + id + "'");
+        } catch (Exception ex) {
+            redirectAttributes.addAttribute("message", ex.getMessage());
+        }
+        return "redirect:/party/getLatestParties";
+    }
+
     }
 
 
@@ -72,4 +91,5 @@ public class HomePageController {
 
 
 
-}
+
+

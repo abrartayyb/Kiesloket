@@ -47,6 +47,11 @@ public class PartyServiceImpl implements IPartyService {
         partyRepository.save(party);
     }
 
+    @Override
+    public void deleteParty(int id) {
+        partyRepository.delete(getPartyById(id));
+    }
+
 }
 
 
