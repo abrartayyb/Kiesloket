@@ -14,6 +14,7 @@
         <RouterLink to="/partijen" class="btn">Partijen</RouterLink>
         <RouterLink to="/forum" class="btn">Forum</RouterLink>
         <RouterLink to="/keuzehelper" class="btn">Keuzehelper</RouterLink>
+        <RouterLink to="/form-container" class="btn">Posten</RouterLink>
       </div>
     </div>
 
