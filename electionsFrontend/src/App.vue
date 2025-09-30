@@ -5,9 +5,9 @@ import { RouterLink, RouterView } from 'vue-router'
 <template>
   <div class="page">
     <header class="site-header">
-      <img src="@/assets/Kiesloket.logo.png" alt="Logo" class="logo"/>
       <nav class="nav">
-        <RouterLink to="/">Home</RouterLink>
+        <RouterLink to="/" class="logo-link"><img src="@/assets/Kiesloket.logo.png" alt="Logo" class="logo"/> </RouterLink>
+
         <RouterLink to="/about">Profiel</RouterLink>
         <input type="text" placeholder="Zoeken..."/>
       </nav>
@@ -37,5 +37,5 @@ import { RouterLink, RouterView } from 'vue-router'
 
 .site-footer { border-top:1px solid #e9ecef; padding: 1rem 1.25rem; text-align:center; }
 
-.logo {max-width: 110px; margin: 0 auto; padding: 2rem 1.25rem; }
+.logo {max-width: 110px; margin: auto; padding: 2rem 1.25rem; position: absolute; left: 0; top: 0; bottom: 745px; }
 </style>
