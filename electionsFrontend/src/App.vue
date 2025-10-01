@@ -1,42 +1,72 @@
 <script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
+import { RouterView } from 'vue-router'
 </script>
 
 <template>
-  <div class="page">
-    <header class="site-header">
 
-      <nav class="nav">
-        <RouterLink to="/" class="logo-link"><img src="@/assets/Kiesloket.logo.png" alt="Logo" class="logo"/> </RouterLink>
-
-        <RouterLink to="/about">Profiel</RouterLink>
-        <input type="text" placeholder="Zoeken..."/>
-      </nav>
-    </header>
-
-    <main class="container">
-      <RouterView />
-    </main>
-
-    <footer class="site-footer">
-      <p>© 2025 Onze Kies Loket website</p>
-    </footer>
-  </div>
+  <RouterView />
 </template>
 
 <style scoped>
-.page { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; }
-.site-header {
-  display:flex; align-items:center; justify-content:space-between;
-  padding: 1rem 1.25rem; border-bottom: 1px solid #e9ecef;
+header {
+  line-height: 1.5;
+  max-height: 100vh;
 }
-.brand { font-weight:700; text-decoration:none; }
-.nav { display:flex; gap:.75rem; margin-left: 800px }
-.nav a { text-decoration:none; opacity:.9; }
 
-.container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem; }
+.logo {
+  display: block;
+  margin: 0 auto 2rem;
+}
 
-.site-footer { border-top:1px solid #e9ecef; padding: 1rem 1.25rem; text-align:center; }
+nav {
+  width: 100%;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 2rem;
+}
 
-.logo {max-width: 110px; margin: auto; padding: 2rem 1.25rem; position: absolute; left: 0; top: 0; bottom: 745px; }
+nav a.router-link-exact-active {
+  color: var(--color-text);
+}
+
+nav a.router-link-exact-active:hover {
+  background-color: transparent;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0 1rem;
+  border-left: 1px solid var(--color-border);
+}
+
+nav a:first-of-type {
+  border: 0;
+}
+
+@media (min-width: 1024px) {
+  header {
+    display: flex;
+    place-items: center;
+    padding-right: calc(var(--section-gap) / 2);
+  }
+
+  .logo {
+    margin: 0 2rem 0 0;
+  }
+
+  header .wrapper {
+    display: flex;
+    place-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  nav {
+    text-align: left;
+    margin-left: -1rem;
+    font-size: 1rem;
+
+    padding: 1rem 0;
+    margin-top: 1rem;
+  }
+}
 </style>
