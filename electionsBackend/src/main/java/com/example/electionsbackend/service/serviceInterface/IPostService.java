@@ -5,7 +5,7 @@ import com.example.electionsbackend.model.Post;
 public interface IPostService {
     public Post savePost(Post post);
     public List <Post> getAllPosts();
-    public Post getPostById();
-    public Post deletePostById();
-    public Post updatePostById();
+    public Post getPostById(int id);
+    public Post deletePostById(int id);
+    public Post updatePostById(int id, Post post);
 }

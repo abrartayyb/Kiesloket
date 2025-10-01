@@ -14,7 +14,7 @@ import java.util.Date;
 public class Post {
     @Id
     @Column (name = "idPost", nullable = false, unique = true)
-    private int post;
+    private int postId;
 
     @Column (name = "title", nullable = false, length = 60)
     private String title;
@@ -29,8 +29,8 @@ public class Post {
     private String publishedBy;
 
 
-public Post(int post, String title, String content, Date publishingDate, String publishedBy) {
-    this.post = post;
+public Post(int postId, String title, String content, Date publishingDate, String publishedBy) {
+    this.postId = postId;
     this.title = title;
     this.content = content;
     this.publishingDate = publishingDate;
@@ -39,11 +39,11 @@ public Post(int post, String title, String content, Date publishingDate, String 
 public Post(){
 
 }
-public int getPost() {
-    return post;
+public int getPostId() {
+    return postId;
 }
-public void setPost(int post) {
-    this.post = post;
+public void setPostId(int post) {
+    this.postId = post;
 }
 
 public String getTitle() {
