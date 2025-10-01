@@ -1,0 +1,35 @@
+[
+  {
+    "naam": "Partij A",
+    "logo": "/logos/partij-a.png",
+    "lijsttrekker": "Jan Jansen",
+    "info": "Partij A zet zich in voor economische groei en lagere belastingen.",
+    "standpunten": [
+      "Lagere inkomstenbelasting",
+      "Meer investeren in infrastructuur",
+      "Stimuleren van ondernemerschap"
+    ]
+  },
+  {
+    "naam": "Partij B",
+    "logo": "/logos/partij-b.png",
+    "lijsttrekker": "Maria de Vries",
+    "info": "Partij B focust op duurzaamheid en sociale gelijkheid.",
+    "standpunten": [
+      "Investeren in groene energie",
+      "Betaalbare zorg voor iedereen",
+      "Sterkere positie voor onderwijs"
+    ]
+  },
+  {
+    "naam": "Partij van de Arbeid (PvdA)",
+    "logo": "PvdA-roos-rood.png",
+    "lijsttrekker": "Ahmed El Idrissi",
+    "info": "Een nieuwe partij die sterk inzet op klimaat en innovatie.",
+    "standpunten": [
+      "CO₂-neutrale economie in 2040",
+      "Gratis OV voor studenten en ouderen",
+      "Meer steun voor technologische innovatie"
+    ]
+  }
+]
