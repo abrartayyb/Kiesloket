@@ -1,13 +1,13 @@
 package nl.hva.ict.sm3.backend.model;
 
 public class Party {
-    private int id;
+    private int partyId;
     private String name;
     private String discription;
     private String partyLeader;
 
-    public Party(int id, String name,  String discription, String partyLeader) {
-        this.id = id;
+    public Party(int partyId, String name,  String discription, String partyLeader) {
+        this.partyId = partyId;
         this.name = name;
         this.discription = discription;
         this.partyLeader = partyLeader;
@@ -16,8 +16,8 @@ public class Party {
     public Party(String registerdAppelation) {
     }
 
-    public int getId() {
-        return id;
+    public int getPartyId() {
+        return partyId;
     }
 
     public String getName() {

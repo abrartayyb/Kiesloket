@@ -30,8 +30,11 @@ public class DutchDefinitionTransformer implements DefinitionTransformer {
 
     @Override
     public void registerParty(Map<String, String> electionData) {
-        Party party = new Party(electionData.get("RegisterdAppelation"));
-        election.getParties().add(party);
+
+//        Party party = new Party(electionData.get("RegisterdAppelation"));
+//        election.getParties().add(party);
+        String partyName = electionData.get("PARTY_NAME");
+        String PartyId = electionData.get("PARTY_ID");
 
 //        System.out.println("Party: " + electionData);
     }
