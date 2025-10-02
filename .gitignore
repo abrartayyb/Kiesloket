@@ -48,3 +48,6 @@ Thumbs.db
 
 # MS-office files
 ~$*.*
+
+### Dataset ##
+**/Dataset1/
