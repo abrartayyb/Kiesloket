@@ -49,5 +49,7 @@ Thumbs.db
 # MS-office files
 ~$*.*
 
-# Data Set file
-**/XMLParser/main/resources/TK2023/
+### Dataset ##
+**/Dataset1/
+**/Opmerkingen bestanden.txt/
+**/DataSet/
