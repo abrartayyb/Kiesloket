@@ -48,3 +48,6 @@ Thumbs.db
 
 # MS-office files
 ~$*.*
+
+# Data Set file
+**/Verkiezingsuitslag Tweede Kamer 2023 (Deel 1) (1)/
