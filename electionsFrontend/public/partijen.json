@@ -1,35 +1,167 @@
 [
   {
-    "naam": "Partij A",
-    "logo": "/logos/partij-a.png",
-    "lijsttrekker": "Jan Jansen",
+    "name": "Volkspartij voor Vrijheid en Democratie",
+    "logo": "vvd_standaard_1080x1080_rond.png",
+    "factionleader": "Dilan Yeşilgöz-Zegerius",
     "info": "Partij A zet zich in voor economische groei en lagere belastingen.",
-    "standpunten": [
+    "opinion": [
       "Lagere inkomstenbelasting",
       "Meer investeren in infrastructuur",
       "Stimuleren van ondernemerschap"
     ]
   },
   {
-    "naam": "Partij B",
-    "logo": "/logos/partij-b.png",
-    "lijsttrekker": "Maria de Vries",
+    "name": "Partij voor de Vrijheid",
+    "logo": "Logo PVV_tcm181-113708.jpg",
+    "factionleader": "Geert Wilders",
     "info": "Partij B focust op duurzaamheid en sociale gelijkheid.",
-    "standpunten": [
+    "opinion": [
       "Investeren in groene energie",
       "Betaalbare zorg voor iedereen",
       "Sterkere positie voor onderwijs"
     ]
   },
   {
-    "naam": "Partij van de Arbeid (PvdA)",
-    "logo": "PvdA-roos-rood.png",
-    "lijsttrekker": "Ahmed El Idrissi",
+    "name": "GroenLinks-PvdA",
+    "logo": "GroenLinksPvdA (2023).png",
+    "factionleader": "Frans Timmermans",
     "info": "Een nieuwe partij die sterk inzet op klimaat en innovatie.",
-    "standpunten": [
+    "opinion": [
       "CO₂-neutrale economie in 2040",
       "Gratis OV voor studenten en ouderen",
       "Meer steun voor technologische innovatie"
+    ]
+  },
+  {
+    "name": "Nieuw Sociaal Contract",
+    "logo": "NSC_partijlogo.svg_.png",
+    "factionleader": "Eddy van Hijum",
+    "info": "Partij B focust op duurzaamheid en sociale gelijkheid.",
+    "opinion": [
+      "Investeren in groene energie",
+      "Betaalbare zorg voor iedereen",
+      "Sterkere positie voor onderwijs"
+    ]
+  },
+  {
+    "name": "Democraten 66",
+    "logo": "D66_CMYK.png",
+    "factionleader": "Rob Jetten",
+    "info": "Partij B focust op duurzaamheid en sociale gelijkheid.",
+    "opinion": [
+      "Investeren in groene energie",
+      "Betaalbare zorg voor iedereen",
+      "Sterkere positie voor onderwijs"
+    ]
+  },
+  {
+    "name": "BoerBurgerBeweging",
+    "logo": "Logo_BBB_GROEN.png",
+    "factionleader": "Caroline van der Plas",
+    "info": "Partij B focust op duurzaamheid en sociale gelijkheid.",
+    "opinion": [
+      "Investeren in groene energie",
+      "Betaalbare zorg voor iedereen",
+      "Sterkere positie voor onderwijs"
+    ]
+  },
+  {
+    "name": "Christen-Democratisch Appèl",
+    "logo": "logo_cda.jpg",
+    "factionleader": "Henri Bontenbal",
+    "info": "Partij B focust op duurzaamheid en sociale gelijkheid.",
+    "opinion": [
+      "Investeren in groene energie",
+      "Betaalbare zorg voor iedereen",
+      "Sterkere positie voor onderwijs"
+    ]
+  },
+  {
+    "name": "Socialistische Partij",
+    "logo": "logo_sp.png",
+    "factionleader": "Jimmy Dijk",
+    "info": "Partij B focust op duurzaamheid en sociale gelijkheid.",
+    "opinion": [
+      "Investeren in groene energie",
+      "Betaalbare zorg voor iedereen",
+      "Sterkere positie voor onderwijs"
+    ]
+  },
+  {
+    "name": "DENK",
+    "logo": "denk-tk.jpg",
+    "factionleader": "Stephan van Baarle",
+    "info": "Partij B focust op duurzaamheid en sociale gelijkheid.",
+    "opinion": [
+      "Investeren in groene energie",
+      "Betaalbare zorg voor iedereen",
+      "Sterkere positie voor onderwijs"
+    ]
+  },
+  {
+    "name": "Partij voor de Dieren",
+    "logo": "partij_voor_de_dieren.jpg",
+    "factionleader": "Esther Ouwehand",
+    "info": "Partij B focust op duurzaamheid en sociale gelijkheid.",
+    "opinion": [
+      "Investeren in groene energie",
+      "Betaalbare zorg voor iedereen",
+      "Sterkere positie voor onderwijs"
+    ]
+  },
+  {
+    "name": "Forum voor Democratie",
+    "logo": "forum_v_democratie.jpg",
+    "factionleader": "Lidewij de Vos",
+    "info": "Partij B focust op duurzaamheid en sociale gelijkheid.",
+    "opinion": [
+      "Investeren in groene energie",
+      "Betaalbare zorg voor iedereen",
+      "Sterkere positie voor onderwijs"
+    ]
+  },
+  {
+    "name": "Staatkundig Gereformeerde Partij",
+    "logo": "logo_sgp_2016.jpg",
+    "factionleader": "Chris Stoffer",
+    "info": "Partij B focust op duurzaamheid en sociale gelijkheid.",
+    "opinion": [
+      "Investeren in groene energie",
+      "Betaalbare zorg voor iedereen",
+      "Sterkere positie voor onderwijs"
+    ]
+  },
+  {
+    "name": "ChristenUnie",
+    "logo": "logo_christenunie_tcm181-104419.gif",
+    "factionleader": "Mirjam Bikker",
+    "info": "Partij B focust op duurzaamheid en sociale gelijkheid.",
+    "opinion": [
+      "Investeren in groene energie",
+      "Betaalbare zorg voor iedereen",
+      "Sterkere positie voor onderwijs"
+    ]
+  },
+  {
+    "name": "Volt",
+    "logo": "volt_logo_max37mm1.jpg",
+    "factionleader": "Laurens Dassen",
+    "info": "Partij B focust op duurzaamheid en sociale gelijkheid.",
+    "opinion": [
+      "Investeren in groene energie",
+      "Betaalbare zorg voor iedereen",
+      "Sterkere positie voor onderwijs"
+    ]
+  },
+  {
+    "name": "JA21",
+    "logo": "ja21_logo_rgb.png",
+    "factionleader": "Joost Eerdmans",
+    "info": "Partij B focust op duurzaamheid en sociale gelijkheid.",
+    "opinion": [
+      "Investeren in groene energie",
+      "Betaalbare zorg voor iedereen",
+      "Sterkere positie voor onderwijs"
     ]
   }
 ]
