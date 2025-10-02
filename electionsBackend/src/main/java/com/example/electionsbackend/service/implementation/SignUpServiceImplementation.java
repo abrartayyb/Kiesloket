@@ -2,20 +2,19 @@ package com.example.electionsbackend.service.implementation;
 
 import com.example.electionsbackend.dto.response.SignUpResponseDto;
 import com.example.electionsbackend.dto.request.SignUpRequestDto;
-import com.example.electionsbackend.entity.Password;
-import com.example.electionsbackend.entity.User;
-import com.example.electionsbackend.entity.UserType;
+import com.example.electionsbackend.model.Password;
+import com.example.electionsbackend.model.User;
+import com.example.electionsbackend.model.UserType;
 import com.example.electionsbackend.repository.PasswordRepository;
 import com.example.electionsbackend.repository.UserRepository;
 
 import com.example.electionsbackend.service.serviceInterface.SignUpServiceInterface;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.util.Date;
 
 /**
  * Service implementation for the signup page.
@@ -27,10 +26,8 @@ import java.time.ZoneId;
 @Service
 public class SignUpServiceImplementation implements SignUpServiceInterface {
 
-    private SignUpRequestDto signUpRequestDto;
     private final UserRepository userRepository;
     private final PasswordRepository passwordRepository;
-    private SignUpResponseDto signUpResponseDto;
 
     public SignUpServiceImplementation(UserRepository userRepository, PasswordRepository passwordRepository) {
         this.userRepository = userRepository;
@@ -43,7 +40,6 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
      * - returns if all inputs are okay
      * - returns a specific error based on the input(s) that need changes
      */
-    @Transactional
     @Override
     public SignUpResponseDto signUp(SignUpRequestDto signUpRequestDto) {
         SignUpResponseDto signUpResponseDto = new SignUpResponseDto();
@@ -99,7 +95,14 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
             return false;
         }
 
-        if (!checkPassword(signUpRequestDto)) {
+        if (!checkDateOfBirth(signUpRequestDto)) {
+            signUpResponseDto.setReturnMessage(
+                    "Please choose a date of birth that follows these requirements: the selected date cannot be in the future or more than 115 years in the past.");
+            signUpResponseDto.setSuccess(false);
+            return false;
+        }
+
+        if (!checkPassword(signUpRequestDto, signUpResponseDto)) {
             signUpResponseDto.setSuccess(false);
             return false;
         }
@@ -126,13 +129,8 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
             User savedUser = userRepository.save(user);
 
             // Create password for the user
-            if (!createPassword(savedUser, signUpRequestDto.getPlainTextPassword(), signUpResponseDto)) {
-                // If password creation fails, the created user is deleted
-                // This is handled by the @Transactional
-                return false;
-            }
-
-            return true;
+            // If password creation fails, the created user should be deleted
+            return createPassword(savedUser, signUpRequestDto.getPlainTextPassword(), signUpResponseDto);
 
         } catch (Exception e) {
             signUpResponseDto.setReturnMessage("Something went wrong during user creation. Please try again.");
@@ -145,7 +143,7 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
         try {
             // Create and populate password
             Password password = new Password();
-            password.setUserEmail(signUpRequestDto.getEmail());
+            password.setUserEmail(user.getEmail());
             password.setPassword(hashPassword(plainTextPassword));
             password.setExpiresAt(generateExpiryDate());
 
@@ -165,16 +163,18 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
      * Checks for empty value: null
      * Checks for empty / just whitespace
      * <p>
-     * Note to self: trm removes spaces, is empty checks if results of that are empty.
+     * Note to self: trm removes spaces, is empty checks if results of that are
+     * empty.
      *
-     * @param signUpRequest
-     * @return boolean -- true if there are empty fields, false if everything is properly filled out.
+     * @return boolean -- true if there are empty fields, false if everything is
+     * properly filled out.
      */
     private boolean requestContainsEmptyFieldsCheck(SignUpRequestDto signUpRequest) {
         return signUpRequest.getEmail() == null || signUpRequest.getEmail().trim().isEmpty() ||
                 signUpRequest.getUsername() == null || signUpRequest.getUsername().trim().isEmpty() ||
                 signUpRequest.getPlainTextPassword() == null || signUpRequest.getPlainTextPassword().trim().isEmpty() ||
-                signUpRequest.getPlainTextPasswordRepeat() == null || signUpRequest.getPlainTextPasswordRepeat().trim().isEmpty();
+                signUpRequest.getPlainTextPasswordRepeat() == null
+                || signUpRequest.getPlainTextPasswordRepeat().trim().isEmpty();
     }
 
     /**
@@ -183,7 +183,7 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
      * - email exists in database already
      */
     private boolean checkEmailRegex(String email) {
-        return false;
+        return email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
     }
 
     private boolean checkEmailExistence(String email) {
@@ -201,39 +201,45 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
      * Check if password is up to required standards
      * -- if double input for password/password check, check if passwords match
      */
-    private boolean checkPassword(SignUpRequestDto signUpRequestDto) {
+    private boolean checkPassword(SignUpRequestDto signUpRequestDto, SignUpResponseDto signUpResponseDto) {
         String plainTextPassword = signUpRequestDto.getPlainTextPassword();
         String plainTextPasswordRepeat = signUpRequestDto.getPlainTextPasswordRepeat();
 
         // check if fields match
         if (!plainTextPassword.equals(plainTextPasswordRepeat)) {
             signUpResponseDto.setReturnMessage("Password inputs do not match.");
+            signUpResponseDto.setSuccess(false);
             return false;
         }
 
         // Check password requirements
         if (plainTextPassword.length() < 8) {
             signUpResponseDto.setReturnMessage("Password must be at least 8 characters long.");
+            signUpResponseDto.setSuccess(false);
             return false;
         }
 
         if (!plainTextPassword.matches(".*[A-Z].*")) {
             signUpResponseDto.setReturnMessage("Password must contain at least one uppercase letter.");
+            signUpResponseDto.setSuccess(false);
             return false;
         }
 
         if (!plainTextPassword.matches(".*[a-z].*")) {
             signUpResponseDto.setReturnMessage("Password must contain at least one lowercase letter.");
+            signUpResponseDto.setSuccess(false);
             return false;
         }
 
         if (!plainTextPassword.matches(".*\\d.*")) {
             signUpResponseDto.setReturnMessage("Password must contain at least one number.");
+            signUpResponseDto.setSuccess(false);
             return false;
         }
 
-        if (!plainTextPassword.matches(".*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?].*")) {
+        if (!plainTextPassword.matches(".*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>/?].*")) {
             signUpResponseDto.setReturnMessage("Password must contain at least one special character.");
+            signUpResponseDto.setSuccess(false);
             return false;
         }
 
@@ -244,28 +250,48 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
     /**
      * Check if date of birth is realistic:
      * - Can't be date in future
-     * - Can't be more than a certain amount of years in the past? // TODO discuss with team
+     * - Can't be more than a certain amount of years (115) in the past (maxDate)
      */
-    private boolean checkDateOfBirth() {
-        return false;
+    private boolean checkDateOfBirth(SignUpRequestDto signUpRequestDto) {
+        LocalDate currentDate = LocalDate.now();
+
+        // Calculate max past date (115 years ago)
+        LocalDate maxPastDate = currentDate.minusYears(115);
+
+        // Convert sql.Date to LocalDate for comparison
+        java.sql.Date sqlDateOfBirth = signUpRequestDto.getDateOfBirth();
+        if (sqlDateOfBirth == null) {
+            return false; // Date of birth is required
+        }
+
+        LocalDate dateOfBirth = sqlDateOfBirth.toLocalDate();
+
+        // Check if date is in the future or too far in the past
+        return !dateOfBirth.isAfter(currentDate) && !dateOfBirth.isBefore(maxPastDate);
     }
 
     /**
-     * Hash password, crated using Argon
-     * <p>
-     * TODO // fix
+     * Hash password using Argon
+     * Note to self: Spring security not allowed.
      */
     private String hashPassword(String plainTextPassword) {
-        String hashedPassword = signUpRequestDto.getPlainTextPassword();
-
-        return hashedPassword;
+        // Use argon2-jvm implementation
+        de.mkammerer.argon2.Argon2 argon2 = de.mkammerer.argon2.Argon2Factory.create();
+        try {
+            // Use default parameters, you can adjust iterations, memory, parallelism as needed
+            return argon2.hash(3, 65536, 1, plainTextPassword);
+        } finally {
+            argon2.wipeArray(plainTextPassword.toCharArray());
+        }
     }
 
     /**
-     * Get current date and add the amount of time before user will need to reset password
+     * Get current date and add the amount of time before user will need to reset
+     * password
      * (create the password expiry time)
      * <p>
-     * Password should expire 90 days from the current date - localized to users timezone
+     * Password should expire 90 days from the current date - localized to users
+     * timezone
      * <p>
      * Makes the Date a sql date as that is what the models expect.
      */
