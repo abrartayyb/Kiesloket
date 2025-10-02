@@ -50,4 +50,4 @@ Thumbs.db
 ~$*.*
 
 # Data Set file
-**/DataSet/
+**/XMLParser/main/resources/TK2023/
