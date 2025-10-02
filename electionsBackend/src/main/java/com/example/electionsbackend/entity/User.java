@@ -2,19 +2,19 @@ package com.example.electionsbackend.entity;
 
 import jakarta.persistence.*;
 
-import java.util.Date;
+import java.sql.Date;
 
-@Entity(name = "user")
+@Entity @Table(name = "user")
 public class User {
     @Id
-    @Column(name = "email", nullable = false, unique = true)
+    @Column(name = "username", nullable = false, unique = true, length = 45)
+    private String userName;
+
+    @Column(name = "email", nullable = false, unique = true, length = 45)
     private String email;
 
     @Column(name = "date_of_birth", nullable = false)
     private Date dateOfBirth;
-
-    @Column(name = "user_name", nullable = false, unique = true, length = 16)
-    private String userName;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "user_type", nullable = false)

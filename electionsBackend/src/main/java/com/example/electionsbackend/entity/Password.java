@@ -2,9 +2,10 @@ package com.example.electionsbackend.entity;
 
 import jakarta.persistence.*;
 
-import java.util.Date;
+import java.sql.Date;
 
-@Entity(name = "password")
+@Entity
+@Table(name = "password")
 public class Password {
     // FK userID
     @Id
@@ -22,7 +23,7 @@ public class Password {
     @Column(name = "password", nullable = false, unique = false)
     private String password;
 
-    @Column(name = "expiresAt", nullable = false)
+    @Column(name = "expires_at", nullable = false)
     private Date expiresAt;
 
     public Password() {

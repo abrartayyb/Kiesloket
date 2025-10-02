@@ -1,6 +1,6 @@
 package com.example.electionsbackend.dto.request;
 
-import java.util.Date;
+import java.sql.Date;
 
 /**
  * SignUpRequest data transfer object for the user
@@ -12,17 +12,13 @@ import java.util.Date;
  * Used to only provide the relevant data to a client, thus making the code more secure.
  */
 
-public class SignUpRequest {
+public class SignUpRequestDto {
     private String email;
+    private String username;
     private Date dateOfBirth;
     private String plainTextPassword;
 
-    // Constructor to initialize the SignUpRequest
-    public SignUpRequest() {
-        this.email = email;
-        this.dateOfBirth = dateOfBirth;
-        this.plainTextPassword = plainTextPassword;
-    }
+    private String plainTextPasswordRepeat;
 
     public String getEmail() {
         return email;
@@ -30,6 +26,14 @@ public class SignUpRequest {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getPlainTextPassword() {
@@ -40,7 +44,15 @@ public class SignUpRequest {
         this.plainTextPassword = plainTextPassword;
     }
 
-    public Date getDateOfBirth() {
+    public String getPlainTextPasswordRepeat() {
+        return plainTextPasswordRepeat;
+    }
+
+    public void setPlainTextPasswordRepeat(String plainTextPasswordRepeat) {
+        this.plainTextPasswordRepeat = plainTextPasswordRepeat;
+    }
+
+    public java.sql.Date getDateOfBirth() {
         return dateOfBirth;
     }
 
