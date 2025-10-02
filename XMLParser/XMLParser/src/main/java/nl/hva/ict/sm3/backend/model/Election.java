@@ -27,6 +27,7 @@ public class Election {
     public Election(String electionId) {
     }
 
+    //test
     @Override
     public String toString() {
         return "You have to create a proper election model yourself!";
