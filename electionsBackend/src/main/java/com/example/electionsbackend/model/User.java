@@ -1,4 +1,4 @@
-package com.example.electionsbackend.entity;
+package com.example.electionsbackend.model;
 
 import jakarta.persistence.*;
 
