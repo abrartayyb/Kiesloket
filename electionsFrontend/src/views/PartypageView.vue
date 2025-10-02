@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import {ref, onMounted, computed} from "vue"
+import { ref, onMounted, computed } from "vue"
 
 interface Party {
   name: string
   logo: string
   factionleader: string
+  factionleaderPicture: string
   info: string
   opinion: string[]
 }
@@ -12,10 +13,19 @@ interface Party {
 const parties = ref<Party[]>([])
 const chosenParties = ref<Party | null>(null)
 
-// computed property voor het logo-pad
+// computed property voor het logo
 const chosenLogo = computed(() => {
   if (!chosenParties.value) return ""
   return new URL(`../assets/${chosenParties.value.logo}`, import.meta.url).href
+})
+
+// computed property voor de lijsttrekkerfoto
+const chosenLeaderPhoto = computed(() => {
+  if (!chosenParties.value) return ""
+  return new URL(
+    `../assets/${chosenParties.value.factionleaderPicture}`,
+    import.meta.url
+  ).href
 })
 
 onMounted(async () => {
@@ -34,6 +44,7 @@ onMounted(async () => {
     <h1>Kies een politieke partij</h1>
 
     <div class="content-grid">
+      <!-- Dropdown -->
       <div class="dropdown-area">
         <label for="partySelect"><strong>Selecteer partij:</strong></label>
         <select id="partySelect" v-model="chosenParties" class="dropdown">
@@ -44,11 +55,21 @@ onMounted(async () => {
         </select>
       </div>
 
+      <!-- Partij kaart -->
       <div v-if="chosenParties" class="partij-card">
-        <img :src="chosenLogo" :alt="chosenParties.name" class="logo"/>
+        <div class="card-header">
+          <img :src="chosenLogo" :alt="chosenParties.name" class="logo" />
+          <img
+            :src="chosenLeaderPhoto"
+            :alt="chosenParties.factionleader"
+            class="leader-photo"
+          />
+        </div>
+
         <h2>{{ chosenParties.name }}</h2>
         <p><strong>Lijsttrekker:</strong> {{ chosenParties.factionleader }}</p>
         <p class="info">{{ chosenParties.info }}</p>
+
         <h3>Standpunten</h3>
         <ul>
           <li v-for="punt in chosenParties.opinion" :key="punt">{{ punt }}</li>
@@ -57,7 +78,6 @@ onMounted(async () => {
     </div>
   </section>
 </template>
-
 
 <style scoped>
 .parties-page {
@@ -76,7 +96,6 @@ h1 {
   grid-template-columns: 1fr 2fr;
   gap: 2rem;
 }
-
 @media (max-width: 900px) {
   .content-grid {
     grid-template-columns: 1fr;
@@ -104,9 +123,21 @@ h1 {
   animation: fadeIn 0.4s ease;
 }
 
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
 .logo {
   max-width: 120px;
-  margin-bottom: 1rem;
+}
+
+.leader-photo {
+  max-width: 120px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 h2 {
