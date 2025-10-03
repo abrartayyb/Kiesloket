@@ -8,17 +8,26 @@ import com.example.electionsbackend.service.serviceInterface.IPostService;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
-@Controller
-@RequestMapping ("/Post")
+@RestController
+@RequestMapping ("/api/posts")
+@CrossOrigin(origins = "http://localhost:5173") // the vue dev server
 public class PostController{
 
 @Autowired
 private IPostService service;
+
+public PostController(IPostService service){
+    this.service=service;
+}
+
+
+@PostMapping
+public Post createPost(@RequestBody Post post){
+    return service.savePost(post);
+}
+
 
 @GetMapping("/")
 public String showPostPage() {
