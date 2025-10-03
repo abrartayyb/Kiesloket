@@ -1,6 +1,7 @@
 package com.example.electionsbackend.controller;
 
 //import ch.qos.logback.core.model.Model;
+import com.example.electionsbackend.dto.request.PostDto;
 import org.springframework.ui.Model;
 
 import com.example.electionsbackend.model.Post;
@@ -24,7 +25,10 @@ public PostController(IPostService service){
 
 
 @PostMapping
-public Post createPost(@RequestBody Post post){
+public Post createPost(@RequestBody PostDto dto){
+    Post post = new Post();
+    post.setTitle(dto.getTitle());
+    post.setContent(dto.getContent());
     return service.savePost(post);
 }
 
