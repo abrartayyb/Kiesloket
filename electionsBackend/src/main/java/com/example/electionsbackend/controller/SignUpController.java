@@ -4,7 +4,6 @@ import com.example.electionsbackend.dto.request.SignUpRequestDto;
 import com.example.electionsbackend.dto.response.SignUpResponseDto;
 import com.example.electionsbackend.service.serviceInterface.SignUpServiceInterface;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -39,17 +38,13 @@ public class SignUpController {
      */
     @PostMapping("/signUp")
     public ResponseEntity<?> signUp(@RequestBody SignUpRequestDto signUpRequestDto) {
-        try {
-            SignUpResponseDto signUpResponseDto = signUpServiceInterface.signUp(signUpRequestDto);
-
-            if (signUpResponseDto.isSuccess()) {
-                return ResponseEntity.status(HttpStatus.OK).body(signUpResponseDto.getReturnMessage());
-            } else {
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(signUpResponseDto.getReturnMessage());
-            }
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("An internal server error occurred during registration");
+        if (!signUpServiceInterface.checkUserInput(signUpRequestDto, signUpResponseDto)) {
+            // specify which field is wrong in accordance to additional service response
+            return ResponseEntity.status(HttpStatusCode.valueOf(400)).body(signUpResponseDto.getReturnMessage());
+        } else if (signUpServiceInterface.createUser(signUpRequestDto, signUpResponseDto)) {
+            return ResponseEntity.status(HttpStatusCode.valueOf(200)).body(signUpResponseDto.getReturnMessage());
+            // Assign user a session token.in response header, navigate to home page.
         }
+        return ResponseEntity.status(HttpStatusCode.valueOf(500)).body(signUpResponseDto.getReturnMessage());
     }
 }
