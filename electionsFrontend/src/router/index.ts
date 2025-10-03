@@ -23,6 +23,12 @@ const router = createRouter({
       name: 'forumOverview',
       component: () =>  import('../views/ForumOverviewView.vue')
 
+    },
+
+    {
+      path: '/posts/:id',
+      name: 'PostDetail',
+      component: () => import('@/views/PostDetailView.vue')
     }
   ],
 })
