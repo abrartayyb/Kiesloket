@@ -25,7 +25,7 @@ public PostController(IPostService service){
 
 
 @PostMapping
-public Post createPost(@RequestBody PostDto dto){
+public Post create(@RequestBody PostDto dto){
     Post post = new Post();
     post.setTitle(dto.getTitle());
     post.setContent(dto.getContent());

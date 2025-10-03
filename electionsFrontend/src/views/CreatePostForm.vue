@@ -1,4 +1,27 @@
 <script setup lang="ts">
+//ref:https://jasonwatmore.com/vue-3-http-post-request-examples?utm_source=chatgpt.com
+import { ref } from 'vue'
+import type {PostCreateDto} from "@/dto/post.dto.ts";
+
+const title = ref('')
+const content = ref('')
+
+// value
+const product = ref<PostCreateDto | null>(null)
+const requestOptions = {
+  method: 'POST',
+  headers:{'content-type': 'application/json'},
+  body: JSON.stringify(<PostCreateDto>{
+    title: 'mijn eerste post',
+    content: 'dit is de inhoud'
+  })
+}
+
+// fetch when the components loades
+fetch('http://localhost:8080/api/posts', requestOptions)
+  .then(response => response.json())
+  .then(data => product.value = data)
+
 
 </script>
 
