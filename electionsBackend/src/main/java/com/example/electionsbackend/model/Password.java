@@ -12,14 +12,10 @@ public class Password {
     @Column(name = "user_email", nullable = false, unique = true)
     private String userEmail;
 
-    // Relationship mapping - one password per user. Password should be updated when changed / reset.
-    @OneToOne
-    @JoinColumn(name = "user_email",
-            referencedColumnName = "email",
-            foreignKey = @ForeignKey(name = "FK_PASSWORD_USER"))
-    private User user;
+    @Column(name = "username", nullable = false, unique = true)
+    private String userName;
 
-    // Hashed password string, includes salt
+    // Hashed password string
     @Column(name = "password", nullable = false, unique = false)
     private String password;
 
@@ -29,8 +25,9 @@ public class Password {
     public Password() {
     }
 
-    public Password(String userEmail, String password, Date expiresAt) {
+    public Password(String userEmail, String userName, String password, Date expiresAt) {
         this.userEmail = userEmail;
+        this.userName = userName;
         this.password = password;
         this.expiresAt = expiresAt;
     }
@@ -41,6 +38,14 @@ public class Password {
 
     public void setUserEmail(String userEmail) {
         this.userEmail = userEmail;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
     }
 
     public String getPassword() {
