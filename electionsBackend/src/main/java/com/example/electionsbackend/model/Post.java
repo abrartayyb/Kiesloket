@@ -1,7 +1,9 @@
 package com.example.electionsbackend.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
 
+import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.Date;
 
@@ -19,20 +21,15 @@ public class Post {
     @Column ( name = "content", nullable = false, length = 120)
     private String content;
 
-    @Column (name = "publishing_date", nullable = false)
-    private LocalDateTime publishingDate;
+    @CreationTimestamp
+    @Column(name = "publishing_date", nullable = false, updatable = false)
+    private Timestamp publishingDate;
 
-    @Column (name ="published_by", nullable = false, length = 45)
+    @Column (name ="published_by", nullable = true, length = 45)
     private String publishedBy;
 
-    @PrePersist
-    void onCreate() {
-        if (publishingDate == null) {
-            publishingDate = java.time.LocalDateTime.now();
-        }
-    }
 
-    public Post(int postId, String title, String content, LocalDateTime publishingDate, String publishedBy) {
+    public Post(int postId, String title, String content, Timestamp publishingDate, String publishedBy) {
     this.postId = postId;
     this.title = title;
     this.content = content;
@@ -62,10 +59,10 @@ public String getContent() {
 public void setContent(String content) {
     this.content = content;
 }
-public LocalDateTime getPublishingDate() {
+public Timestamp getPublishingDate() {
     return publishingDate;
 }
-public void setPublishingDate(LocalDateTime publishingDate) {
+public void setPublishingDate(Timestamp publishingDate) {
     this.publishingDate = publishingDate;
 }
 

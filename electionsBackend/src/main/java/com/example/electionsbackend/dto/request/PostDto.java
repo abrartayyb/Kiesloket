@@ -11,6 +11,10 @@ public class PostDto {
         this.publishedBy = publishedBy;
     }
 
+    public PostDto() {
+
+    }
+
     public String getTitle() {
         return title;
     }
