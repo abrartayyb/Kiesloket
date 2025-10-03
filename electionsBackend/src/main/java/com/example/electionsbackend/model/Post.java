@@ -1,16 +1,15 @@
 package com.example.electionsbackend.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 @Entity
-@Table(name = "Post")
+@Table(name = "post")
 public class Post {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // AUTO_INCREMENT
     @Column(name = "idPost", nullable = false, unique = true)
     private int postId;
 
@@ -20,14 +19,14 @@ public class Post {
     @Column ( name = "content", nullable = false, length = 120)
     private String content;
 
-    @Column (name = "publishingDate", nullable = false)
-    private Date publishingDate;
+    @Column (name = "publishing_date", nullable = false)
+    private LocalDateTime publishingDate;
 
-    @Column (name ="publishedBy", nullable = false)
+    @Column (name ="published_by", nullable = false, length = 45)
     private String publishedBy;
 
 
-public Post(int postId, String title, String content, Date publishingDate, String publishedBy) {
+public Post(int postId, String title, String content, LocalDateTime publishingDate, String publishedBy) {
     this.postId = postId;
     this.title = title;
     this.content = content;
@@ -57,10 +56,10 @@ public String getContent() {
 public void setContent(String content) {
     this.content = content;
 }
-public Date getPublishingDate() {
+public LocalDateTime getPublishingDate() {
     return publishingDate;
 }
-public void setPublishingDate(Date publishingDate) {
+public void setPublishingDate(LocalDateTime publishingDate) {
     this.publishingDate = publishingDate;
 }
 
