@@ -144,6 +144,7 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
             // Create and populate password
             Password password = new Password();
             password.setUserEmail(user.getEmail());
+            password.setUserName(user.getUserName());
             password.setPassword(hashPassword(plainTextPassword));
             password.setExpiresAt(generateExpiryDate());
 
@@ -154,6 +155,7 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
         } catch (Exception e) {
             signUpResponseDto.setReturnMessage("Something went wrong during password creation. Please try again.");
             signUpResponseDto.setSuccess(false);
+            userRepository.delete(user);
             return false;
         }
     }
@@ -275,10 +277,9 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
      * Note to self: Spring security not allowed.
      */
     private String hashPassword(String plainTextPassword) {
-        // Use argon2-jvm implementation
         de.mkammerer.argon2.Argon2 argon2 = de.mkammerer.argon2.Argon2Factory.create();
         try {
-            // Use default parameters, you can adjust iterations, memory, parallelism as needed
+            // Currently uses default parameters
             return argon2.hash(3, 65536, 1, plainTextPassword);
         } finally {
             argon2.wipeArray(plainTextPassword.toCharArray());
