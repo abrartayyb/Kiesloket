@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api")
 public class SignUpController {
     private final SignUpServiceInterface signUpServiceInterface;
-    private SignUpResponseDto signUpResponseDto;
 
     public SignUpController(SignUpServiceInterface signUpServiceInterface) {
         this.signUpServiceInterface = signUpServiceInterface;
@@ -38,13 +37,18 @@ public class SignUpController {
      */
     @PostMapping("/signUp")
     public ResponseEntity<?> signUp(@RequestBody SignUpRequestDto signUpRequestDto) {
-        if (!signUpServiceInterface.checkUserInput(signUpRequestDto, signUpResponseDto)) {
-            // specify which field is wrong in accordance to additional service response
-            return ResponseEntity.status(HttpStatusCode.valueOf(400)).body(signUpResponseDto.getReturnMessage());
-        } else if (signUpServiceInterface.createUser(signUpRequestDto, signUpResponseDto)) {
-            return ResponseEntity.status(HttpStatusCode.valueOf(200)).body(signUpResponseDto.getReturnMessage());
-            // Assign user a session token.in response header, navigate to home page.
+        try {
+            SignUpResponseDto response = signUpServiceInterface.signUp(signUpRequestDto);
+
+            if (response.isSuccess()) {
+                return ResponseEntity.status(HttpStatusCode.valueOf(200)).body(response.getReturnMessage());
+            } else {
+                return ResponseEntity.status(HttpStatusCode.valueOf(400)).body(response.getReturnMessage());
+            }
+        } catch (Exception e) {
+            // Log the exception for debugging purposes
+            // logger.error("Unexpected error during sign up", e);
+            return ResponseEntity.status(HttpStatusCode.valueOf(500)).body("An unexpected server error occurred. Please try again later.");
         }
-        return ResponseEntity.status(HttpStatusCode.valueOf(500)).body(signUpResponseDto.getReturnMessage());
     }
 }
