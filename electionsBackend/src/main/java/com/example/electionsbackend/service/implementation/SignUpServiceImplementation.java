@@ -1,20 +1,18 @@
 package com.example.electionsbackend.service.implementation;
 
-import com.example.electionsbackend.dto.response.SignUpResponseDto;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+import org.springframework.stereotype.Service;
+
 import com.example.electionsbackend.dto.request.SignUpRequestDto;
+import com.example.electionsbackend.dto.response.SignUpResponseDto;
 import com.example.electionsbackend.model.Password;
 import com.example.electionsbackend.model.User;
 import com.example.electionsbackend.model.UserType;
 import com.example.electionsbackend.repository.PasswordRepository;
 import com.example.electionsbackend.repository.UserRepository;
-
 import com.example.electionsbackend.service.serviceInterface.SignUpServiceInterface;
-import org.springframework.stereotype.Service;
-
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.util.Date;
 
 /**
  * Service implementation for the signup page.
@@ -279,9 +277,11 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
     private String hashPassword(String plainTextPassword) {
         de.mkammerer.argon2.Argon2 argon2 = de.mkammerer.argon2.Argon2Factory.create();
         try {
-            // Currently uses default parameters
-            return argon2.hash(3, 65536, 1, plainTextPassword);
+            // Use the newer method with char array
+            char[] passwordChars = plainTextPassword.toCharArray();
+            return argon2.hash(3, 65536, 1, passwordChars);
         } finally {
+            // Wipe the password from memory for security
             argon2.wipeArray(plainTextPassword.toCharArray());
         }
     }
@@ -298,7 +298,8 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
      */
     private java.sql.Date generateExpiryDate() {
         LocalDateTime expiryDateTime = LocalDateTime.now().plusDays(90);
-        return (java.sql.Date) Date.from(expiryDateTime.atZone(ZoneId.systemDefault()).toInstant());
+        // Convert LocalDateTime to sql.Date properly
+        return java.sql.Date.valueOf(expiryDateTime.toLocalDate());
     }
 
     /**
