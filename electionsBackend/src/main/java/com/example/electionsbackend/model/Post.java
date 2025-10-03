@@ -10,7 +10,7 @@ import java.util.Date;
 public class Post {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) // AUTO_INCREMENT
-    @Column(name = "idPost", nullable = false, unique = true)
+    @Column(name = "idpost", nullable = false, unique = true)
     private int postId;
 
     @Column (name = "title", nullable = false, length = 60)
@@ -25,8 +25,14 @@ public class Post {
     @Column (name ="published_by", nullable = false, length = 45)
     private String publishedBy;
 
+    @PrePersist
+    void onCreate() {
+        if (publishingDate == null) {
+            publishingDate = java.time.LocalDateTime.now();
+        }
+    }
 
-public Post(int postId, String title, String content, LocalDateTime publishingDate, String publishedBy) {
+    public Post(int postId, String title, String content, LocalDateTime publishingDate, String publishedBy) {
     this.postId = postId;
     this.title = title;
     this.content = content;

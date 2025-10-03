@@ -24,11 +24,12 @@ public PostController(IPostService service){
 }
 
 
-@PostMapping
+@PostMapping("/api/posts")
 public Post create(@RequestBody PostDto dto){
     Post post = new Post();
     post.setTitle(dto.getTitle());
     post.setContent(dto.getContent());
+    post.setPublishedBy(dto.getPublishedBy());
     return service.savePost(post);
 }
 

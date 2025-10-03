@@ -3,12 +3,12 @@ package com.example.electionsbackend.dto.request;
 public class PostDto {
     private String title;
     private String content;
-//    private String publishedBy;
+    private String publishedBy;
 
-    public PostDto(String title, String content) {
+    public PostDto(String title, String content,  String publishedBy) {
         this.title = title;
         this.content = content;
-//        this.publishedBy = publishedBy;
+        this.publishedBy = publishedBy;
     }
 
     public String getTitle() {
@@ -25,11 +25,11 @@ public class PostDto {
         this.content = content;
     }
 
-//    public String getPublishedBy() {
-//        return publishedBy;
-//    }
-//    public void setPublishedBy(String publishedBy) {
-//        this.publishedBy = publishedBy;
-//    }
+    public String getPublishedBy() {
+        return publishedBy;
+    }
+    public void setPublishedBy(String publishedBy) {
+        this.publishedBy = publishedBy;
+    }
 
 }

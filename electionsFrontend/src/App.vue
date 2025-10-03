@@ -1,11 +1,16 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
+import PostCard from "@/components/PostCard.vue";
 </script>
 
-<template>
+  <template>
+    <div>
+      <h1>Kiesloket - Nieuwe Post</h1>
+      <PostCard />
+    </div>
+  </template>
 
-  <RouterView />
-</template>
+
 
 <style scoped>
 header {
