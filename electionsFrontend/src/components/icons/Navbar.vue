@@ -1,5 +1,6 @@
 <script setup lang="ts">
-
+// eslint-disable-next-line vue/multi-word-component-names
+defineOptions({ name: "Navbar" })
 </script>
 
 <template>
@@ -24,7 +25,7 @@
 .nav {max-width:1100px; margin:0 auto; padding:.75rem 1rem; display:flex; align:center; justify-content:space-between; gap:1rem;}
 .logo{height:44px; display:block; margin-right: 80px }
 .navbar{display:flex; align-item:center; gap:1rem;margin-left: 800px;}
-.navbar-link{text-decoration:none; margin-top: 10px;}
+.navbar-link{text-decoration:none; margin-top: 20px;}
 .search{ padding:.5rem .75rem; border:1px solid #e2e8f0; border-radius:8px;}
 
 </style>

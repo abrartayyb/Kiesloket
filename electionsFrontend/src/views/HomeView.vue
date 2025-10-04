@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// geen extra logic nodig
+// dont need logic
 </script>
 
 <template>
@@ -19,11 +19,11 @@
 
     <aside class="news">
       <h2>Laatste uitslagen</h2>
-      <p>
+
         <li><strong>29 sept:</strong> Nieuwe peiling: Partij A 32 zetels, Partij B 28.</li>
         <li><strong>28 sept:</strong> Debatavond aangekondigd op NPO1, 3 oktober 20:00.</li>
         <li><strong>27 sept:</strong> Nieuwe partij 'Groen Vooruit' officieel geregistreerd.</li>
-      </p>
+
     </aside>
   </section>
 </template>
