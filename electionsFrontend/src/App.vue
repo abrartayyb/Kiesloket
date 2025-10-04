@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { RouterView } from 'vue-router'
 import PostCard from "@/components/PostCard.vue";
 </script>
 

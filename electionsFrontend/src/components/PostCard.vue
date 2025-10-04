@@ -1,6 +1,6 @@
 <script setup lang="ts">
-//ref:https://jasonwatmore.com/vue-3-http-post-request-examples?utm_source=chatgpt.com
-// ref: https://w3collective.com/fetch-display-api-data-vue/?utm_source=chatgpt.com
+//ref:https://jasonwatmore.com/vue-3-http-post-request-examples
+// ref: https://w3collective.com/fetch-display-api-data-vue/
 
 import { ref } from 'vue'
 import type { PostResponseDto } from '@/dto/post.dto'
@@ -23,8 +23,8 @@ async function send() {
     product.value = await res.json()
   }
 }
-</script>
 
+</script>
 // v-if to check if the data exists
 // v-else to display the data and hide the loading text once the data has been fetched.
 <template>
@@ -43,6 +43,7 @@ async function send() {
     <p>{{ product.content }}</p>
   </div>
 </template>
+
 
 <style scoped>
 .form-container {
