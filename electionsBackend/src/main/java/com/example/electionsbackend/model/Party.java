@@ -9,7 +9,7 @@ import java.util.Date;
 @Table(name = "parties")
 public class Party {
     @Id
-//    @GeneratedValue(strategy= GenerationType.AUTO)
+    @GeneratedValue(strategy= GenerationType.AUTO)
     @Column(name = "idParty", nullable = false, unique = true)
     private int party;
 
