@@ -3,13 +3,12 @@
 // ref: https://w3collective.com/fetch-display-api-data-vue/?utm_source=chatgpt.com
 
 import { ref } from 'vue'
-import type { PostCreateDto, PostResponseDto } from '@/dto/post.dto'
+import type { PostResponseDto } from '@/dto/post.dto'
 
 const product = ref<PostResponseDto | null>(null)
 const title = ref('')
 const content = ref('')
-const publishedBy = ref('')
-
+ref('');
 async function send() {
   const payload = { title: title.value, content: content.value, publishedBy: 'admin' }
 
@@ -19,7 +18,7 @@ async function send() {
     body: JSON.stringify(payload)
   }
 
-  const res = await fetch('http://localhost:8080/api/posts', requestOptions)
+  const res = await fetch('http://localhost:8080/api/createPost', requestOptions)
   if (res.ok) {
     product.value = await res.json()
   }

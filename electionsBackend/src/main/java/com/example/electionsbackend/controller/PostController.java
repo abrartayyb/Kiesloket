@@ -16,6 +16,14 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping ("/api")
+@CrossOrigin (
+        origins = {
+                "http://localhost:5173", "http://localhost:5174" },
+allowedHeaders = "*",
+        methods = {RequestMethod.GET, RequestMethod.POST, RequestMethod.PUT, RequestMethod.DELETE, RequestMethod.OPTIONS
+
+        }
+)
 public class PostController{
 
 @Autowired
@@ -31,16 +39,14 @@ private IPostService service;
 
 
 @PostMapping("/createPost")
-public ResponseEntity<?> create(@RequestBody PostDto dto){
-    if (!iPostService.savePost(dto)) {
-        return ResponseEntity.badRequest().body("Post could not be found");
-
-    } else if (iPostService.savePost(dto)){
-        return ResponseEntity.ok().body("post is saved!");
-    }
-    return ResponseEntity.status(HttpStatus.valueOf(500)).body("Error!");
+public ResponseEntity<Post> create(@RequestBody PostDto dto){
+    Post post = new Post();
+    post.setTitle(dto.getTitle());
+    post.setContent(dto.getContent());
+    post.setPublishedBy(dto.getPublishedBy() == null || dto.getPublishedBy().equals("") ? null : dto.getPublishedBy().isBlank() ? "admin" : dto.getPublishedBy());
+Post saved = postRepository.save(post);
+return ResponseEntity.status(201).body(saved);
 }
-
 
 //@GetMapping("/")
 //public String showPostPage() {
