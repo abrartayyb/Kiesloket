@@ -1,19 +1,18 @@
 package com.example.electionsbackend.model;
 
+import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
 
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.Date;
 
 @Entity
-@Table(name = "Post")
+@Table(name = "post")
 public class Post {
     @Id
-    @Column (name = "idPost", nullable = false, unique = true)
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // AUTO_INCREMENT
+    @Column(name = "idpost", nullable = false, unique = true)
     private int postId;
 
     @Column (name = "title", nullable = false, length = 60)
@@ -22,14 +21,15 @@ public class Post {
     @Column ( name = "content", nullable = false, length = 120)
     private String content;
 
-    @Column (name = "publishingDate", nullable = false)
-    private Date publishingDate;
+    @CreationTimestamp
+    @Column(name = "publishing_date", nullable = false, updatable = false)
+    private Timestamp publishingDate;
 
-    @Column (name ="publishedBy", nullable = false)
+    @Column (name ="published_by", nullable = true, length = 45)
     private String publishedBy;
 
 
-public Post(int postId, String title, String content, Date publishingDate, String publishedBy) {
+    public Post(int postId, String title, String content, Timestamp publishingDate, String publishedBy) {
     this.postId = postId;
     this.title = title;
     this.content = content;
@@ -59,10 +59,10 @@ public String getContent() {
 public void setContent(String content) {
     this.content = content;
 }
-public Date getPublishingDate() {
+public Timestamp getPublishingDate() {
     return publishingDate;
 }
-public void setPublishingDate(Date publishingDate) {
+public void setPublishingDate(Timestamp publishingDate) {
     this.publishingDate = publishingDate;
 }
 
@@ -75,14 +75,4 @@ public void setPublishedBy(String publishedBy){
 
 }
 
-//        `published_by` VARCHAR(45) NOT NULL,
-//PRIMARY KEY (`idPost`),
-//UNIQUE INDEX `idPost_UNIQUE` (`idPost` ASC) VISIBLE,
-//INDEX `published_by_idx` (`published_by` ASC) VISIBLE,
-//CONSTRAINT `published_by`
-//FOREIGN KEY (`published_by`)
-//REFERENCES `kiesloket`.`User` (`username`)
-//ON DELETE NO ACTION
-//ON UPDATE NO ACTION)
-//ENGINE = InnoDB;
-//
+

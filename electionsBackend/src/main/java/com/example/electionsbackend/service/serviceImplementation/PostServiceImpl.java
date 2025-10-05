@@ -5,23 +5,41 @@ import com.example.electionsbackend.repository.PostRepository;
 import com.example.electionsbackend.service.serviceInterface.IPostService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import com.example.electionsbackend.dto.request.PostDto;
 
 import java.util.List;
 
 @Service
 public class PostServiceImpl implements IPostService {
 
+
     @Autowired
     private PostRepository repo;
     @Override
-    public Post savePost(Post post) {
-        return  repo.save(post);
+    public boolean savePost(PostDto postDto) {
+        try {
+
+            Post post = new Post();
+            post.setTitle(postDto.getTitle());
+            post.setContent(postDto.getContent());
+            post.setPublishedBy(postDto.getPublishedBy());
+
+            Post savedPost = repo.save(post);
+
+            return true;
+        } catch (Exception e) {
+
+            return false;
+        }
+
+
+
     }
 
-    @Override
-    public List<Post> getAllPosts() {
-        return repo.findAll();
-    }
+//    @Override
+//    public List<Post> getAllPosts() {
+//        return repo.findAll();
+//    }
 
     @Override
     public Post getPostById(int id) {
@@ -37,6 +55,7 @@ public class PostServiceImpl implements IPostService {
     public Post updatePostById(int id, Post post) {
         return null;
     }
+
 
 
 }
