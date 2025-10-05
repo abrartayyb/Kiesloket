@@ -1,6 +1,7 @@
 np<template>
   <div class="about">
-    <h1>This is an about page</h1>
+    <img src="@/assets/Kiesloket.logo.png" alt="Logo" class="logo"/>
+    <h1>Het Kies Loket</h1>
   </div>
 </template>
 
