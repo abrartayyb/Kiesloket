@@ -32,14 +32,12 @@ public class PostServiceImpl implements IPostService {
             return false;
         }
 
-
-
     }
 
-//    @Override
-//    public List<Post> getAllPosts() {
-//        return repo.findAll();
-//    }
+    @Override
+    public List<Post> getAllPosts() {
+        return repo.findAll();
+    }
 
     @Override
     public Post getPostById(int id) {

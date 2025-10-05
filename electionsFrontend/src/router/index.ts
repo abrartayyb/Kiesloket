@@ -21,6 +21,10 @@ const routes = [
     name: 'PostDetail',
     component: () => import('@/views/PostDetailView.vue')
   },
+
+  {path: '/form-container',
+    name: 'form-container', component: () => import('../views/CreatePostForm.vue'),
+  },
 ]
 
 
