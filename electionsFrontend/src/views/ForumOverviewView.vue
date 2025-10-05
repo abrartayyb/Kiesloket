@@ -21,7 +21,7 @@
             :to="`/posts/${post.id}`"
             class="post-link"
           >
-            <PostCard :post="post" />
+            <ForumCard :post="post" />
           </router-link>
         </div>
         <div class="pagination">
@@ -50,11 +50,11 @@
 
 <script lang="ts">
 import { computed, defineComponent, onMounted, ref } from 'vue'
-import PostCard from '@/components/PostCard.vue'
+import ForumCard from '@/components/ForumCard.vue';
 
 export default defineComponent({
   name: 'ForumOverviewView',
-  components: { PostCard },
+  components: { ForumCard },
   setup() {
     const posts = ref<{ id: number; title: string; body: string }[]>([])
     const currentPage = ref(1)
