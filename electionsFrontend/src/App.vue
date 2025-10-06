@@ -4,7 +4,7 @@ import PostCard from "@/components/PostCard.vue";
 
   <template>
     <div>
-      <h1>Kiesloket - Nieuwe Post</h1>
+      <h1 class="post-title"> Nieuwe post aanmaken</h1>
       <PostCard />
     </div>
   </template>
@@ -15,6 +15,9 @@ import PostCard from "@/components/PostCard.vue";
 header {
   line-height: 1.5;
   max-height: 100vh;
+}
+.post-title{
+  margin-left: 225px;
 }
 
 .logo {

@@ -30,11 +30,16 @@ async function send() {
 // v-model binds the form element and the state(two way databinding).
 <template>
   <div class="form-container">
-  <label>Titel</label>
+  <label>Titel:</label>
   <input v-model="title" />
 
-  <label>Inhoud</label>
-  <textarea v-model="content"></textarea>
+  <label>Inhoud:
+
+  </label>
+
+  <textarea v-model="content">
+
+  </textarea>
 
   <button @click="send">Verstuur</button>
 
@@ -56,7 +61,8 @@ async function send() {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin-left: 100px;
+  margin-left: 220px;
+
 
 }
 label {
@@ -68,8 +74,8 @@ input {
 
 }
 button{
-  background: deepskyblue;
-  color: black;
+  background: #070707;
+  color: #faf8f8;
   border: none;
   padding: 0.7rem;
   border-radius: 8px;

@@ -1,16 +1,12 @@
 <script setup lang="ts">
 
+import PostCard from "@/components/PostCard.vue";
 </script>
 
 <template>
 <div class="form-container">
-  <label for="titel">Titel</label>
-  <input id="title" type="text" placeholder="titel invoeren.."/>
-
-  <label for="content">Inhoud</label>
-  <textarea id="content" placeholder="Inhoud invoer"></textarea>
-  <!-- the btn -->
-  <button >Verstuur</button>
+  <h1>Kiesloket - Nieuwe Post</h1>
+ <PostCard/>
 </div>
 </template>
 
