@@ -40,16 +40,32 @@ async function register() {
   try {
     const {data, status} = await SignupService.signUp(request)
 
-    if (data?.returnMessage) {
-      responseMessage.value = data.returnMessage
+    // Check if we have a successful response with data
+    if (status >= 200 && status < 300) {
+      if (data && typeof data === 'object' && 'returnMessage' in data) {
+        responseMessage.value = data.returnMessage
+        isPositiveResponse.value = true
+      } else if (data && typeof data === 'string') {
+        responseMessage.value = data
+        isPositiveResponse.value = true
+      } else {
+        responseMessage.value = 'Registration successful!'
+        isPositiveResponse.value = true
+      }
     } else {
-      responseMessage.value = 'Unexpected server response.'
+      // Handle HTTP error status codes
+      if (data && typeof data === 'object' && 'returnMessage' in data) {
+        responseMessage.value = data.returnMessage
+      } else if (data && typeof data === 'string') {
+        responseMessage.value = data
+      } else {
+        responseMessage.value = `Server error: ${status}`
+      }
+      isPositiveResponse.value = false
     }
-
-    isPositiveResponse.value = status === 200
   } catch (error) {
-    console.error(error)
-    responseMessage.value = 'Network or server error.'
+    console.error('Registration error:', error)
+    responseMessage.value = 'Network error. Please check your connection and try again.'
     isPositiveResponse.value = false
   }
 }
@@ -99,19 +115,24 @@ async function register() {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
+  width: 100%;
   background-color: #f8f9fa;
+  padding: 1rem;
+  box-sizing: border-box;
 }
 
 .register-card {
   background-color: #dce3f7;
   padding: 2rem;
   border-radius: 10px;
-  width: 300px;
+  width: 100%;
+  max-width: 400px;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
 }
 
 h2 {
@@ -129,6 +150,7 @@ input {
   border: 1px solid #ccc;
   border-radius: 5px;
   width: 100%;
+  box-sizing: border-box;
 }
 
 button {

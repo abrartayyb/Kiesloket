@@ -5,7 +5,7 @@ export class SignupService {
   private static readonly API_URL = 'http://localhost:8080/api/signUp'
 
   static async signUp(request: SignUpRequestDto): Promise<{
-    data: SignUpResponseDto | null;
+    data: SignUpResponseDto | string | null;
     status: number
   }> {
     const formattedRequest = {
@@ -20,15 +20,21 @@ export class SignupService {
     })
 
     const status = response.status
-    let data: SignUpResponseDto | null = null
+    let data: SignUpResponseDto | string | null = null
 
     try {
-      data = await response.json()
-    } catch {
+      const contentType = response.headers.get('content-type')
+      if (contentType && contentType.indexOf('application/json') !== -1) {
+        data = await response.json()
+      } else {
+        // Handle plain text responses
+        data = await response.text()
+      }
+    } catch (parseError) {
+      console.warn('Failed to parse response:', parseError)
       data = null
     }
 
     return {data, status}
   }
 }
-
