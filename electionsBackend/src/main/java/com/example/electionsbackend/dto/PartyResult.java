@@ -1,18 +1,26 @@
 package com.example.electionsbackend.dto;
 
 public class PartyResult {
-    public String Party;
+    public String party;
     public int seats;
     public  PartyResult() {
     }
     public PartyResult(String party, int seats) {
-        this.Party = party;
+        this.party = party;
         this.seats = seats;
     }
     public String getParty() {
-        return Party;
+        return party;
     }
     public void setParty(String party) {
-        Party = party;
+        this.party = party;
+    }
+
+    public int getSeats(){
+        return seats;
+    }
+
+    public void setSeats(int seats) {
+        this.seats = seats;
     }
 }
