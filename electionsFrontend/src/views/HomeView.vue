@@ -3,6 +3,7 @@ import {onMounted, ref} from "vue";
 
 interface Party{
   name: string
+  seats: number
 }
 
 const parties = ref<Party[]>([]);
@@ -36,8 +37,9 @@ onMounted(async () => {
 
     <aside class="news">
  <div>
-   <option v-for="partij in parties" :key="partij.name" :value="partij">
-     {{ partij.name }}
+   <h2>De partijen met de meeste zetels</h2>
+   <option v-for="partij in parties.slice(0,5)" :key="partij.name" :value="partij">
+     {{ partij.name }} - {{partij.seats}}
    </option>
 
  </div>

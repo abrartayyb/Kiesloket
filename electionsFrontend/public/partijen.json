@@ -1,6 +1,7 @@
 [
   {
     "name": "Volkspartij voor Vrijheid en Democratie",
+    "seats": 24,
     "logo": "vvd_standaard_1080x1080_rond.png",
     "factionleader": "Dilan Yeşilgöz-Zegerius",
     "factionleaderPicture": "dilan.jpg",
@@ -12,19 +13,8 @@
     ]
   },
   {
-    "name": "Partij voor de Vrijheid",
-    "logo": "Logo PVV_tcm181-113708.jpg",
-    "factionleader": "Geert Wilders",
-    "factionleaderPicture": "geert wilders.jpg",
-    "info": "Geldt als populistisch, met zowel conservatieve, liberale, 'rechtse' als 'linkse' standpunten",
-    "opinion": [
-      "Minder geld naar de Europese Unie",
-      "Afschaffen van het eigen risico",
-      "Btw op boodschappen naar 0%"
-    ]
-  },
-  {
     "name": "GroenLinks-PvdA",
+    "seats": 25,
     "logo": "GroenLinksPvdA (2023).png",
     "factionleader": "Frans Timmermans",
     "factionleaderPicture": "frans timmermans.png",
@@ -36,7 +26,22 @@
     ]
   },
   {
+
+    "name": "Partij voor de Vrijheid",
+    "seats": 37,
+    "logo": "Logo PVV_tcm181-113708.jpg",
+    "factionleader": "Geert Wilders",
+    "factionleaderPicture": "geert wilders.jpg",
+    "info": "Geldt als populistisch, met zowel conservatieve, liberale, 'rechtse' als 'linkse' standpunten",
+    "opinion": [
+      "Minder geld naar de Europese Unie",
+      "Afschaffen van het eigen risico",
+      "Btw op boodschappen naar 0%"
+    ]
+  },
+  {
     "name": "Nieuw Sociaal Contract",
+    "seats": 20,
     "logo": "NSC_partijlogo.svg_.png",
     "factionleader": "Eddy van Hijum",
     "factionleaderPicture": "eddy.jpg",
@@ -49,6 +54,7 @@
   },
   {
     "name": "Democraten 66",
+    "seats": 9,
     "logo": "D66_CMYK.png",
     "factionleader": "Rob Jetten",
     "factionleaderPicture": "rob jetten.jpg",
