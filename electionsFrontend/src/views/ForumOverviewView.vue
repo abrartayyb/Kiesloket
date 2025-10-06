@@ -21,7 +21,7 @@
           class="search-input"
         />
 
-        <div class="item error" v-if="input && filteredPosts.length === 0">
+        <div class="item error" v-if="input.length > 2 && filteredPosts.length === 0">
           <p>No results found!</p>
         </div>
 
@@ -100,7 +100,7 @@ export default defineComponent({
     })
 
     const filteredPosts = computed(() => {
-      if (!input.value) return posts.value
+      if (input.value.length <= 2) return posts.value
       return posts.value.filter(post =>
         post.title.toLowerCase().includes(input.value.toLowerCase()) ||
         post.content.toLowerCase().includes(input.value.toLowerCase())
