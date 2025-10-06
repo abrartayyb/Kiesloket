@@ -3,7 +3,6 @@ package com.example.electionsbackend.controller;
 import com.example.electionsbackend.dto.request.SignUpRequestDto;
 import com.example.electionsbackend.dto.response.SignUpResponseDto;
 import com.example.electionsbackend.service.serviceInterface.SignUpServiceInterface;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -46,9 +45,9 @@ public class SignUpController {
                 return ResponseEntity.status(HttpStatusCode.valueOf(400)).body(response.getReturnMessage());
             }
         } catch (Exception e) {
-            // Log the exception for debugging purposes
-            // logger.error("Unexpected error during sign up", e);
-            return ResponseEntity.status(HttpStatusCode.valueOf(500)).body("An unexpected server error occurred. Please try again later.");
+            SignUpResponseDto response = signUpServiceInterface.signUp(signUpRequestDto);
+            response.setReturnMessage("Unexpected error.");
+            return ResponseEntity.status(HttpStatusCode.valueOf(500)).body(response.getReturnMessage());
         }
     }
 }
