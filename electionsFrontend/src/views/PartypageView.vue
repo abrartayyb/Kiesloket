@@ -41,12 +41,12 @@ onMounted(async () => {
 
 <template>
   <section class="parties-page">
-    <h1>Kies een politieke partij</h1>
+    <h1>De politieke partijen</h1>
 
     <div class="content-grid">
       <!-- Dropdown -->
       <div class="dropdown-area">
-        <label for="partySelect"><strong>Selecteer partij:</strong></label>
+        <label for="partySelect"><strong>Selecteer een partij:</strong></label>
         <select id="partySelect" v-model="chosenParties" class="dropdown">
           <option disabled value="">-- Selecteer een partij --</option>
           <option v-for="partij in parties" :key="partij.name" :value="partij">
