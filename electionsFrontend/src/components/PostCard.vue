@@ -67,11 +67,18 @@ async function send() {
 }
 label {
   color: black;
+  font-size: 1.4rem;
+
 }
 
 input {
   width: 400px;
+  font-family: Arial;
 
+}
+
+textarea {
+  font-family: Arial;
 }
 button{
   background: #070707;
