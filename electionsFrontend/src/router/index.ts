@@ -23,8 +23,16 @@ const router = createRouter({
       name: 'forumOverview',
       component: () =>  import('../views/ForumOverviewView.vue')
 
+    },
+
+    {
+      path: '/post',
+      name: 'createPostForm',
+      component: () => import('../components/PostCard.vue')
     }
   ],
-})
+}
+
+)
 
 export default router
