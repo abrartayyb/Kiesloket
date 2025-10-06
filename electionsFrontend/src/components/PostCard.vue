@@ -27,7 +27,9 @@ async function send() {
 </script>
 // v-if to check if the data exists
 // v-else to display the data and hide the loading text once the data has been fetched.
+// v-model binds the form element and the state(two way databinding).
 <template>
+  <div class="form-container">
   <label>Titel</label>
   <input v-model="title" />
 
@@ -41,6 +43,7 @@ async function send() {
   <div v-if="product">
     <h3>{{ product.title }}</h3>
     <p>{{ product.content }}</p>
+  </div>
   </div>
 </template>
 
@@ -66,7 +69,7 @@ input {
 }
 button{
   background: deepskyblue;
-  color: white;
+  color: black;
   border: none;
   padding: 0.7rem;
   border-radius: 8px;
