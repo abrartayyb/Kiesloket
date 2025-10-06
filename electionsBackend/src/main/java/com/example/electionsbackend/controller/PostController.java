@@ -54,7 +54,7 @@ Post saved = postRepository.save(post);
 return ResponseEntity.status(201).body(saved);
 }
 
-    @GetMapping("/all")
+    @GetMapping("/GetAllPost")
     public List<Post> getAllPosts() {
         return postServiceImpl.getAllPosts();
     }
