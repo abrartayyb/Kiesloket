@@ -1,5 +1,22 @@
 <script setup lang="ts">
-// dont need logic
+import {onMounted, ref} from "vue";
+
+interface Party{
+  name: string
+}
+
+const parties = ref<Party[]>([]);
+// const chosenParties = ref<Party | null>(null)
+
+onMounted(async () => {
+  try{
+    const res = await fetch("/partijen.json")
+    if(!res.ok) throw new Error(" could't find parties")
+    parties.value = await res.json()
+  } catch(error){
+    console.error(error)
+  }
+})
 </script>
 
 <template>
@@ -18,11 +35,15 @@
     </div>
 
     <aside class="news">
-      <h2>Laatste uitslagen</h2>
+ <div>
+   <option v-for="partij in parties" :key="partij.name" :value="partij">
+     {{ partij.name }}
+   </option>
 
-        <li><strong>29 sept:</strong> Nieuwe peiling: Partij A 32 zetels, Partij B 28.</li>
-        <li><strong>28 sept:</strong> Debatavond aangekondigd op NPO1, 3 oktober 20:00.</li>
-        <li><strong>27 sept:</strong> Nieuwe partij 'Groen Vooruit' officieel geregistreerd.</li>
+ </div>
+
+
+
 
     </aside>
   </section>
