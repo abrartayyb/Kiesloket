@@ -1,9 +1,8 @@
 package com.example.electionsbackend.model;
 
 import jakarta.persistence.*;
-import org.springframework.boot.autoconfigure.domain.EntityScan;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "parties")
@@ -23,17 +22,16 @@ public class Party {
     private String logo;
 
     @Column(name = "party_leader", nullable = false)
-    private int leader;
+    private String leader;
 
     @Column(name = "active_since", nullable = false)
-    private Date activeSince;
+    private LocalDate activeSince;
 
     @Column(name = "active_until", nullable = false)
-    private Date activeUntil;
+    private LocalDate activeUntil;
 
 
-
-    public Party(int Party, String name, String discription, String logo, int leader,  Date activeSince, Date activeUntil ) {
+    public Party(int Party, String name, String discription, String logo, String leader, LocalDate activeSince, LocalDate activeUntil) {
         this.party = party;
         this.name = name;
         this.discription = discription;
@@ -43,64 +41,65 @@ public class Party {
         this.activeUntil = activeUntil;
     }
 
-public Party() {
-}
+    public Party() {
+    }
 
-public int getParty() {
+
+    public int getParty() {
         return party;
-}
+    }
 
-public void setParty(int party) {
+    public void setParty(int party) {
         this.party = party;
-}
+    }
 
-public String getName() {
+    public String getName() {
         return name;
-}
+    }
 
-public void setName(String name) {
+    public void setName(String name) {
         this.name = name;
-}
+    }
 
-public String getDiscription() {
+    public String getDiscription() {
         return discription;
-}
+    }
 
-public void setDiscription(String discription) {
+    public void setDiscription(String discription) {
         this.discription = discription;
-}
+    }
 
-public String getLogo() {
+    public String getLogo() {
         return logo;
-}
+    }
 
-public void setLogo(String logo) {
+    public void setLogo(String logo) {
         this.logo = logo;
-}
+    }
 
-public int getLeader() {
+    public String getLeader() {
         return leader;
-}
+    }
 
-public void setLeader(int leader) {
+    public void setLeader(String leader) {
         this.leader = leader;
-}
+    }
 
-public Date getActiveSince() {
+    public LocalDate getActiveSince() {
         return activeSince;
-}
+    }
 
-public void setActiveSince(Date activeSince) {
+    public void setActiveSince(LocalDate activeSince) {
         this.activeSince = activeSince;
-}
+    }
 
-public Date getActiveUntil() {
+    public LocalDate getActiveUntil() {
         return activeUntil;
-}
+    }
 
-public void setActiveUntil(Date activeUntil) {
+    public void setActiveUntil(LocalDate activeUntil) {
         this.activeUntil = activeUntil;
-}
+    }
 
 
 }
