@@ -81,22 +81,25 @@ onMounted(async () => {
 
 <style scoped>
 .parties-page {
-  max-width: 1100px;
+  max-width: 1600px; /* veel breder */
   margin: 0 auto;
-  padding: 2rem 1.25rem;
+  padding: 2rem 3rem; /* horizontaal wat meer ruimte */
 }
 
 h1 {
-  font-size: clamp(26px, 4vw, 38px);
+  font-size: clamp(28px, 4vw, 40px);
   margin-bottom: 1.5rem;
+  text-align: center;
 }
 
 .content-grid {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 2rem;
+  grid-template-columns: 0.8fr 2.2fr; /* rechterzijde (kaart) neemt veel meer ruimte */
+  gap: 3rem;
+  align-items: start;
 }
-@media (max-width: 900px) {
+
+@media (max-width: 1100px) {
   .content-grid {
     grid-template-columns: 1fr;
   }
@@ -109,45 +112,56 @@ h1 {
 }
 
 .dropdown {
-  padding: 0.6rem;
+  padding: 0.7rem;
   font-size: 1rem;
   border: 1px solid #ccc;
   border-radius: 6px;
+  width: 100%;
 }
 
 .partij-card {
   background: #f5f8ff;
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
   animation: fadeIn 0.4s ease;
+  width: 100%;
 }
 
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  gap: 2rem;
 }
 
 .logo {
-  max-width: 120px;
+  max-width: 160px;
 }
 
 .leader-photo {
-  max-width: 120px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  max-width: 180px;
+  border-radius: 16px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
 }
 
 h2 {
+  font-size: 1.8rem;
   margin-top: 0;
 }
 
 .info {
-  margin: 1rem 0;
+  margin: 1.25rem 0;
   opacity: 0.9;
-  line-height: 1.5;
+  line-height: 1.6;
+  font-size: 1.05rem;
+}
+
+ul {
+  margin-top: 1rem;
+  padding-left: 1.25rem;
+  font-size: 1rem;
 }
 
 @keyframes fadeIn {
@@ -160,4 +174,5 @@ h2 {
     transform: translateY(0);
   }
 }
+
 </style>

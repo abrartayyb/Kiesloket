@@ -1,10 +1,8 @@
 package com.example.electionsbackend.model;
 
 import jakarta.persistence.*;
-import org.springframework.boot.autoconfigure.domain.EntityScan;
 
 import java.time.LocalDate;
-import java.util.Date;
 
 @Entity
 @Table(name = "parties")
@@ -79,7 +77,7 @@ public class Party {
         this.logo = logo;
     }
 
-    public int getLeader() {
+    public String getLeader() {
         return leader;
     }
 
@@ -87,19 +85,19 @@ public class Party {
         this.leader = leader;
     }
 
-    public Date getActiveSince() {
+    public LocalDate getActiveSince() {
         return activeSince;
     }
 
-    public void setActiveSince(Date activeSince) {
+    public void setActiveSince(LocalDate activeSince) {
         this.activeSince = activeSince;
     }
 
-    public Date getActiveUntil() {
+    public LocalDate getActiveUntil() {
         return activeUntil;
     }
 
-    public void setActiveUntil(Date activeUntil) {
+    public void setActiveUntil(LocalDate activeUntil) {
         this.activeUntil = activeUntil;
     }
 
