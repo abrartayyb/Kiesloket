@@ -1,0 +1,37 @@
+import type {LogInRequestDto} from '@/dto/request/logInRequestDto'
+import type {LogInResponseDto} from '@/dto/response/logInResponseDto'
+
+export class LogInService {
+  private static readonly API_URL = 'http://localhost:8080/api/logIn'
+
+  static async logIn(request: LogInRequestDto): Promise<{
+    data: LogInResponseDto | string | null;
+    status: number
+  }> {
+
+    const response = await fetch(this.API_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(request)
+    })
+
+    const status = response.status
+    let data: LogInResponseDto | string | null = null
+
+    try {
+      const contentType = response.headers.get('content-type')
+      if (contentType && contentType.indexOf('application/json') !== -1) {
+        data = await response.json()
+      } else {
+        // Handle plain text responses
+        data = await response.text()
+      }
+    } catch (parseError) {
+      console.warn('Failed to parse response:', parseError)
+      data = null
+    }
+
+    return {data, status}
+  }
+}
+
