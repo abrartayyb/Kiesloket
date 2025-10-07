@@ -1,15 +1,7 @@
 
 <template>
   <div class="page">
-    <header class="site-header">
-      <a href="/" class="brand">Kiesloket</a>
-      <nav class="nav">
-        <a href="/">Home</a>
-        <a href="/over">Over</a>
-        <a href="/contact">Contact</a>
-      </nav>
-
-    </header>
+ <navbar/>
 
     <main class="container forum-overview">
       <div class="board">Forum Overview</div>
@@ -66,10 +58,11 @@
 <script lang="ts">
 import { defineComponent, ref, computed, onMounted, watch } from 'vue'
 import ForumCard from '@/components/ForumCard.vue'
+import Navbar from '@/components/icons/Navbar.vue'
 
 export default defineComponent({
   name: 'ForumOverviewView',
-  components: { ForumCard },
+  components: { Navbar, ForumCard },
   setup() {
 
 
@@ -193,15 +186,6 @@ export default defineComponent({
   text-align: center;
 }
 
-.logo {
-  max-width: 110px;
-  margin: auto;
-  padding: 2rem 1.25rem;
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 745px;
-}
 
 /* Content-specific styles */
 .board {
