@@ -1,23 +1,48 @@
 package com.example.electionsbackend.controller;
 
 import com.example.electionsbackend.model.Party;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.example.electionsbackend.service.serviceInterface.IPartyService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/partijen")
 public class PartyPageController {
 
+    @Autowired
+    private IPartyService partyService;
 
+    // GET all parties
     @GetMapping
-    public List<Party> getParty() {
-        return List.of(
-                new Party(1, "PvdA", "Partij A zet zich in voor economische groei en lagere belastingen.", "Oranje tekst", "Jan Jansen", LocalDate.of(2000, 3, 2), LocalDate.now()),
-                new Party(2, "SP", "Partij B focust op duurzaamheid en sociale gelijkheid.", "Rode tekst", "Maria de Vries", LocalDate.of(1995, 12, 25), LocalDate.now())
-                );
+    public List<Party> getAllParties() {
+        return partyService.getLatestParties();
+    }
+
+    // GET party by ID
+    @GetMapping("/{id}")
+    public Party getPartyById(@PathVariable int id) {
+        return partyService.getPartyById(id);
+    }
+
+    // POST new party
+    @PostMapping
+    public Party createParty(@RequestBody Party party) {
+        return partyService.saveParty(party);
+    }
+
+    // PUT update party
+    @PutMapping("/{id}")
+    public Party updateParty(@PathVariable int id, @RequestBody Party party) {
+        party.setPartyId(id);  // zet ID van path
+        partyService.updateParty(party);
+        return party;
+    }
+
+    // DELETE party
+    @DeleteMapping("/{id}")
+    public void deleteParty(@PathVariable int id) {
+        partyService.deleteParty(id);
     }
 }

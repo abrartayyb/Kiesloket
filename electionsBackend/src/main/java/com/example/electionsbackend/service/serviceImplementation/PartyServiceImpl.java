@@ -34,7 +34,7 @@ public class PartyServiceImpl implements IPartyService {
 
     @Override
     public Party getPartyById(int id) {
-        Optional<Party> optional = partyRepository.findAllById(id);
+        Optional<Party> optional = partyRepository.findByPartyId(id);
         if(optional.isPresent()){
             return optional.get();
         } else {
