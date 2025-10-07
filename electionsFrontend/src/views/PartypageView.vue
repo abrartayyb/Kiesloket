@@ -101,7 +101,7 @@ onMounted(async () => {
         </ul>
 
         <p class="extra-info">
-          <strong>Huidige zetels:</strong> {{ chosenParties.seats || "n.v.t." }} |
+          <strong>Huidige zetels:</strong> {{ chosenParties.seats || "0" }} |
           <strong>Opgericht:</strong> {{ chosenParties.founded || "n.v.t." }}
         </p>
 
