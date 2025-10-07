@@ -14,17 +14,17 @@
         <RouterLink to="/partijen" class="btn">Partijen</RouterLink>
         <RouterLink to="/forum" class="btn">Forum</RouterLink>
         <RouterLink to="/keuzehelper" class="btn">Keuzehelper</RouterLink>
-        <RouterLink to="/form-container" class="btn">Posten</RouterLink>
+        <RouterLink to="/post" class="btn">Posten</RouterLink>
       </div>
     </div>
 
     <aside class="news">
       <h2>Laatste uitslagen</h2>
-      <p>
+      <h3>
         <li><strong>29 sept:</strong> Nieuwe peiling: Partij A 32 zetels, Partij B 28.</li>
         <li><strong>28 sept:</strong> Debatavond aangekondigd op NPO1, 3 oktober 20:00.</li>
         <li><strong>27 sept:</strong> Nieuwe partij 'Groen Vooruit' officieel geregistreerd.</li>
-      </p>
+      </h3>
     </aside>
   </section>
 </template>

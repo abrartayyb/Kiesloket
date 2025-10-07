@@ -1,12 +1,8 @@
 <script setup lang="ts">
-import PostCard from "@/components/PostCard.vue";
 </script>
 
   <template>
-    <div>
-      <h1 class="post-title"> Nieuwe post aanmaken</h1>
-      <PostCard />
-    </div>
+    <router-view></router-view>
   </template>
 
 

@@ -27,8 +27,8 @@ const router = createRouter({
 
     {
       path: '/post',
-      name: 'createPostForm',
-      component: () => import('../components/PostCard.vue')
+      name: 'createPostView',
+      component: () => import('../views/CreatePostView.vue')
     }
   ],
 }
