@@ -24,7 +24,8 @@ public class DutchResultTransformer implements VotesTransformer {
 
     @Override
     public void registerPartyVotes(boolean aggregated, Map<String, String> electionData) {
-        System.out.printf("National party result: %s\n", electionData);
+//       PartyVotes partyVotes = new PartyVotes(ElectionData.get("RegisterdAppelation"));
+//       Election.getPartyVotesList().add(partyVotes);
     }
 
     @Override

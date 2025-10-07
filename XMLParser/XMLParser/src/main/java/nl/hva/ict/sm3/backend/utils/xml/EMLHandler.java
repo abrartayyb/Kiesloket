@@ -116,6 +116,7 @@ public class EMLHandler extends DefaultHandler implements TagAndAttributeNames{
         tagsWithoutAttributes.add(TYPE);
         tagsWithoutAttributes.add(VALID_VOTES);
         tagsWithoutAttributes.add(VOTING_METHOD);
+        tagsWithoutAttributes.add(PARTY_LEADER);
         // These attributes of these tags are handled and are combined with the tag name to form the actual key
         // for the electionData map.
         tagsWithAttributes.put(AFFILIATION_IDENTIFIER, Set.of(ID));
