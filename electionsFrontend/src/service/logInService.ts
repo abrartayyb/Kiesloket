@@ -5,7 +5,7 @@ export class LogInService {
   private static readonly API_URL = 'http://localhost:8080/api/logIn'
 
   static async logIn(request: LogInRequestDto): Promise<{
-    data: LogInResponseDto | string | null;
+    data: LogInResponseDto | null;
     status: number
   }> {
 
@@ -16,15 +16,15 @@ export class LogInService {
     })
 
     const status = response.status
-    let data: LogInResponseDto | string | null = null
+    let data: LogInResponseDto | null = null
 
     try {
       const contentType = response.headers.get('content-type')
       if (contentType && contentType.indexOf('application/json') !== -1) {
-        data = await response.json()
+        data = await response.json() as LogInResponseDto
       } else {
-        // Handle plain text responses
-        data = await response.text()
+        console.warn('Expected JSON response but got:', contentType)
+        data = null
       }
     } catch (parseError) {
       console.warn('Failed to parse response:', parseError)

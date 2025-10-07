@@ -13,34 +13,25 @@ async function logIn() {
 
   const request: LogInRequestDto = {
     email: email.value,
-    plainTextPassword: password.value,
+    password: password.value,
   }
 
   try {
     const {data, status} = await LogInService.logIn(request)
 
-    // Check if we have a successful response with data
-    if (status >= 200 && status < 300) {
-      if (data && typeof data === 'object' && 'returnMessage' in data) {
-        responseMessage.value = data.returnMessage
-        isPositiveResponse.value = true
-      } else if (data && typeof data === 'string') {
-        responseMessage.value = data
-        isPositiveResponse.value = true
-      } else {
+    if (data) {
+      // We have a valid response DTO
+      responseMessage.value = data.returnMessage
+      isPositiveResponse.value = data.success
+    } else {
+      // Failed to parse response or no data
+      if (status >= 200 && status < 300) {
         responseMessage.value = 'Login successful!'
         isPositiveResponse.value = true
-      }
-    } else {
-      // Handle HTTP error status codes
-      if (data && typeof data === 'object' && 'returnMessage' in data) {
-        responseMessage.value = data.returnMessage
-      } else if (data && typeof data === 'string') {
-        responseMessage.value = data
       } else {
         responseMessage.value = `Server error: ${status}`
+        isPositiveResponse.value = false
       }
-      isPositiveResponse.value = false
     }
   } catch (error) {
     console.error('Login error:', error)
