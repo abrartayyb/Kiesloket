@@ -10,10 +10,10 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-/*
+/**
 *
 *
-* ref:https://javatechonline.com/spring-boot-mvc-crud-example/?utm_source=chatgpt.com
+* ref:https://javatechonline.com/spring-boot-mvc-crud-example/
  */
 
 @Service

@@ -10,21 +10,34 @@ public class Party {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "idParty", nullable = false, unique = true)
     private int partyId;
 
+    @Column(name = "name", nullable = false, unique = true, length = 50)
     private String name;
+
+    @Column(name = "logo_url", unique = true)
     private String logo;
+
+    @Column(name = "faction_leader", nullable = false)
     private String factionleader;
+
+    @Column(name = "faction_leader_picture", nullable = false)
     private String factionleaderPicture;
 
-    @Column(length = 1000)
+    @Column(length = 1000, name = "info", nullable = false)
     private String info;
 
     @ElementCollection
     private List<String> opinion;
 
+    @Column(name = "seats", nullable = false)
     private Integer seats;
+
+    @Column(name = "website", nullable = false)
     private String website;
+
+    @Column(name = "founded", nullable = false)
     private Integer founded;
 
     public Party() {

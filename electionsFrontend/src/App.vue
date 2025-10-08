@@ -1,17 +1,12 @@
 <script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
+import { RouterView } from 'vue-router'
+import Navbar from "@/components/icons/Navbar.vue";
+
 </script>
 
 <template>
   <div class="page">
-    <header class="site-header">
-      <nav class="nav">
-        <RouterLink to="/" class="logo-link"><img src="@/assets/Kiesloket.logo.png" alt="Logo" class="logo"/> </RouterLink>
-
-        <RouterLink to="/about">Profiel</RouterLink>
-        <input type="text" placeholder="Zoeken..."/>
-      </nav>
-    </header>
+  <Navbar/>
 
     <main class="container">
       <RouterView />
