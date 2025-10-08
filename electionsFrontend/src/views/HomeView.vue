@@ -1,5 +1,29 @@
 <script setup lang="ts">
-// geen extra logic nodig
+import {onMounted, ref} from "vue";
+/**
+ *On page load, it fetches "partijen.json" into a reactive list.
+ *The left welcome box shows a title, short text, and links to other pages.
+ *The right side shows the top 5 parties (name and seats) using slice(0, 5).
+*/
+
+
+interface Party{
+  name: string
+  seats: number
+}
+
+const parties = ref<Party[]>([]);
+// const chosenParties = ref<Party | null>(null)
+
+onMounted(async () => {
+  try{
+    const res = await fetch("/partijen.json")
+    if(!res.ok) throw new Error(" could't find parties")
+    parties.value = await res.json()
+  } catch(error){
+    console.error(error)
+  }
+})
 </script>
 
 <template>
@@ -14,17 +38,21 @@
         <RouterLink to="/partijen" class="btn">Partijen</RouterLink>
         <RouterLink to="/forum" class="btn">Forum</RouterLink>
         <RouterLink to="/keuzehelper" class="btn">Keuzehelper</RouterLink>
-        <RouterLink to="/form-container" class="btn">Posten</RouterLink>
       </div>
     </div>
 
     <aside class="news">
-      <h2>Laatste uitslagen</h2>
-      <p>
-        <li><strong>29 sept:</strong> Nieuwe peiling: Partij A 32 zetels, Partij B 28.</li>
-        <li><strong>28 sept:</strong> Debatavond aangekondigd op NPO1, 3 oktober 20:00.</li>
-        <li><strong>27 sept:</strong> Nieuwe partij 'Groen Vooruit' officieel geregistreerd.</li>
-      </p>
+ <div>
+   <h2>De partijen met de meeste zetels</h2>
+   <option v-for="partij in parties.slice(0,5)" :key="partij.name" :value="partij">
+     {{ partij.name }} - {{partij.seats}}
+   </option>
+
+ </div>
+
+
+
+
     </aside>
   </section>
 </template>
@@ -56,3 +84,4 @@
 .news h2 { margin:0 0 .5rem; font-size: clamp(22px, 3vw, 32px); }
 .news p { opacity:.85; line-height:1.6; }
 </style>
+
