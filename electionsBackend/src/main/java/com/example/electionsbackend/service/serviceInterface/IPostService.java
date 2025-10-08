@@ -5,8 +5,7 @@ import com.example.electionsbackend.dto.request.PostDto;
 
 
 public interface IPostService {
-    public Post savePost(Post post);
-    public List <Post> getAllPosts();
+
     public Post getPostById(int id);
     public Post deletePostById(int id);
     public Post updatePostById(int id, Post post);

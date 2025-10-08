@@ -33,30 +33,4 @@ return ResponseEntity.status(201).body(saved);
 }
 
 
-
-//@Autowired
-//private IPostService service;
-//    @Autowired
-//    private IPostService iPostService;
-//
-//    public PostController(IPostService service){
-//    this.service=service;
-//}
-
-//@GetMapping("/")
-//public String showPostPage() {
-//    return "postPage";
-//}
-//@PostMapping("/save")
-//    public Post savePost(
-//            @ModelAttribute Post post,
-//            Model model
-//                         ){
-//    service.savePost(post);
-//    int id = service.savePost(post).getPostId();
-//    String message = "Record with id : '"+id+"' is saved successfully !";
-//    model.addAttribute("message", message);
-//    return post;
-//}
-
 }

@@ -12,19 +12,10 @@ import java.util.List;
 @Service
 public class PostServiceImpl implements IPostService {
 
-
     @Autowired
     private PostRepository repo;
-    @Override
-    public Post savePost(Post post) {
-        return repo.save(new Post());
 
-    }
 
-    @Override
-    public List<Post> getAllPosts() {
-        return repo.findAll();
-    }
 
     @Override
     public Post getPostById(int id) {
