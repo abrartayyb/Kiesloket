@@ -28,7 +28,6 @@ public class Post {
     @Column (name ="published_by", nullable = true, length = 45)
     private String publishedBy;
 
-
     public Post(int postId, String title, String content, Timestamp publishingDate, String publishedBy) {
     this.postId = postId;
     this.title = title;
@@ -36,7 +35,7 @@ public class Post {
     this.publishingDate = publishingDate;
     this.publishedBy = publishedBy;
 }
-public Post(){
+    public Post(){
 
 }
 public int getPostId() {

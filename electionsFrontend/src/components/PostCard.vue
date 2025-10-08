@@ -18,7 +18,7 @@ async function send() {
     body: JSON.stringify(payload)
   }
 
-  const res = await fetch('http://localhost:8080/api/createPost', requestOptions)
+  const res = await fetch("http://localhost:8080/api/createPost", requestOptions)
   if (res.ok) {
     product.value = await res.json()
   }
