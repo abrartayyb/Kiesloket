@@ -7,5 +7,5 @@ import java.util.Optional;
 
 public interface PartyRepository extends JpaRepository<Party, String> {
 
-   Optional<Party>findAllById(int id);
+   Optional<Party> findAllByParty(int party );
 }
