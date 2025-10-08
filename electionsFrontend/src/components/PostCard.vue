@@ -1,9 +1,17 @@
 <script setup lang="ts">
-//ref:https://jasonwatmore.com/vue-3-http-post-request-examples
-// ref: https://w3collective.com/fetch-display-api-data-vue/
 
 import { ref } from 'vue'
 import type { PostResponseDto } from '@/dto/post.dto'
+
+/**
+ *  ref: https://w3collective.com/fetch-display-api-data-vue/
+ *  ref:https://jasonwatmore.com/vue-3-http-post-request-examples
+ *Simple form that binds title and content with v-model.
+ *On click, it POSTs the data to [http://localhost:8080/api/createPost](http://localhost:8080/api/createPost) as JSON and waits for the response.
+ *If successful, it saves the returned post in `product` and shows the saved ID, title, and content.
+ * @author: Abrar
+ */
+
 
 const product = ref<PostResponseDto | null>(null)
 const title = ref('')
@@ -18,7 +26,7 @@ async function send() {
     body: JSON.stringify(payload)
   }
 
-  const res = await fetch('http://localhost:8080/api/createPost', requestOptions)
+  const res = await fetch("http://localhost:8080/api/createPost", requestOptions)
   if (res.ok) {
     product.value = await res.json()
   }
@@ -28,11 +36,13 @@ async function send() {
 // v-if to check if the data exists
 // v-else to display the data and hide the loading text once the data has been fetched.
 // v-model binds the form element and the state(two way databinding).
+
 <template>
+  <h1 class="title">Kiesloket - Nieuwe Post</h1>
+<br>
   <div class="form-container">
   <label>Titel:</label>
   <input v-model="title" />
-
   <label>Inhoud:
 
   </label>
@@ -54,6 +64,7 @@ async function send() {
 
 
 <style scoped>
+
 .form-container {
   background: dodgerblue;
   padding: 9rem;
@@ -94,4 +105,7 @@ button:hover {
   background:#1c6ed6;
 }
 
+.title{
+  padding-left: 220px;
+}
 </style>

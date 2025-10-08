@@ -1,5 +1,12 @@
 package com.example.electionsbackend.dto.request;
 
+/**
+ *DTO for creating a post.
+ *It holds title, content, and publishedBy values.
+ * Includes empty+full constructors and getters/setters for JSON binding in Spring.
+ * @author: Abrar
+*/
+
 public class PostDto {
     private String title;
     private String content;

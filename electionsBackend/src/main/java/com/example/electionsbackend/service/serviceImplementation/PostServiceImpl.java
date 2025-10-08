@@ -12,34 +12,10 @@ import java.util.List;
 @Service
 public class PostServiceImpl implements IPostService {
 
-
     @Autowired
     private PostRepository repo;
-    @Override
-    public boolean savePost(PostDto postDto) {
-        try {
-
-            Post post = new Post();
-            post.setTitle(postDto.getTitle());
-            post.setContent(postDto.getContent());
-            post.setPublishedBy(postDto.getPublishedBy());
-
-            Post savedPost = repo.save(post);
-
-            return true;
-        } catch (Exception e) {
-
-            return false;
-        }
 
 
-
-    }
-
-//    @Override
-//    public List<Post> getAllPosts() {
-//        return repo.findAll();
-//    }
 
     @Override
     public Post getPostById(int id) {
