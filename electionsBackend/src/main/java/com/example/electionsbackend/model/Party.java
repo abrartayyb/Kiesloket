@@ -31,7 +31,7 @@ public class Party {
     @ElementCollection
     private List<String> opinion;
 
-    @Column(name = "seats", nullable = false)
+    @Column(name = "seats", nullable = true)
     private Integer seats;
 
     @Column(name = "website", nullable = false)
