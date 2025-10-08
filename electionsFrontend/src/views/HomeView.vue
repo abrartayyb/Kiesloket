@@ -1,5 +1,11 @@
 <script setup lang="ts">
 import {onMounted, ref} from "vue";
+/*
+On page load, it fetches "partijen.json" into a reactive list.
+The left welcome box shows a title, short text, and links to other pages.
+The right side shows the top 5 parties (name and seats) using slice(0, 5).
+*/
+
 
 interface Party{
   name: string
