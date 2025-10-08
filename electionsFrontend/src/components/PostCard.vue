@@ -1,9 +1,17 @@
 <script setup lang="ts">
-//ref:https://jasonwatmore.com/vue-3-http-post-request-examples
-// ref: https://w3collective.com/fetch-display-api-data-vue/
 
 import { ref } from 'vue'
 import type { PostResponseDto } from '@/dto/post.dto'
+
+/**
+ *  ref: https://w3collective.com/fetch-display-api-data-vue/
+ *  ref:https://jasonwatmore.com/vue-3-http-post-request-examples
+ *Simple form that binds title and content with v-model.
+ *On click, it POSTs the data to [http://localhost:8080/api/createPost](http://localhost:8080/api/createPost) as JSON and waits for the response.
+ *If successful, it saves the returned post in `product` and shows the saved ID, title, and content.
+ * @author: Abrar
+ */
+
 
 const product = ref<PostResponseDto | null>(null)
 const title = ref('')

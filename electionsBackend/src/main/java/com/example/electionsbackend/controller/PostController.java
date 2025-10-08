@@ -13,7 +13,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
-
+/**
+* Creates a REST controller under /api.
+* POST /api/createPost reads a PostDto, builds a Post, and saves it with PostRepository.
+* Returns the saved Post with HTTP 201 -> Created.
+* @author: Abrar
+*/
 @RestController
 @RequestMapping ("/api")
 public class PostController{
