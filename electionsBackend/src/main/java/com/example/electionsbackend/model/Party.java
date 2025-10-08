@@ -3,10 +3,10 @@ package com.example.electionsbackend.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
-/*
-JPA entity for the "parties" table.
-It has an auto generated id and fields like name, description, logo, leader, and active dates.
-Constructors plus getters/setters let JPA read the data.
+/**
+ *JPA entity for the "parties" table.
+ *It has an auto generated id and fields like name, description, logo, leader, and active dates.
+ *Constructors plus getters/setters let JPA read the data.
 */
 @Entity
 @Table(name = "parties")

@@ -28,7 +28,7 @@ public class HomePageController {
         return "homePage";
     }
 
-    /*
+    /**
      *
      * @ModelAttribute is an annotation that binds a method parameter or method
      return value to a named model attribute, and then it exposes it to a web view
@@ -51,7 +51,7 @@ public class HomePageController {
     }
 
 
-    /*
+    /**
     * ref: https://www.baeldung.com/spring-mvc-and-the-modelattribute-annotation
      */
     @PostMapping("/update")

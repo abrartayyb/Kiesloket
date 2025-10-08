@@ -1,9 +1,9 @@
 package com.example.electionsbackend.dto;
 
-/*
-data class, DTO for one party result.
-It holds a party name and a number of seats.
-It has an empty and a full constructor, plus getters/setters for JSON use in Spring.
+/**
+ *data class, DTO for one party result.
+ *It holds a party name and a number of seats.
+ *It has an empty and a full constructor, plus getters/setters for JSON use in Spring.
 */
 public class PartyResult {
     public String party;
