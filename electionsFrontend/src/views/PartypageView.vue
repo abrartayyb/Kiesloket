@@ -1,17 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from "vue";
-
-interface Party {
-  name: string;
-  logo: string;
-  factionleader: string;
-  factionleaderPicture: string;
-  info: string;
-  opinion: string[];
-  seats?: number;
-  founded?: number;
-  website?: string;
-}
+import { getAllParties, Party } from "@/services/partyPageOverviewService";
 
 const parties = ref<Party[]>([]);
 const chosenParties = ref<Party | null>(null);
@@ -45,13 +34,12 @@ const handleWebsiteClick = (event: Event) => {
   }
 };
 
+// Data ophalen uit backend bij het laden van de pagina
 onMounted(async () => {
   try {
-    const res = await fetch("/partijen.json");
-    if (!res.ok) throw new Error("Kon partijen niet ophalen");
-    parties.value = await res.json();
+    parties.value = await getAllParties();
   } catch (err) {
-    console.error(err);
+    console.error("Fout bij ophalen van partijen:", err);
   }
 });
 </script>
@@ -64,7 +52,7 @@ onMounted(async () => {
     <div class="grid-overview">
       <div
         v-for="partij in parties"
-        :key="partij.name"
+        :key="partij.partyId"
         class="party-tile"
         @click="chosenParties = partij"
       >
@@ -113,7 +101,9 @@ onMounted(async () => {
           @click="handleWebsiteClick"
         >
           Website
-          <span v-if="!chosenParties.website" class="tooltip">Geen website beschikbaar</span>
+          <span v-if="!chosenParties.website" class="tooltip">
+            Geen website beschikbaar
+          </span>
         </a>
       </div>
     </div>

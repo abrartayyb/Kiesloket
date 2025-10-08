@@ -1,407 +1,407 @@
-[
-  {
-    "name": "Volkspartij voor Vrijheid en Democratie",
-    "logo": "vvd_standaard_1080x1080_rond.png",
-    "factionleader": "Dilan Yeşilgöz-Zegerius",
-    "factionleaderPicture": "dilan.jpg",
-    "info": "Een rechtse liberale partij, maar met op onder meer ethisch gebied progressievere standpunten",
-    "opinion": [
-      "Veilige straten, strenger asielbeleid",
-      "Werken moet meer lonen en een huis voor iedereen die werkt.",
-      "Een sterker Nederland door een kleine overheid."
-    ],
-    "seats": 24,
-    "website": "https://www.vvd.nl/",
-    "founded": 1948
-  },
-  {
-    "name": "Partij voor de Vrijheid",
-    "logo": "Logo PVV_tcm181-113708.jpg",
-    "factionleader": "Geert Wilders",
-    "factionleaderPicture": "geert wilders.jpg",
-    "info": "Geldt als populistisch, met zowel conservatieve, liberale, 'rechtse' als 'linkse' standpunten",
-    "opinion": [
-      "Minder geld naar de Europese Unie",
-      "Afschaffen van het eigen risico",
-      "Btw op boodschappen naar 0%"
-    ],
-    "seats": 37,
-    "website": "https://www.pvv.nl/",
-    "founded": 2006
-  },
-  {
-    "name": "GroenLinks-PvdA",
-    "logo": "GroenLinksPvdA (2023).png",
-    "factionleader": "Frans Timmermans",
-    "factionleaderPicture": "frans timmermans.png",
-    "info": "Een progressieve partij, die duurzaamheid hoog in het vaandel heeft",
-    "opinion": [
-      "Verzet tegen uitbuiting en onderdrukking van groepen en volkeren",
-      "Het recht van ieder mens op een behoorlijke bestaanszekerheid, goede huisvesting en toereikende gemeenschapsvoorzieningen",
-      "Een rechtvaardige verdeling van macht, kennis, bezit, arbeid en inkomen, zowel in Nederland als op wereldschaal"
-    ],
-    "seats": 8,
-    "website": "https://www.groenlinkspvda.nl",
-    "founded": 2023
-  },
-  {
-    "name": "Nieuw Sociaal Contract",
-    "logo": "NSC_partijlogo.svg_.png",
-    "factionleader": "Eddy van Hijum",
-    "factionleaderPicture": "eddy.jpg",
-    "info": "Een partij die zich vooral richt op een andere, meer open bestuurscultuur",
-    "opinion": [
-      "Meer capaciteit en middelen voor onze veiligheidsdiensten",
-      "Wie werkt, moet een eerlijk loon verdienen en niet afhankelijk zijn van toeslagen",
-      "Bouwen van extra betaalbare huurwoningen en koopwoningen door corporaties en marktpartijen"
-    ],
-    "seats": 20,
-    "website": "https://partijnieuwsociaalcontract.nl/",
-    "founded": 2023
-  },
-  {
-    "name": "Democraten 66",
-    "logo": "D66_CMYK.png",
-    "factionleader": "Rob Jetten",
-    "factionleaderPicture": "rob jetten.jpg",
-    "info": "Een hervormingsgezinde sociaal-liberale partij",
-    "opinion": [
-      "Meer studentenwoningen",
-      "Gratis kinderopvang voor jonge gezinnen",
-      "Recht op veilige abortus"
-    ],
-    "seats": 9,
-    "website": "https://www.d66.nl/",
-    "founded": 1966
-  },
-  {
-    "name": "BoerBurgerBeweging",
-    "logo": "Logo_BBB_GROEN.png",
-    "factionleader": "Caroline van der Plas",
-    "factionleaderPicture": "caroline vd plas.png",
-    "info": "Een op het platteland gerichte partij die zich inzet voor het bestaansrecht van de Nederlandse voedselmakers en de gemeenschap op het platteland",
-    "opinion": [
-      "Goede zorg, scholen en OV, óók buiten de Randstad",
-      "Bescherm boeren, tuinders en vissers: zo blijven boodschappen zeker en betaalbaar",
-      "Betaalbare huizen voor starters en gezinnen, zonder verdringing door instroom"
-    ],
-    "seats": 8,
-    "website": "http://www.boerburgerbeweging.nl/",
-    "founded": 2019
-  },
-  {
-    "name": "Christen-Democratisch Appèl",
-    "logo": "logo_cda.jpg",
-    "factionleader": "Henri Bontenbal",
-    "factionleaderPicture": "bontenbal.jpg",
-    "info": "Een christelijk geïnspireerde partij in het centrum van het politieke spectrum",
-    "opinion": [
-      "We willen dat Nederland vooroploopt in het ontwikkelen van een volwaardige Europese pijler in de NAVO, met een Europese Veiligheidsraad",
-      "Ouders behouden de vrijheid een school te kiezen die past bij hun overtuiging, zolang de kwaliteit van het onderwijs gewaarborgd blijft",
-      "De ministeries van Defensie en Economische zaken gaan samen innoveren met bedrijven en onderwijsinstellingen"
-    ],
-    "seats": 5,
-    "website": "http://www.cda.nl/",
-    "founded": 1980
-  },
-  {
-    "name": "Socialistische Partij",
-    "logo": "logo_sp.png",
-    "factionleader": "Jimmy Dijk",
-    "factionleaderPicture": "jimmy dijk.jpg",
-    "info": "Een socialistische, eurosceptische partij en kent een sterke lokale, actiegerichte basis",
-    "opinion": [
-      "Kosten omlaag, inkomens omhoog!",
-      "Radicale democratisering. Politici moeten beter luisteren",
-      "Naar gratis openbaar vervoer in nationale handen"
-    ],
-    "seats": 5,
-    "website": "http://www.sp.nl/",
-    "founded": 1972
-  },
-  {
-    "name": "DENK",
-    "logo": "denk-tk.jpg",
-    "factionleader": "Stephan van Baarle",
-    "factionleaderPicture": "stephan van baarle.jpg",
-    "info": "Een partij die zich richt op respect voor alle Nederlanders",
-    "opinion": [
-      "Gratis lunch en ontbijt op scholen in kansarme wijken",
-      "Een minister instellen voor de Jongerenagenda",
-      "Verhoging van het minimumloon"
-    ],
-    "seats": 3,
-    "website": "http://www.bewegingdenk.nl/",
-    "founded": 2015
-  },
-  {
-    "name": "Partij voor de Dieren",
-    "logo": "partij_voor_de_dieren.jpg",
-    "factionleader": "Esther Ouwehand",
-    "factionleaderPicture": "esther ouwehand.jpg",
-    "info": "Beschouwt dieren als de allerzwaksten in de samenleving en wil dierenwelzijn terugbrengen op de politieke agenda",
-    "opinion": [
-      "Afschaffing van het eigen risico en een uitbreiding van het basispakket",
-      "Een krimp van de veestapel van 75% om de stikstofcrisis tegen te gaan en land vrij te maken om te bouwen",
-      "Een 'klimaatnorm' van 5% van het BBP om het klimaat- en stikstofprobleem op te lossen"
-    ],
-    "seats": 3,
-    "website": "https://www.partijvoordedieren.nl",
-    "founded": 2002
-  },
-  {
-    "name": "Forum voor Democratie",
-    "logo": "forum_v_democratie.jpg",
-    "factionleader": "Lidewij de Vos",
-    "factionleaderPicture": "lidewij de vos.jpg",
-    "info": "Een populistische, rechtse partij, die onder andere pleit voor het invoeren van directe vormen van democratie",
-    "opinion": [
-      "Stoppen met klimaat- en stikstofbeleid, gepaard met een heropening van het Gronings gasveld",
-      "Terugdringen van het aantal ambtenaren en wetgeving",
-      "Het verlaten van de EU"
-    ],
-    "seats": 3,
-    "website": "https://www.fvd.nl",
-    "founded": 2016
-  },
-  {
-    "name": "Staatkundig Gereformeerde Partij",
-    "logo": "logo_sgp_2016.jpg",
-    "factionleader": "Chris Stoffer",
-    "factionleaderPicture": "chris stoffer.jpg",
-    "info": "Een behoudende christelijke (reformatorische) partij, die strikt volgens Bijbelse normen politiek wil bedrijven",
-    "opinion": [
-      "Verbod op prostitutie, drugs en pornografie",
-      "Verbod op sociale media voor kinderen onder de 15 jaar",
-      "Inkorten van wettelijk legale grens en herinvoering bedenkperiode voor abortus"
-    ],
-    "seats": 3,
-    "website": "https://www.sgp.nl",
-    "founded": 1918
-  },
-  {
-    "name": "ChristenUnie",
-    "logo": "logo_christenunie_tcm181-104419.gif",
-    "factionleader": "Mirjam Bikker",
-    "factionleaderPicture": "mirjam bikker.jpg",
-    "info": "Een christelijke partij, met op sociaal en ecologisch gebied progressieve en op ethisch gebied behoudender standpunten",
-    "opinion": [
-      "Invoering van de maatschappelijke of militaire dienstplicht",
-      "Vereenvoudiging van het belasting- en toeslagenstelsel",
-      "Bestrijding van (kinder)armoede in Nederland"
-    ],
-    "seats": 3,
-    "website": "https://www.christenunie.nl",
-    "founded": 2004
-  },
-  {
-    "name": "Volt",
-    "logo": "volt_logo_max37mm1.jpg",
-    "factionleader": "Laurens Dassen",
-    "factionleaderPicture": "laurens dassen.jpg",
-    "info": "Een pan- en pro-Europese partij, die actief is in 30 landen in Europa. De partij wil de belangrijkste uitdagingen ook in Europees verband aangaan",
-    "opinion": [
-      "1 miljard euro extra naar cultuur",
-      "Sluiten van staalfabriek Tata Steel in IJmuiden",
-      "Een basisinkomen voor iedereen"
-    ],
-    "seats": 2,
-    "website": "https://voltnederland.org/",
-    "founded": 2018
-  },
-  {
-    "name": "JA21",
-    "logo": "ja21_logo_rgb.png",
-    "factionleader": "Joost Eerdmans",
-    "factionleaderPicture": "joost eerdmans.jpg",
-    "info": "Een liberale, rechtse partij die zich onder andere richt op minder regeldruk en een streng immigratiebeleid",
-    "opinion": [
-      "Strengere maatregelen tegen huiselijk geweld",
-      "Meer investeringen in defensie om de 5% NAVO-norm te behalen",
-      "Invoering van het correctief bindend referendum"
-    ],
-    "seats": 1,
-    "website": "https://www.ja21.nl",
-    "founded": 2020
-  },
-  {
-    "name": "Vrede voor Dieren",
-    "logo": "vrede voor dieren.png",
-    "factionleader": "Pascale Plusquin",
-    "factionleaderPicture": "pascale plusquin.jpg",
-    "info": "Vrede voor Dieren is een nieuwe politieke beweging die radicaal en exclusief kiest voor dieren, natuur en milieu",
-    "opinion": [
-      "Niet meegaan met de 5%-NAVO-norm",
-      "Meer vrijheden voor dieren",
-      "Meer geld voor natuurherstel en (her)bebossing)"
-    ],
-    "seats": "",
-    "website": "https://www.vredevoordieren.nl",
-    "founded": 2021
-  },
-  {
-    "name": "BVNL",
-    "logo": "bvnl.png",
-    "factionleader": "Wybren van Haga",
-    "factionleaderPicture": "wybren van haga.jpg",
-    "info": "BVNL ziet zich als een klassiek liberale partij met een cultureel-conservatieve inslag",
-    "opinion": [
-      "Invoering van een vlaktaks van 20%",
-      "Brede deregulering, ook bijvoorbeeld op de woningmarkt",
-      "Een asielstop"
-    ],
-    "seats": "",
-    "website": "https://www.bvnl.nl",
-    "founded": 2021
-  },
-  {
-    "name": "BIJ1",
-    "logo": "bij1.png",
-    "factionleader": "Tofik Dibi",
-    "factionleaderPicture": "tofik dibi.png",
-    "info": "BIJ1 stelt de gelijkheidwaardigheid tussen mensen centraal. De partij staat voor een samenleving met gelijke rechten en gelijke kansen voor iedereen.",
-    "opinion": [
-      "Kosten voor wonen, zorg, openbaar vervoer en boodschappen omlaag",
-      "Meer bescherming tegen racisme en fascisme en reparaties voor het koloniale verleden",
-      "Meer inspraak voor werknemers en studenten"
-    ],
-    "seats": 1,
-    "website": "https://www.bij1.org",
-    "founded": 2016
-  },
-  {
-    "name": "LP",
-    "logo": "LP.png",
-    "factionleader": "Tom van Lamoen",
-    "factionleaderPicture": "tom van lamoen.jpg",
-    "info": "De partij streeft naar maximale individuele vrijheid en een zo klein mogelijke overheid",
-    "opinion": [
-      "Het afschaffen van directe belastingen",
-      "Uit de NAVO en EU te stappen",
-      "Uitsluitend overheidstaken op het gebied van politie, justitie en defensie te hebben"
-    ],
-    "seats": "",
-    "website": "https://stemlp.nl/",
-    "founded": 2019
-  },
-  {
-    "name": "50PLUS",
-    "logo": "50Plus.png",
-    "factionleader": "Jan Struijs",
-    "factionleaderPicture": "jan struijs.jpg",
-    "info": "50PLUS is een niet-ideologische partij, brede volkspartij die met alle generaties wil werken aan vernieuwing en verbetering van de maatschappij",
-    "opinion": [
-      "Bescherming en verhoging van de AOW",
-      "Aanpassing van het Vluchtelingenverdrag",
-      "Meer woningen voor ouderen en nadruk op meer-generatiewoningen"
-    ],
-    "seats": "",
-    "website": "https://www.50pluspartij.nl",
-    "founded": 2011
-  },
-  {
-    "name": "Piratenpartij",
-    "logo": "Piratenpartij.webp",
-    "factionleader": "Matthijs Pontier",
-    "factionleaderPicture": "matthijs pontier.jpg",
-    "info": "De Piratenpartij is een partij die zich richt op privacybescherming",
-    "opinion": [
-      "Meer instrumenten om online en offline privacy te waarborgen",
-      "Meer inmenging van burgers, bijvoorbeeld door het invoeren van een bindend correctief referendum",
-      "Alle wetten toetsen aan 'burgerrechten'"
-    ],
-    "seats": "",
-    "website": "https://piratenpartij.nl",
-    "founded": 2006
-  },
-  {
-    "name": "FNP",
-    "logo": "FNP.webp",
-    "factionleader": "Aant Jelle Soepboer",
-    "factionleaderPicture": "aant jelle.jpg",
-    "info": "De partij strijdt niet voor zelfstandigheid van Friesland, maar pleit wel voor meer autonomie",
-    "opinion": [
-      "Inzetten op leefbare regio's, door voorzieningen daar te behouden en verbeteren",
-      "Ruimte voor lokale (cultuur)initiatieven",
-      "Minder centrale regels vanuit Den Haag en meer regiogerichte oplossingen"
-    ],
-    "seats": "",
-    "website": "https://www.fnp.frl/nl/",
-    "founded": 1962
-  },
-  {
-    "name": "Vrij Verbond",
-    "logo": "vrij verbond.png",
-    "factionleader": "Bart Burggraaf",
-    "factionleaderPicture": "bart burggraaf.jpg",
-    "info": "Wij zijn een rechts-progressieve partij die écht kiest voor vrijheid, verantwoordelijkheid en een slanke, betrouwbare overheid",
-    "opinion": [
-      "Lagere en vlakke belastingen over de gehele breedte",
-      "Minder regels voor ondernemers en afschaffing van cao's",
-      "Beperking regeldruk en inkrimping ambtenarenapparaat"
-    ],
-    "seats": "",
-    "website": "https://vrijverbond.nl",
-    "founded": 2022
-  },
-  {
-    "name": "DE LINIE",
-    "logo": "DeLinie.webp",
-    "factionleader": "Gerard van Hooft",
-    "factionleaderPicture": "gerard van hooft.jpg",
-    "info": "De Linie is een politieke partij die staat voor duidelijkheid, zekerheid en bescherming",
-    "opinion": [
-      "Behoud van cultuur en waarden",
-      "Bescherming van pensioen en inkomen",
-      "Realistische klimaat- en energieaanpak"
-    ],
-    "seats": "",
-    "website": "https://deliniepartij.nl/",
-    "founded": 2020
-  },
-  {
-    "name": "NL PLAN",
-    "logo": "NLPLan-1.png",
-    "factionleader": "Kok Chan",
-    "factionleaderPicture": "kok chan.jpg",
-    "info": "NL PLAN is een jonge politieke partij die zich inzet voor bestaanszekerheid, het herstel van een gelijk speelveld tussen alle politieke partijen, democratische transparantie, economische rechtvaardigheid, respect, een van de culturele hoekstenen van de Aziatische samenleving, en om m.n. de jongeren en Aziatische gemeenschappen in Nederland een stem te geven",
-    "opinion": [
-      "Herstel de woningmarkt met slimmer bouwen",
-      "Een Nederland zonder discriminatie",
-      "Kleine ondernemers overeind houden"
-    ],
-    "seats": "",
-    "website": "https://nlplan.nl",
-    "founded": 2021
-  },
-  {
-    "name": "ELLECT",
-    "logo": "ELLECT.webp",
-    "factionleader": "Joana Amoah",
-    "factionleaderPicture": "joana amoah.jpg",
-    "info": "De partij wil een samenleving opbouwen waarin rechtvaardigheid, waardigheid en integriteit centraal staan",
-    "opinion": [
-      "Wij willen politiek weer menselijk maken",
-      "Politiek gaat over mensen, niet over macht",
-      "Waardigheid en gerechtigheid voor iedereen, met aandacht voor kwetsbaren"
-    ],
-    "seats": "",
-    "website": "",
-    "founded": 2022
-  },
-  {
-    "name": "Partij voor de Rechtsstaat",
-    "logo": "PartijvoordeRechtsstaat.webp",
-    "factionleader": "Danielle Tulp",
-    "factionleaderPicture": "danielle tulp.jpg",
-    "info": "De partij zet vrouwenrechten centraal en pleit voor een nationaal noodplan tegen femicide en huiselijk geweld",
-    "opinion": [
-      "Meer aandacht voor mensenrechten, inclusief vrouwenrechten en inclusie",
-      "Een voorstel voor een nationaal noodplan tegen femicide en huiselijk geweld",
-      "Voorstellen om burgerschap en empathie (bij school) te vergroten"
-    ],
-    "seats": "",
-    "website": "",
-    "founded": 2018
-  }
-]
+//[
+//  {
+//    "name": "Volkspartij voor Vrijheid en Democratie",
+//    "logo": "vvd_standaard_1080x1080_rond.png",
+//    "factionleader": "Dilan Yeşilgöz-Zegerius",
+//    "factionleaderPicture": "dilan.jpg",
+//    "info": "Een rechtse liberale partij, maar met op onder meer ethisch gebied progressievere standpunten",
+//    "opinion": [
+//      "Veilige straten, strenger asielbeleid",
+//      "Werken moet meer lonen en een huis voor iedereen die werkt.",
+//      "Een sterker Nederland door een kleine overheid."
+//    ],
+//    "seats": 24,
+//    "website": "https://www.vvd.nl/",
+//    "founded": 1948
+//  },
+//  {
+//    "name": "Partij voor de Vrijheid",
+//    "logo": "Logo PVV_tcm181-113708.jpg",
+//    "factionleader": "Geert Wilders",
+//    "factionleaderPicture": "geert wilders.jpg",
+//    "info": "Geldt als populistisch, met zowel conservatieve, liberale, 'rechtse' als 'linkse' standpunten",
+//    "opinion": [
+//      "Minder geld naar de Europese Unie",
+//      "Afschaffen van het eigen risico",
+//      "Btw op boodschappen naar 0%"
+//    ],
+//    "seats": 37,
+//    "website": "https://www.pvv.nl/",
+//    "founded": 2006
+//  },
+//  {
+//    "name": "GroenLinks-PvdA",
+//    "logo": "GroenLinksPvdA (2023).png",
+//    "factionleader": "Frans Timmermans",
+//    "factionleaderPicture": "frans timmermans.png",
+//    "info": "Een progressieve partij, die duurzaamheid hoog in het vaandel heeft",
+//    "opinion": [
+//      "Verzet tegen uitbuiting en onderdrukking van groepen en volkeren",
+//      "Het recht van ieder mens op een behoorlijke bestaanszekerheid, goede huisvesting en toereikende gemeenschapsvoorzieningen",
+//      "Een rechtvaardige verdeling van macht, kennis, bezit, arbeid en inkomen, zowel in Nederland als op wereldschaal"
+//    ],
+//    "seats": 8,
+//    "website": "https://www.groenlinkspvda.nl",
+//    "founded": 2023
+//  },
+//  {
+//    "name": "Nieuw Sociaal Contract",
+//    "logo": "NSC_partijlogo.svg_.png",
+//    "factionleader": "Eddy van Hijum",
+//    "factionleaderPicture": "eddy.jpg",
+//    "info": "Een partij die zich vooral richt op een andere, meer open bestuurscultuur",
+//    "opinion": [
+//      "Meer capaciteit en middelen voor onze veiligheidsdiensten",
+//      "Wie werkt, moet een eerlijk loon verdienen en niet afhankelijk zijn van toeslagen",
+//      "Bouwen van extra betaalbare huurwoningen en koopwoningen door corporaties en marktpartijen"
+//    ],
+//    "seats": 20,
+//    "website": "https://partijnieuwsociaalcontract.nl/",
+//    "founded": 2023
+//  },
+//  {
+//    "name": "Democraten 66",
+//    "logo": "D66_CMYK.png",
+//    "factionleader": "Rob Jetten",
+//    "factionleaderPicture": "rob jetten.jpg",
+//    "info": "Een hervormingsgezinde sociaal-liberale partij",
+//    "opinion": [
+//      "Meer studentenwoningen",
+//      "Gratis kinderopvang voor jonge gezinnen",
+//      "Recht op veilige abortus"
+//    ],
+//    "seats": 9,
+//    "website": "https://www.d66.nl/",
+//    "founded": 1966
+//  },
+//  {
+//    "name": "BoerBurgerBeweging",
+//    "logo": "Logo_BBB_GROEN.png",
+//    "factionleader": "Caroline van der Plas",
+//    "factionleaderPicture": "caroline vd plas.png",
+//    "info": "Een op het platteland gerichte partij die zich inzet voor het bestaansrecht van de Nederlandse voedselmakers en de gemeenschap op het platteland",
+//    "opinion": [
+//      "Goede zorg, scholen en OV, óók buiten de Randstad",
+//      "Bescherm boeren, tuinders en vissers: zo blijven boodschappen zeker en betaalbaar",
+//      "Betaalbare huizen voor starters en gezinnen, zonder verdringing door instroom"
+//    ],
+//    "seats": 8,
+//    "website": "http://www.boerburgerbeweging.nl/",
+//    "founded": 2019
+//  },
+//  {
+//    "name": "Christen-Democratisch Appèl",
+//    "logo": "logo_cda.jpg",
+//    "factionleader": "Henri Bontenbal",
+//    "factionleaderPicture": "bontenbal.jpg",
+//    "info": "Een christelijk geïnspireerde partij in het centrum van het politieke spectrum",
+//    "opinion": [
+//      "We willen dat Nederland vooroploopt in het ontwikkelen van een volwaardige Europese pijler in de NAVO, met een Europese Veiligheidsraad",
+//      "Ouders behouden de vrijheid een school te kiezen die past bij hun overtuiging, zolang de kwaliteit van het onderwijs gewaarborgd blijft",
+//      "De ministeries van Defensie en Economische zaken gaan samen innoveren met bedrijven en onderwijsinstellingen"
+//    ],
+//    "seats": 5,
+//    "website": "http://www.cda.nl/",
+//    "founded": 1980
+//  },
+//  {
+//    "name": "Socialistische Partij",
+//    "logo": "logo_sp.png",
+//    "factionleader": "Jimmy Dijk",
+//    "factionleaderPicture": "jimmy dijk.jpg",
+//    "info": "Een socialistische, eurosceptische partij en kent een sterke lokale, actiegerichte basis",
+//    "opinion": [
+//      "Kosten omlaag, inkomens omhoog!",
+//      "Radicale democratisering. Politici moeten beter luisteren",
+//      "Naar gratis openbaar vervoer in nationale handen"
+//    ],
+//    "seats": 5,
+//    "website": "http://www.sp.nl/",
+//    "founded": 1972
+//  },
+//  {
+//    "name": "DENK",
+//    "logo": "denk-tk.jpg",
+//    "factionleader": "Stephan van Baarle",
+//    "factionleaderPicture": "stephan van baarle.jpg",
+//    "info": "Een partij die zich richt op respect voor alle Nederlanders",
+//    "opinion": [
+//      "Gratis lunch en ontbijt op scholen in kansarme wijken",
+//      "Een minister instellen voor de Jongerenagenda",
+//      "Verhoging van het minimumloon"
+//    ],
+//    "seats": 3,
+//    "website": "http://www.bewegingdenk.nl/",
+//    "founded": 2015
+//  },
+//  {
+//    "name": "Partij voor de Dieren",
+//    "logo": "partij_voor_de_dieren.jpg",
+//    "factionleader": "Esther Ouwehand",
+//    "factionleaderPicture": "esther ouwehand.jpg",
+//    "info": "Beschouwt dieren als de allerzwaksten in de samenleving en wil dierenwelzijn terugbrengen op de politieke agenda",
+//    "opinion": [
+//      "Afschaffing van het eigen risico en een uitbreiding van het basispakket",
+//      "Een krimp van de veestapel van 75% om de stikstofcrisis tegen te gaan en land vrij te maken om te bouwen",
+//      "Een 'klimaatnorm' van 5% van het BBP om het klimaat- en stikstofprobleem op te lossen"
+//    ],
+//    "seats": 3,
+//    "website": "https://www.partijvoordedieren.nl",
+//    "founded": 2002
+//  },
+//  {
+//    "name": "Forum voor Democratie",
+//    "logo": "forum_v_democratie.jpg",
+//    "factionleader": "Lidewij de Vos",
+//    "factionleaderPicture": "lidewij de vos.jpg",
+//    "info": "Een populistische, rechtse partij, die onder andere pleit voor het invoeren van directe vormen van democratie",
+//    "opinion": [
+//      "Stoppen met klimaat- en stikstofbeleid, gepaard met een heropening van het Gronings gasveld",
+//      "Terugdringen van het aantal ambtenaren en wetgeving",
+//      "Het verlaten van de EU"
+//    ],
+//    "seats": 3,
+//    "website": "https://www.fvd.nl",
+//    "founded": 2016
+//  },
+//  {
+//    "name": "Staatkundig Gereformeerde Partij",
+//    "logo": "logo_sgp_2016.jpg",
+//    "factionleader": "Chris Stoffer",
+//    "factionleaderPicture": "chris stoffer.jpg",
+//    "info": "Een behoudende christelijke (reformatorische) partij, die strikt volgens Bijbelse normen politiek wil bedrijven",
+//    "opinion": [
+//      "Verbod op prostitutie, drugs en pornografie",
+//      "Verbod op sociale media voor kinderen onder de 15 jaar",
+//      "Inkorten van wettelijk legale grens en herinvoering bedenkperiode voor abortus"
+//    ],
+//    "seats": 3,
+//    "website": "https://www.sgp.nl",
+//    "founded": 1918
+//  },
+//  {
+//    "name": "ChristenUnie",
+//    "logo": "logo_christenunie_tcm181-104419.gif",
+//    "factionleader": "Mirjam Bikker",
+//    "factionleaderPicture": "mirjam bikker.jpg",
+//    "info": "Een christelijke partij, met op sociaal en ecologisch gebied progressieve en op ethisch gebied behoudender standpunten",
+//    "opinion": [
+//      "Invoering van de maatschappelijke of militaire dienstplicht",
+//      "Vereenvoudiging van het belasting- en toeslagenstelsel",
+//      "Bestrijding van (kinder)armoede in Nederland"
+//    ],
+//    "seats": 3,
+//    "website": "https://www.christenunie.nl",
+//    "founded": 2004
+//  },
+//  {
+//    "name": "Volt",
+//    "logo": "volt_logo_max37mm1.jpg",
+//    "factionleader": "Laurens Dassen",
+//    "factionleaderPicture": "laurens dassen.jpg",
+//    "info": "Een pan- en pro-Europese partij, die actief is in 30 landen in Europa. De partij wil de belangrijkste uitdagingen ook in Europees verband aangaan",
+//    "opinion": [
+//      "1 miljard euro extra naar cultuur",
+//      "Sluiten van staalfabriek Tata Steel in IJmuiden",
+//      "Een basisinkomen voor iedereen"
+//    ],
+//    "seats": 2,
+//    "website": "https://voltnederland.org/",
+//    "founded": 2018
+//  },
+//  {
+//    "name": "JA21",
+//    "logo": "ja21_logo_rgb.png",
+//    "factionleader": "Joost Eerdmans",
+//    "factionleaderPicture": "joost eerdmans.jpg",
+//    "info": "Een liberale, rechtse partij die zich onder andere richt op minder regeldruk en een streng immigratiebeleid",
+//    "opinion": [
+//      "Strengere maatregelen tegen huiselijk geweld",
+//      "Meer investeringen in defensie om de 5% NAVO-norm te behalen",
+//      "Invoering van het correctief bindend referendum"
+//    ],
+//    "seats": 1,
+//    "website": "https://www.ja21.nl",
+//    "founded": 2020
+//  },
+//  {
+//    "name": "Vrede voor Dieren",
+//    "logo": "vrede voor dieren.png",
+//    "factionleader": "Pascale Plusquin",
+//    "factionleaderPicture": "pascale plusquin.jpg",
+//    "info": "Vrede voor Dieren is een nieuwe politieke beweging die radicaal en exclusief kiest voor dieren, natuur en milieu",
+//    "opinion": [
+//      "Niet meegaan met de 5%-NAVO-norm",
+//      "Meer vrijheden voor dieren",
+//      "Meer geld voor natuurherstel en (her)bebossing)"
+//    ],
+//    "seats": "",
+//    "website": "https://www.vredevoordieren.nl",
+//    "founded": 2021
+//  },
+//  {
+//    "name": "BVNL",
+//    "logo": "bvnl.png",
+//    "factionleader": "Wybren van Haga",
+//    "factionleaderPicture": "wybren van haga.jpg",
+//    "info": "BVNL ziet zich als een klassiek liberale partij met een cultureel-conservatieve inslag",
+//    "opinion": [
+//      "Invoering van een vlaktaks van 20%",
+//      "Brede deregulering, ook bijvoorbeeld op de woningmarkt",
+//      "Een asielstop"
+//    ],
+//    "seats": "",
+//    "website": "https://www.bvnl.nl",
+//    "founded": 2021
+//  },
+//  {
+//    "name": "BIJ1",
+//    "logo": "bij1.png",
+//    "factionleader": "Tofik Dibi",
+//    "factionleaderPicture": "tofik dibi.png",
+//    "info": "BIJ1 stelt de gelijkheidwaardigheid tussen mensen centraal. De partij staat voor een samenleving met gelijke rechten en gelijke kansen voor iedereen.",
+//    "opinion": [
+//      "Kosten voor wonen, zorg, openbaar vervoer en boodschappen omlaag",
+//      "Meer bescherming tegen racisme en fascisme en reparaties voor het koloniale verleden",
+//      "Meer inspraak voor werknemers en studenten"
+//    ],
+//    "seats": 1,
+//    "website": "https://www.bij1.org",
+//    "founded": 2016
+//  },
+//  {
+//    "name": "LP",
+//    "logo": "LP.png",
+//    "factionleader": "Tom van Lamoen",
+//    "factionleaderPicture": "tom van lamoen.jpg",
+//    "info": "De partij streeft naar maximale individuele vrijheid en een zo klein mogelijke overheid",
+//    "opinion": [
+//      "Het afschaffen van directe belastingen",
+//      "Uit de NAVO en EU te stappen",
+//      "Uitsluitend overheidstaken op het gebied van politie, justitie en defensie te hebben"
+//    ],
+//    "seats": "",
+//    "website": "https://stemlp.nl/",
+//    "founded": 2019
+//  },
+//  {
+//    "name": "50PLUS",
+//    "logo": "50Plus.png",
+//    "factionleader": "Jan Struijs",
+//    "factionleaderPicture": "jan struijs.jpg",
+//    "info": "50PLUS is een niet-ideologische partij, brede volkspartij die met alle generaties wil werken aan vernieuwing en verbetering van de maatschappij",
+//    "opinion": [
+//      "Bescherming en verhoging van de AOW",
+//      "Aanpassing van het Vluchtelingenverdrag",
+//      "Meer woningen voor ouderen en nadruk op meer-generatiewoningen"
+//    ],
+//    "seats": "",
+//    "website": "https://www.50pluspartij.nl",
+//    "founded": 2011
+//  },
+//  {
+//    "name": "Piratenpartij",
+//    "logo": "Piratenpartij.webp",
+//    "factionleader": "Matthijs Pontier",
+//    "factionleaderPicture": "matthijs pontier.jpg",
+//    "info": "De Piratenpartij is een partij die zich richt op privacybescherming",
+//    "opinion": [
+//      "Meer instrumenten om online en offline privacy te waarborgen",
+//      "Meer inmenging van burgers, bijvoorbeeld door het invoeren van een bindend correctief referendum",
+//      "Alle wetten toetsen aan 'burgerrechten'"
+//    ],
+//    "seats": "",
+//    "website": "https://piratenpartij.nl",
+//    "founded": 2006
+//  },
+//  {
+//    "name": "FNP",
+//    "logo": "FNP.webp",
+//    "factionleader": "Aant Jelle Soepboer",
+//    "factionleaderPicture": "aant jelle.jpg",
+//    "info": "De partij strijdt niet voor zelfstandigheid van Friesland, maar pleit wel voor meer autonomie",
+//    "opinion": [
+//      "Inzetten op leefbare regio's, door voorzieningen daar te behouden en verbeteren",
+//      "Ruimte voor lokale (cultuur)initiatieven",
+//      "Minder centrale regels vanuit Den Haag en meer regiogerichte oplossingen"
+//    ],
+//    "seats": "",
+//    "website": "https://www.fnp.frl/nl/",
+//    "founded": 1962
+//  },
+//  {
+//    "name": "Vrij Verbond",
+//    "logo": "vrij verbond.png",
+//    "factionleader": "Bart Burggraaf",
+//    "factionleaderPicture": "bart burggraaf.jpg",
+//    "info": "Wij zijn een rechts-progressieve partij die écht kiest voor vrijheid, verantwoordelijkheid en een slanke, betrouwbare overheid",
+//    "opinion": [
+//      "Lagere en vlakke belastingen over de gehele breedte",
+//      "Minder regels voor ondernemers en afschaffing van cao's",
+//      "Beperking regeldruk en inkrimping ambtenarenapparaat"
+//    ],
+//    "seats": "",
+//    "website": "https://vrijverbond.nl",
+//    "founded": 2022
+//  },
+//  {
+//    "name": "DE LINIE",
+//    "logo": "DeLinie.webp",
+//    "factionleader": "Gerard van Hooft",
+//    "factionleaderPicture": "gerard van hooft.jpg",
+//    "info": "De Linie is een politieke partij die staat voor duidelijkheid, zekerheid en bescherming",
+//    "opinion": [
+//      "Behoud van cultuur en waarden",
+//      "Bescherming van pensioen en inkomen",
+//      "Realistische klimaat- en energieaanpak"
+//    ],
+//    "seats": "",
+//    "website": "https://deliniepartij.nl/",
+//    "founded": 2020
+//  },
+//  {
+//    "name": "NL PLAN",
+//    "logo": "NLPLan-1.png",
+//    "factionleader": "Kok Chan",
+//    "factionleaderPicture": "kok chan.jpg",
+//    "info": "NL PLAN is een jonge politieke partij die zich inzet voor bestaanszekerheid, het herstel van een gelijk speelveld tussen alle politieke partijen, democratische transparantie, economische rechtvaardigheid, respect, een van de culturele hoekstenen van de Aziatische samenleving, en om m.n. de jongeren en Aziatische gemeenschappen in Nederland een stem te geven",
+//    "opinion": [
+//      "Herstel de woningmarkt met slimmer bouwen",
+//      "Een Nederland zonder discriminatie",
+//      "Kleine ondernemers overeind houden"
+//    ],
+//    "seats": "",
+//    "website": "https://nlplan.nl",
+//    "founded": 2021
+//  },
+//  {
+//    "name": "ELLECT",
+//    "logo": "ELLECT.webp",
+//    "factionleader": "Joana Amoah",
+//    "factionleaderPicture": "joana amoah.jpg",
+//    "info": "De partij wil een samenleving opbouwen waarin rechtvaardigheid, waardigheid en integriteit centraal staan",
+//    "opinion": [
+//      "Wij willen politiek weer menselijk maken",
+//      "Politiek gaat over mensen, niet over macht",
+//      "Waardigheid en gerechtigheid voor iedereen, met aandacht voor kwetsbaren"
+//    ],
+//    "seats": "",
+//    "website": "",
+//    "founded": 2022
+//  },
+//  {
+//    "name": "Partij voor de Rechtsstaat",
+//    "logo": "PartijvoordeRechtsstaat.webp",
+//    "factionleader": "Danielle Tulp",
+//    "factionleaderPicture": "danielle tulp.jpg",
+//    "info": "De partij zet vrouwenrechten centraal en pleit voor een nationaal noodplan tegen femicide en huiselijk geweld",
+//    "opinion": [
+//      "Meer aandacht voor mensenrechten, inclusief vrouwenrechten en inclusie",
+//      "Een voorstel voor een nationaal noodplan tegen femicide en huiselijk geweld",
+//      "Voorstellen om burgerschap en empathie (bij school) te vergroten"
+//    ],
+//    "seats": "",
+//    "website": "",
+//    "founded": 2018
+//  }
+//]
