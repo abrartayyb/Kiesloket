@@ -50,6 +50,11 @@ public ResponseEntity<Post> create(@RequestBody PostDto dto){
 Post saved = postRepository.save(post);
 return ResponseEntity.status(201).body(saved);
 }
+    /**
+     * Handles HTTP GET requests to retrieve all posts.
+     *
+     * @return a list of all posts in the system
+     */
 
     @GetMapping("/GetAllPost")
     public List<Post> getAllPosts() {

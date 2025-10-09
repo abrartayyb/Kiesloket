@@ -33,27 +33,31 @@ public class PostServiceImpl implements IPostService {
 
     }
 
+    /**
+     * Retrieves all posts from the database
+     * @return a list of posts
+     */
     @Override
     public List<Post> getAllPosts() {
         return repo.findAll();
     }
 
 
-
-    @Override
-    public Post getPostById(int id) {
-        return null;
-    }
-
-    @Override
-    public Post deletePostById(int id) {
-        return null;
-    }
-
-    @Override
-    public Post updatePostById(int id, Post post) {
-        return null;
-    }
+//
+//    @Override
+//    public Post getPostById(int id) {
+//        return null;
+//    }
+//
+//    @Override
+//    public Post deletePostById(int id) {
+//        return null;
+//    }
+//
+//    @Override
+//    public Post updatePostById(int id, Post post) {
+//        return null;
+//    }
 
 
 
