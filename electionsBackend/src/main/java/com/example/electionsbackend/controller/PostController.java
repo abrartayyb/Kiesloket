@@ -17,20 +17,17 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+* Creates a REST controller under /api.
+* POST /api/createPost reads a PostDto, builds a Post, and saves it with PostRepository.
+* Returns the saved Post with HTTP 201 -> Created.
+* @author: Abrar
+*/
 @RestController
 @RequestMapping ("/api")
-@CrossOrigin (
-        origins = {
-                "http://localhost:5173", "http://localhost:5174" },
-allowedHeaders = "*",
-        methods = {RequestMethod.GET, RequestMethod.POST, RequestMethod.PUT, RequestMethod.DELETE, RequestMethod.OPTIONS
-
-        }
-)
 public class PostController{
 
-@Autowired
-private IPostService service;
+
     @Autowired
     private PostRepository postRepository;
 
@@ -49,7 +46,7 @@ public ResponseEntity<Post> create(@RequestBody PostDto dto){
     Post post = new Post();
     post.setTitle(dto.getTitle());
     post.setContent(dto.getContent());
-    post.setPublishedBy(dto.getPublishedBy() == null || dto.getPublishedBy().equals("") ? null : dto.getPublishedBy().isBlank() ? "admin" : dto.getPublishedBy());
+    post.setPublishedBy(dto.getPublishedBy());
 Post saved = postRepository.save(post);
 return ResponseEntity.status(201).body(saved);
 }

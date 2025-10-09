@@ -6,6 +6,11 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.Date;
+/**
+JPA entity mapped to the post table with an auto increment id.
+Stores title, content, publishingDate, auto set with @CreationTimestamp and publishedBy.
+Constructors and getters/setters let JPA (and JSON) read and write the data.
+*/
 
 @Entity
 @Table(name = "post")
@@ -28,7 +33,6 @@ public class Post {
     @Column (name ="published_by", nullable = true, length = 45)
     private String publishedBy;
 
-
     public Post(int postId, String title, String content, Timestamp publishingDate, String publishedBy) {
     this.postId = postId;
     this.title = title;
@@ -36,7 +40,7 @@ public class Post {
     this.publishingDate = publishingDate;
     this.publishedBy = publishedBy;
 }
-public Post(){
+    public Post(){
 
 }
 public int getPostId() {
