@@ -1,23 +1,57 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import {createRouter, createWebHistory} from 'vue-router'
 
+// Lazy-loaded views
 const HomeView = () => import('../views/HomeView.vue')
 const PartyPage = () => import('../views/PartypageView.vue')
-const Simple = (name: string) => ({
-  name: `${name}Page`,
-  render: () => h('div', { style: 'padding:1rem' }, `${name} page coming soon…`)
-})
+const AboutView = () => import('../views/AboutView.vue')
+const ForumOverviewView = () => import('../views/ForumOverviewView.vue')
+const PostCard = () => import('../components/PostCard.vue')
+const PostDetailView = () => import('../views/PostDetailView.vue')
 
-import { h } from 'vue'
-
+// Define routes
 const routes = [
-  { path: '/', name: 'home', component: HomeView },
-  {path: '/partijen', name: 'partypage', component: PartyPage },
-  { path: '/about', name: 'about', component: Simple('Profiel') },
-
+  {
+    path: '/',
+    name: 'home',
+    component: HomeView,
+  },
+  {
+    path: '/partijen',
+    name: 'partypage',
+    component: PartyPage,
+  },
+  {
+    path: '/about',
+    name: 'about',
+    component: AboutView,
+  },
+  {
+    path: '/forum',
+    name: 'forumOverview',
+    component: ForumOverviewView,
+  },
+  {
+    path: '/post',
+    name: 'createPostForm',
+    component: PostCard,
+  },
+  {
+    path: '/posts/:id',
+    name: 'PostDetail',
+    component: PostDetailView,
+  },
+  {
+    path: '/logIn',
+    name: 'login',
+    component: () => import('../views/LogInView.vue'),
+  },
 ]
 
-export default createRouter({
+// Create and export router
+const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior: () => ({top: 0}),
 })
+
+export default router

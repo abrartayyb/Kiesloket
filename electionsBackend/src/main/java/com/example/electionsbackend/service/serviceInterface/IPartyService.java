@@ -3,7 +3,6 @@ package com.example.electionsbackend.service.serviceInterface;
 import com.example.electionsbackend.model.Party;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface IPartyService {
 
@@ -14,5 +13,5 @@ public interface IPartyService {
     public void deleteParty(int id);
 
 
-
 }
+

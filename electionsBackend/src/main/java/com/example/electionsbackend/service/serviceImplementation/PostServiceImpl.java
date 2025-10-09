@@ -1,0 +1,60 @@
+package com.example.electionsbackend.service.serviceImplementation;
+
+import com.example.electionsbackend.model.Post;
+import com.example.electionsbackend.repository.PostRepository;
+import com.example.electionsbackend.service.serviceInterface.IPostService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import com.example.electionsbackend.dto.request.PostDto;
+
+import java.util.List;
+
+@Service
+public class PostServiceImpl implements IPostService {
+
+    @Autowired
+    private PostRepository repo;
+    @Override
+    public boolean savePost(PostDto postDto) {
+        try {
+
+            Post post = new Post();
+            post.setTitle(postDto.getTitle());
+            post.setContent(postDto.getContent());
+            post.setPublishedBy(postDto.getPublishedBy());
+
+            Post savedPost = repo.save(post);
+
+            return true;
+        } catch (Exception e) {
+
+            return false;
+        }
+
+    }
+
+    @Override
+    public List<Post> getAllPosts() {
+        return repo.findAll();
+    }
+
+
+
+    @Override
+    public Post getPostById(int id) {
+        return null;
+    }
+
+    @Override
+    public Post deletePostById(int id) {
+        return null;
+    }
+
+    @Override
+    public Post updatePostById(int id, Post post) {
+        return null;
+    }
+
+
+
+}
