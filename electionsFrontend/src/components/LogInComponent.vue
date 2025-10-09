@@ -1,16 +1,17 @@
 <script setup lang="ts">
 import {ref} from 'vue'
+import {useRouter} from 'vue-router'
 import {LogInService} from '@/service/logInService.ts'
 import type {LogInRequestDto} from '@/dto/request/logInRequestDto'
 import type {LogInResponseDto} from '@/dto/response/logInResponseDto'
 
+const router = useRouter()
 const email = ref('')
 const password = ref('')
 const responseMessage = ref('')
 const isPositiveResponse = ref(false)
 
 async function logIn() {
-
   const request: LogInRequestDto = {
     email: email.value,
     password: password.value,
@@ -23,11 +24,17 @@ async function logIn() {
       // We have a valid response DTO
       responseMessage.value = data.returnMessage
       isPositiveResponse.value = data.success
+
+      // Navigate to home if login is successful
+      if (data.success) {
+        router.push('/')
+      }
     } else {
       // Failed to parse response or no data
       if (status >= 200 && status < 300) {
         responseMessage.value = 'Login successful!'
         isPositiveResponse.value = true
+        router.push('/')
       } else {
         responseMessage.value = `Server error: ${status}`
         isPositiveResponse.value = false
@@ -40,7 +47,6 @@ async function logIn() {
   }
 }
 </script>
-
 
 <template>
   <div class="login-container">
@@ -69,11 +75,11 @@ async function logIn() {
 
 <style scoped>
 .login-container {
+  height: 100vh;
+  width: 100vw;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
-  width: 100%;
   background-color: #f8f9fa;
   padding: 1rem;
   box-sizing: border-box;

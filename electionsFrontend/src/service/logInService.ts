@@ -2,7 +2,7 @@ import type {LogInRequestDto} from '@/dto/request/logInRequestDto'
 import type {LogInResponseDto} from '@/dto/response/logInResponseDto'
 
 export class LogInService {
-  private static readonly API_URL = 'http://localhost:8080/api/logIn'
+  private static readonly API_URL = 'http://localhost:8080/authentication/logIn'
 
   static async logIn(request: LogInRequestDto): Promise<{
     data: LogInResponseDto | null;
