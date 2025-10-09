@@ -95,6 +95,7 @@ async function logIn() {
 h2 {
   text-align: left;
   margin-bottom: 0.5rem;
+  color: black;
 }
 
 label {

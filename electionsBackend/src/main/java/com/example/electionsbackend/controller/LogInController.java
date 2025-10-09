@@ -12,7 +12,7 @@ import com.example.electionsbackend.dto.response.LogInResponseDto;
 import com.example.electionsbackend.service.serviceInterface.LogInServiceInterface;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/authentication")
 public class LogInController {
     private final LogInServiceInterface logInServiceInterface;
 
