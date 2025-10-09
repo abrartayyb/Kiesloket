@@ -46,5 +46,9 @@ Thumbs.db
 *.tar.gz
 *.rar
 
+### Apllication properties
+electionsBackend/src/main/resources/application.properties
+
 # MS-office files
 ~$*.*
+
