@@ -6,6 +6,7 @@ import type { PostResponseDto } from '@/dto/post.dto'
 /**
  *  ref: https://w3collective.com/fetch-display-api-data-vue/
  *  ref:https://jasonwatmore.com/vue-3-http-post-request-examples
+ *  ref: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
  *Simple form that binds title and content with v-model.
  *On click, it POSTs the data to [http://localhost:8080/api/createPost](http://localhost:8080/api/createPost) as JSON and waits for the response.
  *If successful, it saves the returned post in `product` and shows the saved ID, title, and content.
@@ -13,22 +14,30 @@ import type { PostResponseDto } from '@/dto/post.dto'
  */
 
 
-const product = ref<PostResponseDto | null>(null)
 const title = ref('')
 const content = ref('')
-ref('');
+const statusMsg = ref('')
+
 async function send() {
-  const payload = { title: title.value, content: content.value, publishedBy: 'admin' }
+  statusMsg.value = '' // make empty
+  const payload = {title: title.value, content: content.value, publishedBy: 'admin'}
 
-  const requestOptions = {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  }
+  try {
+    const res = await fetch('http://localhost:8080/api/createPost', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
 
-  const res = await fetch("http://localhost:8080/api/createPost", requestOptions)
-  if (res.ok) {
-    product.value = await res.json()
+    if (res.ok) {
+      statusMsg.value = 'Post is opgeslagen.'
+      title.value = ''
+      content.value = ''
+    } else {
+      statusMsg.value = ' opslaan mislukt'
+    }
+  } catch {
+    statusMsg.value = 'Geen verbinding met de server.'
   }
 }
 
@@ -53,13 +62,10 @@ async function send() {
 
   <button @click="send">Verstuur</button>
 
-  <p v-if="product"> opgeslagen ID: {{ product.idPost }}</p>
+  <p v-if="statusMsg">{{ statusMsg }}</p>
 
-  <div v-if="product">
-    <h3>{{ product.title }}</h3>
-    <p>{{ product.content }}</p>
   </div>
-  </div>
+
 </template>
 
 
