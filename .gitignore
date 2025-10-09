@@ -77,7 +77,6 @@ Thumbs.db
 /XMLParser/XMLParser/src/main/resources/GR2022
 /XMLParser/XMLParser/HELP.md
 /electionsBackend/src/main/java/com/example/electionsbackend/controller/HomePageController.java
-/electionsBackend/src/main/java/com/example/electionsbackend/service/serviceInterface/IPartyService.java
 /XMLParser/XMLParser/src/test/java/nl/hva/ict/sm3/backend/utils/xml/MunicipalityVotesParserTests.java
 /XMLParser/XMLParser/mvnw
 /XMLParser/XMLParser/mvnw.cmd
