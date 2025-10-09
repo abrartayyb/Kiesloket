@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { h } from 'vue'
 
 // Lazy-loaded views
 const HomeView = () => import('../views/HomeView.vue')
@@ -7,7 +6,7 @@ const PartyPage = () => import('../views/PartypageView.vue')
 const AboutView = () => import('../views/AboutView.vue')
 const ForumOverviewView = () => import('../views/ForumOverviewView.vue')
 const PostCard = () => import('../components/PostCard.vue')
-
+const PostDetailView = () => import('../views/PostDetailView.vue')
 
 // Define routes
 const routes = [
@@ -24,10 +23,10 @@ const routes = [
   {
     path: '/about',
     name: 'about',
-    component: AboutView, // or use: component: Simple('Profiel') if AboutView not ready
+    component: AboutView,
   },
   {
-    path: '/forumOverview',
+    path: '/forum',
     name: 'forumOverview',
     component: ForumOverviewView,
   },
@@ -35,12 +34,19 @@ const routes = [
     path: '/post',
     name: 'createPostForm',
     component: PostCard,
-  }
+  },
+  {
+    path: '/posts/:id',
+    name: 'PostDetail',
+    component: PostDetailView,
+  },
 ]
 
 // Create and export router
-export default createRouter({
+const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior: () => ({ top: 0 }),
 })
+
+export default router
