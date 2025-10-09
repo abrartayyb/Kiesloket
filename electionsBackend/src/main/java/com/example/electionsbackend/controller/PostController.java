@@ -37,7 +37,7 @@ public class PostController{
     private IPostService iPostService;
 
     public PostController(IPostService service){
-    this.service=service;
+//    this.service =service;
 }
 
 
