@@ -58,22 +58,22 @@ public void setTitle(String title) {
     this.title = title;
 }
 
-//public String getContent() {
-//    return content;
-//}
+public String getContent() {
+    return content;
+}
 public void setContent(String content) {
     this.content = content;
 }
-//public Timestamp getPublishingDate() {
-//    return publishingDate;
-//}
-//public void setPublishingDate(Timestamp publishingDate) {
-//    this.publishingDate = publishingDate;
-//}
+public Timestamp getPublishingDate() {
+    return publishingDate;
+}
+public void setPublishingDate(Timestamp publishingDate) {
+    this.publishingDate = publishingDate;
+}
 
-//public String getPublishedBy(){
-//    return publishedBy;
-//}
+public String getPublishedBy(){
+    return publishedBy;
+}
 public void setPublishedBy(String publishedBy){
     this.publishedBy = publishedBy;
 }

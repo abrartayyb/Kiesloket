@@ -58,7 +58,8 @@ export default defineComponent({
     /**
      * Pagination of forumoverview page, dictates how many posts are displayed per page based on filter and rounds it up.
      */
-    const posts = ref<{ postId: number; title: string; content: string }[]>([])
+    const posts = ref<{ postId: number; title: string; content: string; publishedBy: string;
+      publishingDate: string; }[]>([])
     const currentPage = ref(1)
     const postsPerPage = 8
 
@@ -79,7 +80,7 @@ export default defineComponent({
     }
 
     /**
-     * Script for search function in the forum overview, filters the posts and is not case sensetive.
+     * Script for search function in the forum overview, filters the posts and is not case-sensitive.
      */
     const input = ref('')
 
@@ -97,7 +98,7 @@ export default defineComponent({
     })
 
     /**
-     * Get allAllposts API request sends a request to to the backend to get post values in json format.
+     * Get allAllPosts API request sends a request  to the backend to get post values in json format.
      */
     async function getAllPosts() {
       try {
