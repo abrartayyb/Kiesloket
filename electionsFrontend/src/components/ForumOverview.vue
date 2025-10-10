@@ -1,7 +1,6 @@
 <template>
   <div class="page">
     <navbar />
-
     <main class="container forum-overview">
       <div class="board">Forum Overview</div>
       <div class="questionboard">
@@ -56,6 +55,9 @@ export default defineComponent({
   name: 'ForumOverviewView',
   components: { Navbar, ForumCard },
   setup() {
+    /**
+     * Pagination of forumoverview page, dictates how many posts are displayed per page based on filter and rounds it up.
+     */
     const posts = ref<{ postId: number; title: string; content: string }[]>([])
     const currentPage = ref(1)
     const postsPerPage = 8
@@ -76,6 +78,9 @@ export default defineComponent({
       }
     }
 
+    /**
+     * Script for search function in the forum overview, filters the posts and is not case sensetive.
+     */
     const input = ref('')
 
     watch(input, () => {
@@ -91,6 +96,9 @@ export default defineComponent({
       )
     })
 
+    /**
+     * Get allAllposts API request sends a request to to the backend to get post values in json format.
+     */
     async function getAllPosts() {
       try {
         const res = await fetch('http://localhost:8080/api/GetAllPost')
