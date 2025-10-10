@@ -33,6 +33,7 @@ public class PostServiceImpl implements IPostService {
             repo.save(post);
             return true;
         } catch (Exception e) {
+            System.out.println(e.getMessage());
             return false;
         }
     }

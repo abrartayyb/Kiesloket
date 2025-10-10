@@ -28,7 +28,7 @@ import java.util.List;
 @CrossOrigin(
         origins = "http://localhost:5174",
         allowedHeaders = "*",
-        methods = {RequestMethod.GET, RequestMethod.POST, RequestMethod.PUT, RequestMethod.DELETE, RequestMethod.OPTIONS}
+        methods = {RequestMethod.GET, RequestMethod.POST}
 )
 public class PostController{
 
@@ -41,13 +41,11 @@ public class PostController{
 
     @PostMapping("/createPost")
     public ResponseEntity<?> create(@RequestBody PostDto dto){
-        if (!iPostService.savePost(dto)) {
-            return ResponseEntity.badRequest().body("Post could not be found");
-
-        } else if (iPostService.savePost(dto)){
-            return ResponseEntity.ok().body("post is saved!");
+        boolean saved = iPostService.savePost(dto);
+        if (!saved) {
+            return ResponseEntity.badRequest().body("post not saved");
         }
-        return ResponseEntity.status(HttpStatus.valueOf(500)).body("Error!");
+        return ResponseEntity.status(HttpStatus.CREATED).body("Post saved!");
     }
 
 

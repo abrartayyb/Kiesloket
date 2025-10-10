@@ -33,8 +33,6 @@ async function send() {
       statusMsg.value = 'Post is opgeslagen.'
       title.value = ''
       content.value = ''
-    } else {
-      statusMsg.value = ' opslaan mislukt'
     }
   } catch {
     statusMsg.value = 'Geen verbinding met de server.'

@@ -9,7 +9,7 @@ import java.sql.Date;
 public class Password {
     // FK userID
     @Id
-    @Column(name = "user_email", nullable = false, unique = true)
+    @Column(nullable = false, unique = true)
     private String userEmail;
 
     @Column(name = "username", nullable = false, unique = true)
