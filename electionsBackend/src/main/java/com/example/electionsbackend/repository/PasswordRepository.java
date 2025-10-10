@@ -11,9 +11,5 @@ public interface PasswordRepository extends CrudRepository<Password, String> {
      * For future login implementation --
      * Fetch password using email to check against filled out password
      */
-
-    /**
-     * For future login implementation --
-     * Fetch password using username to check against filled out password
-     */
+    Password findByUserEmail(String userEmail);
 }

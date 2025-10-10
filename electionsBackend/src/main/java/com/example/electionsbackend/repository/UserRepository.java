@@ -17,4 +17,9 @@ public interface UserRepository extends CrudRepository<User, String> {
      * Check if username already exists
      */
     List<User> getUsersByUserName(String username);
+
+    /**
+     * Get User by email, for getting userRole and username
+     */
+    User getUserByEmail(String Email);
 }

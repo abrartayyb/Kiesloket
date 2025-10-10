@@ -48,3 +48,13 @@ Thumbs.db
 
 # MS-office files
 ~$*.*
+
+### Dataset ##
+**/Dataset1/
+**/Opmerkingen bestanden.txt/
+**/DataSet/
+
+### Apllication properties
+electionsBackend/src/main/resources/application.properties
+
+
