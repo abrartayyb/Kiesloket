@@ -76,8 +76,8 @@ async function send() {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin-left: 220px;
-
+  max-width: 700px;
+  margin: 0 auto;
 
 }
 label {
@@ -88,12 +88,14 @@ label {
 
 input {
   width: 400px;
+  height: 35px;
   font-family: Arial;
 
 }
 
 textarea {
   font-family: Arial;
+  height: 50px;
 }
 button{
   background: #070707;
@@ -110,6 +112,7 @@ button:hover {
 }
 
 .title{
-  padding-left: 220px;
+  max-width: 1100px;
+  margin: 2rem auto 1rem;
 }
 </style>
