@@ -49,93 +49,55 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref, computed, onMounted, watch } from 'vue'
+<script lang="ts" setup>
+import { onMounted, ref, computed, watch } from 'vue'
+import { getAllPosts, type Post } from '@/service/forumService.ts'
 import ForumCard from '@/components/ForumCard.vue'
 import Navbar from '@/components/icons/Navbar.vue'
 
-export default defineComponent({
-  name: 'ForumOverviewView',
-  components: { Navbar, ForumCard },
-  setup() {
-    /**
-     * Pagination of forumoverview page, dictates how many posts are displayed per page based on filter and rounds it up.
-     */
-    const posts = ref<{ postId: number; title: string; content: string; publishedBy: string;
-      publishingDate: string; }[]>([])
-    const currentPage = ref(1)
-    const postsPerPage = 8
+const posts = ref<Post[]>([])
+const input = ref('')
+const currentPage = ref(1)
+const postsPerPage = 8
 
-    const paginatedPosts = computed(() => {
-      const start = (currentPage.value - 1) * postsPerPage
-      const end = start + postsPerPage
-      return filteredPosts.value.slice(start, end)
-    })
+const filteredPosts = computed(() => {
+  if (input.value.length <= 2) return posts.value
+  const search = input.value.toLowerCase()
+  return posts.value.filter((post) => {
+    const title = post.title?.toLowerCase() ?? ''
+    const content = post.content?.toLowerCase() ?? ''
+    return title.includes(search) || content.includes(search)
+  })
+})
 
-    const totalPages = computed(() => {
-      return Math.ceil(filteredPosts.value.length / postsPerPage)
-    })
+const paginatedPosts = computed(() => {
+  const start = (currentPage.value - 1) * postsPerPage
+  const end = start + postsPerPage
+  return filteredPosts.value.slice(start, end)
+})
 
-    const goToPage = (page: number) => {
-      if (page >= 1 && page <= totalPages.value) {
-        currentPage.value = page
-      }
-    }
+const totalPages = computed(() => {
+  return Math.ceil(filteredPosts.value.length / postsPerPage)
+})
 
-    /**
-     * Script for search function in the forum overview, filters the posts and is not case-sensitive.
-     */
-    const input = ref('')
+function goToPage(page: number) {
+  if (page >= 1 && page <= totalPages.value) {
+    currentPage.value = page
+  }
+}
 
-    watch(input, () => {
-      currentPage.value = 1
-    })
+watch(input, () => {
+  currentPage.value = 1
+})
 
-    const filteredPosts = computed(() => {
-      if (input.value.length <= 2) return posts.value
-      const search = input.value.toLowerCase()
-      return posts.value.filter((post) => {
-        const title = post.title?.toLowerCase() ?? ''
-        const content = post.content?.toLowerCase() ?? ''
-        return title.includes(search) || content.includes(search)
-      })
-    })
-
-    /**
-     * Get allAllPosts API request sends a request  to the backend to get post values in json format.
-     */
-    async function getAllPosts() {
-      try {
-        const res = await fetch('http://localhost:8080/api/GetAllPost')
-        if (!res.ok) {
-          console.error('Fetch failed with status:', res.status)
-          return
-        }
-
-        const data = await res.json()
-        console.log('Fetched posts:', data)
-        posts.value = data
-      } catch (error) {
-        console.error('Fetch error:', error)
-      }
-    }
-
-    onMounted(() => {
-      getAllPosts()
-    })
-
-    return {
-      posts,
-      paginatedPosts,
-      currentPage,
-      totalPages,
-      goToPage,
-      input,
-      filteredPosts,
-    }
-  },
+onMounted(async () => {
+  const data = await getAllPosts()
+  if (data) {
+    posts.value = data
+  }
 })
 </script>
+
 
 <style scoped>
 .page {
