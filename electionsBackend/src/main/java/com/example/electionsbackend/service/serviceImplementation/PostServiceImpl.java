@@ -48,21 +48,6 @@ public class PostServiceImpl implements IPostService {
     }
 
 
-//
-//    @Override
-//    public Post getPostById(int id) {
-//        return null;
-//    }
-//
-//    @Override
-//    public Post deletePostById(int id) {
-//        return null;
-//    }
-//
-//    @Override
-//    public Post updatePostById(int id, Post post) {
-//        return null;
-//    }
 
 
 
