@@ -3,8 +3,11 @@
     <navbar />
     <main class="container forum-overview">
       <div class="board">Forum Overview</div>
+      <RouterLink to="/post" class="btn">Posten</RouterLink>
+      <br>
+      <br>
       <div class="questionboard">
-        <input type="text" v-model="input" placeholder="Search posts..." class="search-input" />
+        <input type="text" v-model="input" placeholder="Zoek voor een post..." class="search-input" />
 
         <div class="item error" v-if="input.length > 2 && filteredPosts.length === 0">
           <p>No results found!</p>
