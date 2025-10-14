@@ -1,7 +1,7 @@
 <script setup lang="ts">
 
-import {ref} from 'vue'
-import type {PostResponseDto} from '@/dto/post.dto'
+import { ref } from 'vue'
+import type { PostResponseDto } from '@/dto/post.dto'
 
 /**
  *  ref: https://w3collective.com/fetch-display-api-data-vue/
@@ -25,7 +25,7 @@ async function send() {
   try {
     const res = await fetch('http://localhost:8080/api/createPost', {
       method: 'POST',
-      headers: {'Content-Type': 'application/json'},
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     })
 
@@ -46,22 +46,21 @@ async function send() {
 
 <template>
   <h1 class="title">Kiesloket - Nieuwe Post</h1>
-
-
+<br>
   <div class="form-container">
-    <label>Titel:</label>
-    <input v-model="title"/>
-    <label>Inhoud:
+  <label>Titel:</label>
+  <input v-model="title" />
+  <label>Inhoud:
 
-    </label>
+  </label>
 
-    <textarea v-model="content">
+  <textarea v-model="content">
 
   </textarea>
 
-    <button @click="send">Verstuur</button>
+  <button @click="send">Verstuur</button>
 
-    <p v-if="statusMsg">{{ statusMsg }}</p>
+  <p v-if="statusMsg">{{ statusMsg }}</p>
 
   </div>
 
@@ -81,7 +80,6 @@ async function send() {
   margin: 0 auto;
 
 }
-
 label {
   color: black;
   font-size: 1.4rem;
@@ -99,8 +97,7 @@ textarea {
   font-family: Arial;
   height: 50px;
 }
-
-button {
+button{
   background: #070707;
   color: #faf8f8;
   border: none;
@@ -111,12 +108,11 @@ button {
 }
 
 button:hover {
-  background: #1c6ed6;
+  background:#1c6ed6;
 }
 
-.title {
+.title{
   max-width: 1100px;
   margin: 2rem auto 1rem;
 }
 </style>
-
