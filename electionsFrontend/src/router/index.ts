@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import {createRouter, createWebHistory} from 'vue-router'
 
 // Lazy-loaded views
 const HomeView = () => import('../views/HomeView.vue')
@@ -40,13 +40,18 @@ const routes = [
     name: 'PostDetail',
     component: PostDetailView,
   },
+  {
+    path: '/logIn',
+    name: 'login',
+    component: () => import('../views/LogInView.vue'),
+  },
 ]
 
 // Create and export router
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior: () => ({top: 0}),
 })
 
 export default router
