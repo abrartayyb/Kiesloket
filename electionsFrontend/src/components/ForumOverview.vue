@@ -1,6 +1,5 @@
 <template>
   <div class="page">
-    <navbar />
     <main class="container forum-overview">
       <div class="board">Forum Overview</div>
       <RouterLink to="/post" class="btn">Posten</RouterLink>
@@ -53,7 +52,6 @@
 import { onMounted, ref, computed, watch } from 'vue'
 import { getAllPosts, type Post } from '@/service/forumService.ts'
 import ForumCard from '@/components/ForumCard.vue'
-import Navbar from '@/components/icons/Navbar.vue'
 
 const posts = ref<Post[]>([])
 const input = ref('')
