@@ -1,8 +1,6 @@
 
 <template>
   <div class="page">
- <navbar/>
-
     <main class="container forum-overview">
       <div class="board">Forum Overview</div>
       <div class="questionboard">
