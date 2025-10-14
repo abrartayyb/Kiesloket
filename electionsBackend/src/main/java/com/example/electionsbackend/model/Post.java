@@ -44,7 +44,8 @@ public class Post {
     this.publishingDate = publishingDate;
     this.publishedBy = publishedBy;
 }
-    public Post(){
+
+public Post(){
 
 }
 public int getPostId() {
@@ -54,9 +55,6 @@ public void setPostId(int post) {
     this.postId = post;
 }
 
-public String getTitle() {
-    return title;
-}
 public void setTitle(String title) {
     this.title = title;
 }
