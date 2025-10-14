@@ -55,9 +55,6 @@ public void setPostId(int post) {
     this.postId = post;
 }
 
-//public String getTitle() {
-//    return title;
-//}
 public void setTitle(String title) {
     this.title = title;
 }
