@@ -39,7 +39,7 @@ public class HomePageController {
             Model model
     ) {
         service.saveParty(party);
-        int id = service.saveParty(party).getParty();
+        int id = service.saveParty(party).getPartyId();
         return "homePage";
     }
 
@@ -61,7 +61,7 @@ public class HomePageController {
            RedirectAttributes redirectAttributes
     ) {
         service.updateParty(party);
-        int id = service.getPartyById( party.getParty()).getParty();
+        int id = service.getPartyById( party.getPartyId()).getPartyId();
         redirectAttributes.addAttribute("id", id);
         return "redirect:/party/getLatestParties";
     }

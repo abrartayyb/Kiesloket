@@ -2,59 +2,69 @@ package com.example.electionsbackend.model;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDate;
-/**
- *JPA entity for the "parties" table.
- *It has an auto generated id and fields like name, description, logo, leader, and active dates.
- *Constructors plus getters/setters let JPA read the data.
-*/
+import java.util.List;
+
 @Entity
 @Table(name = "parties")
 public class Party {
+
     @Id
-    @GeneratedValue(strategy= GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "idParty", nullable = false, unique = true)
-    private int party;
+    private int partyId;
 
     @Column(name = "name", nullable = false, unique = true, length = 50)
     private String name;
 
-    @Column(name = "discription", nullable = false, length = 300)
-    private String discription;
-
     @Column(name = "logo_url", unique = true)
     private String logo;
 
-    @Column(name = "party_leader", nullable = false)
-    private String leader;
+    @Column(name = "faction_leader", nullable = false)
+    private String factionleader;
 
-    @Column(name = "active_since", nullable = false)
-    private LocalDate activeSince;
+    @Column(name = "faction_leader_picture", nullable = false)
+    private String factionleaderPicture;
 
-    @Column(name = "active_until", nullable = false)
-    private LocalDate activeUntil;
+    @Column(length = 1000, name = "info", nullable = false)
+    private String info;
 
+    @ElementCollection
+    private List<String> opinion;
 
-    public Party(int Party, String name, String discription, String logo, String leader, LocalDate activeSince, LocalDate activeUntil) {
-        this.party = party;
-        this.name = name;
-        this.discription = discription;
-        this.logo = logo;
-        this.leader = leader;
-        this.activeSince = activeSince;
-        this.activeUntil = activeUntil;
-    }
+    @Column(name = "seats", nullable = true)
+    private Integer seats;
+
+    @Column(name = "website", nullable = false)
+    private String website;
+
+    @Column(name = "founded", nullable = false)
+    private Integer founded;
 
     public Party() {
     }
 
-
-    public int getParty() {
-        return party;
+    public Party(String name, String logo, String factionleader, String factionleaderPicture, String info,
+                 List<String> opinion, Integer seats, String website, Integer founded) {
+        this.name = name;
+        this.logo = logo;
+        this.factionleader = factionleader;
+        this.factionleaderPicture = factionleaderPicture;
+        this.info = info;
+        this.opinion = opinion;
+        this.seats = seats;
+        this.website = website;
+        this.founded = founded;
     }
 
-    public void setParty(int party) {
-        this.party = party;
+    // Getters & setters hieronder
+
+
+    public int getPartyId() {
+        return partyId;
+    }
+
+    public void setPartyId(int partyId) {
+        partyId = partyId;
     }
 
     public String getName() {
@@ -65,14 +75,6 @@ public class Party {
         this.name = name;
     }
 
-    public String getDiscription() {
-        return discription;
-    }
-
-    public void setDiscription(String discription) {
-        this.discription = discription;
-    }
-
     public String getLogo() {
         return logo;
     }
@@ -81,31 +83,59 @@ public class Party {
         this.logo = logo;
     }
 
-    public String getLeader() {
-        return leader;
+    public String getFactionleader() {
+        return factionleader;
     }
 
-    public void setLeader(String leader) {
-        this.leader = leader;
+    public void setFactionleader(String factionleader) {
+        this.factionleader = factionleader;
     }
 
-    public LocalDate getActiveSince() {
-        return activeSince;
+    public String getFactionleaderPicture() {
+        return factionleaderPicture;
     }
 
-    public void setActiveSince(LocalDate activeSince) {
-        this.activeSince = activeSince;
+    public void setFactionleaderPicture(String factionleaderPicture) {
+        this.factionleaderPicture = factionleaderPicture;
     }
 
-    public LocalDate getActiveUntil() {
-        return activeUntil;
+    public String getInfo() {
+        return info;
     }
 
-    public void setActiveUntil(LocalDate activeUntil) {
-        this.activeUntil = activeUntil;
+    public void setInfo(String info) {
+        this.info = info;
     }
 
+    public List<String> getOpinion() {
+        return opinion;
+    }
 
+    public void setOpinion(List<String> opinion) {
+        this.opinion = opinion;
+    }
+
+    public Integer getSeats() {
+        return seats;
+    }
+
+    public void setSeats(Integer seats) {
+        this.seats = seats;
+    }
+
+    public String getWebsite() {
+        return website;
+    }
+
+    public void setWebsite(String website) {
+        this.website = website;
+    }
+
+    public Integer getFounded() {
+        return founded;
+    }
+
+    public void setFounded(Integer founded) {
+        this.founded = founded;
+    }
 }
-
-
