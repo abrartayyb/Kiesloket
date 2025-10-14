@@ -6,7 +6,7 @@ export interface PostCreateDto {
 }
 
 export interface PostResponseDto {
-  idPost: number
+  postId: number
   title: string
   content: string
   publishingDate: string

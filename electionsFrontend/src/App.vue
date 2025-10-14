@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { RouterView } from 'vue-router'
+import {RouterView} from 'vue-router'
+import Navbar from "@/components/icons/Navbar.vue";
 </script>
 
 <template>
-
-  <RouterView />
+  <Navbar/>
+  <RouterView/>
 </template>
 
 <style scoped>

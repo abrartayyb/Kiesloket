@@ -15,7 +15,9 @@ Constructors and getters/setters let JPA (and JSON) read and write the data.
 @Entity
 @Table(name = "post")
 public class Post {
+
     @Id
+    // remove the names!
     @GeneratedValue(strategy = GenerationType.IDENTITY) // AUTO_INCREMENT
     @Column(name = "idpost", nullable = false, unique = true)
     private int postId;
@@ -30,6 +32,8 @@ public class Post {
     @Column(name = "publishing_date", nullable = false, updatable = false)
     private Timestamp publishingDate;
 
+    // type  user
+    // many to one
     @Column (name ="published_by", nullable = true, length = 45)
     private String publishedBy;
 

@@ -25,40 +25,33 @@ import java.util.List;
 */
 @RestController
 @RequestMapping ("/api")
+@CrossOrigin(
+        origins = "http://localhost:5174",
+        allowedHeaders = "*",
+        methods = {RequestMethod.GET, RequestMethod.POST}
+)
 public class PostController{
 
-
-    @Autowired
-    private PostRepository postRepository;
-
-    @Autowired
-    private PostServiceImpl postServiceImpl;
-    @Autowired
     private IPostService iPostService;
 
-    public PostController(IPostService service){
-//    this.service =service;
+    public PostController(IPostService iPostService){
+    this.iPostService = iPostService;
 }
 
 
-@PostMapping("/createPost")
-public ResponseEntity<Post> create(@RequestBody PostDto dto){
-    Post post = new Post();
-    post.setTitle(dto.getTitle());
-    post.setContent(dto.getContent());
-    post.setPublishedBy(dto.getPublishedBy());
-Post saved = postRepository.save(post);
-return ResponseEntity.status(201).body(saved);
-}
-    /**
-     * Handles HTTP GET requests to retrieve all posts.
-     *
-     * @return a list of all posts in the system
-     */
+    @PostMapping("/createPost")
+    public ResponseEntity<?> create(@RequestBody PostDto dto){
+        boolean saved = iPostService.savePost(dto);
+        if (!saved) {
+            return ResponseEntity.badRequest().body("post not saved");
+        }
+        return ResponseEntity.status(HttpStatus.CREATED).body("Post saved!");
+    }
+
 
     @GetMapping("/GetAllPost")
     public List<Post> getAllPosts() {
-        return postServiceImpl.getAllPosts();
+        return iPostService.getAllPosts();
     }
 
 //@GetMapping("/")

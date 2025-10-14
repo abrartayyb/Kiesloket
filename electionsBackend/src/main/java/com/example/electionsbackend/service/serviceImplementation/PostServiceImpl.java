@@ -16,21 +16,26 @@ public class PostServiceImpl implements IPostService {
     private PostRepository repo;
     @Override
     public boolean savePost(PostDto postDto) {
-        try {
+        if (!assignValues(postDto)){
+            return false;
+        }
 
+        return true;
+    }
+
+    private boolean assignValues(PostDto postDto){
+        try {
             Post post = new Post();
             post.setTitle(postDto.getTitle());
             post.setContent(postDto.getContent());
             post.setPublishedBy(postDto.getPublishedBy());
 
-            Post savedPost = repo.save(post);
-
+            repo.save(post);
             return true;
         } catch (Exception e) {
-
+            System.out.println(e.getMessage());
             return false;
         }
-
     }
 
     /**
