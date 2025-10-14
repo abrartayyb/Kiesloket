@@ -90,11 +90,12 @@ export default defineComponent({
 
     const filteredPosts = computed(() => {
       if (input.value.length <= 2) return posts.value
-      return posts.value.filter(
-        (post) =>
-          post.title.toLowerCase().includes(input.value.toLowerCase()) ||
-          post.content.toLowerCase().includes(input.value.toLowerCase()),
-      )
+      const search = input.value.toLowerCase()
+      return posts.value.filter((post) => {
+        const title = post.title?.toLowerCase() ?? ''
+        const content = post.content?.toLowerCase() ?? ''
+        return title.includes(search) || content.includes(search)
+      })
     })
 
     /**
