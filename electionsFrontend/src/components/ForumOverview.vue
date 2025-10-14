@@ -171,4 +171,8 @@ onMounted(async () => {
   opacity: 0.5;
   cursor: not-allowed;
 }
+ .title {
+   font-weight: bold;
+   font-size: 1.5rem;
+ }
 </style>
