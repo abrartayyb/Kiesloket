@@ -28,15 +28,33 @@ public class DutchResultTransformer implements VotesTransformer {
     @Override
     public void registerPartyVotes(boolean aggregated, Map<String, String> electionData) {
         if(!aggregated) return;
+        // if registered_app is empty try then with reg_name(key)
+        // first the fallback and then the check
         String partyName = electionData.get(REGISTERED_APPELLATION);
         if(partyName == null || partyName.isBlank()) {
             partyName = electionData.get(REGISTERED_NAME);
+            if(partyName == null || partyName.isBlank()) {
+                System.err.println("missing field partyName");
+                return;
+            }
         }
         String votes = electionData.get(COUNT);
+        //the fallback and then the check
+        if (votes == null || votes.isBlank()) {
+            votes = electionData.get(VALID_VOTES);
+
+            if (votes == null || votes.isBlank()) {
+                System.err.println("missing field votes");
+                return;
+            }
+        }
+
+        //here only the check, because no other key
         String seats = electionData.get(NUMBER_OF_SEATS);
-
-
-        if(partyName==null || votes==null || seats==null) return;
+        if(seats==null || seats.isBlank()) {
+            System.out.println("missing field seats");
+            return;
+        }
 
         PartyVotes partyVotes = new PartyVotes(partyName, votes, seats);
         election.getPartyVotesList().add(partyVotes);
