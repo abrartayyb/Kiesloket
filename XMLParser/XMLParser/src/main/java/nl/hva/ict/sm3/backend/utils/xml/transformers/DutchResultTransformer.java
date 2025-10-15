@@ -27,9 +27,16 @@ public class DutchResultTransformer implements VotesTransformer {
 
     @Override
     public void registerPartyVotes(boolean aggregated, Map<String, String> electionData) {
-        String partyName = electionData.get(REGISTERED_PARTY);
-        String votes = electionData.get(TOTAL_VOTES);
+        if(!aggregated) return;
+        String partyName = electionData.get(REGISTERED_APPELLATION);
+        if(partyName == null || partyName.isBlank()) {
+            partyName = electionData.get(REGISTERED_NAME);
+        }
+        String votes = electionData.get(COUNT);
         String seats = electionData.get(NUMBER_OF_SEATS);
+
+
+        if(partyName==null || votes==null || seats==null) return;
 
         PartyVotes partyVotes = new PartyVotes(partyName, votes, seats);
         election.getPartyVotesList().add(partyVotes);
