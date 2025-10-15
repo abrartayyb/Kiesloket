@@ -1,9 +1,12 @@
 package nl.hva.ict.sm3.backend.utils.xml.transformers;
 
 import nl.hva.ict.sm3.backend.model.Election;
+import nl.hva.ict.sm3.backend.model.PartyVotes;
 import nl.hva.ict.sm3.backend.utils.xml.VotesTransformer;
 
 import java.util.Map;
+
+import static nl.hva.ict.sm3.backend.utils.xml.TagAndAttributeNames.*;
 
 /**
  * Just prints to content of electionData to the standard output.>br/>
@@ -24,8 +27,19 @@ public class DutchResultTransformer implements VotesTransformer {
 
     @Override
     public void registerPartyVotes(boolean aggregated, Map<String, String> electionData) {
-//       PartyVotes partyVotes = new PartyVotes(ElectionData.get("RegisterdAppelation"));
-//       Election.getPartyVotesList().add(partyVotes);
+        String partyName = electionData.get(REGISTERED_PARTY);
+        String votes = electionData.get(TOTAL_VOTES);
+        String seats = electionData.get(NUMBER_OF_SEATS);
+
+        PartyVotes partyVotes = new PartyVotes(partyName, votes, seats);
+        election.getPartyVotesList().add(partyVotes);
+
+
+
+
+
+
+
     }
 
     @Override

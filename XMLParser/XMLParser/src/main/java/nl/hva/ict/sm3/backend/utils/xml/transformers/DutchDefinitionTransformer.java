@@ -2,7 +2,7 @@ package nl.hva.ict.sm3.backend.utils.xml.transformers;
 
 //import com.example.electionsbackend.model.electionData;
 import nl.hva.ict.sm3.backend.model.Election;
-import nl.hva.ict.sm3.backend.model.Party;
+//import nl.hva.ict.sm3.backend.model.Party;
 import nl.hva.ict.sm3.backend.utils.xml.DefinitionTransformer;
 
 import java.util.Map;
@@ -32,10 +32,10 @@ public class DutchDefinitionTransformer implements DefinitionTransformer {
     public void registerParty(Map<String, String> electionData) {
 
 //        Party party = new Party(electionData.get("RegisterdAppelation"));
-//        election.getParties().add(party);
-        String partyName = electionData.get("PARTY_NAME");
-        String PartyId = electionData.get("PARTY_ID");
+//      election.getParties().add(party);
+//        String partyName = electionData.get("PARTY_NAME");
+//        String PartyId = electionData.get("PARTY_ID");
 
-//        System.out.println("Party: " + electionData);
+      System.out.println("Party: " + electionData);
     }
 }
