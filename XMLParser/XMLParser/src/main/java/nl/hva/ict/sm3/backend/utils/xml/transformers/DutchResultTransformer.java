@@ -2,17 +2,16 @@ package nl.hva.ict.sm3.backend.utils.xml.transformers;
 
 import nl.hva.ict.sm3.backend.model.Election;
 import nl.hva.ict.sm3.backend.model.PartyVotes;
+import nl.hva.ict.sm3.backend.utils.xml.TagAndAttributeNames;
 import nl.hva.ict.sm3.backend.utils.xml.VotesTransformer;
 
 import java.util.Map;
-
-import static nl.hva.ict.sm3.backend.utils.xml.TagAndAttributeNames.*;
 
 /**
  * Just prints to content of electionData to the standard output.>br/>
  * <b>This class needs heavy modification!</b>
  */
-public class DutchResultTransformer implements VotesTransformer {
+public class DutchResultTransformer implements VotesTransformer, TagAndAttributeNames {
     private final Election election;
 
     /**
@@ -30,23 +29,17 @@ public class DutchResultTransformer implements VotesTransformer {
         if(!aggregated) return;
         // if registered_app is empty try then with reg_name(key)
         // first the fallback and then the check
-        String partyName = electionData.get(REGISTERED_APPELLATION);
-        if(partyName == null || partyName.isBlank()) {
-            partyName = electionData.get(REGISTERED_NAME);
+        String partyName = electionData.get(REGISTERED_NAME);
             if(partyName == null || partyName.isBlank()) {
                 System.err.println("missing field partyName");
                 return;
-            }
-        }
-        String votes = electionData.get(COUNT);
-        //the fallback and then the check
-        if (votes == null || votes.isBlank()) {
-            votes = electionData.get(VALID_VOTES);
 
+        }
+        String votes = electionData.get(VALID_VOTES);
+        //the fallback and then the check
             if (votes == null || votes.isBlank()) {
                 System.err.println("missing field votes");
                 return;
-            }
         }
 
         //here only the check, because no other key
@@ -55,15 +48,8 @@ public class DutchResultTransformer implements VotesTransformer {
             System.out.println("missing field seats");
             return;
         }
-
-        PartyVotes partyVotes = new PartyVotes(partyName, votes, seats);
+        PartyVotes partyVotes = new PartyVotes(electionData.get("RegisteredAppellation"));
         election.getPartyVotesList().add(partyVotes);
-
-
-
-
-
-
 
     }
 

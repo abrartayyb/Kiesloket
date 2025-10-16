@@ -12,7 +12,9 @@ public class PartyVotes {
 
     }
 
+    public PartyVotes(String RegisteredAppellation){
 
+    }
 
     public String getPartyName() {
         return partyName;
