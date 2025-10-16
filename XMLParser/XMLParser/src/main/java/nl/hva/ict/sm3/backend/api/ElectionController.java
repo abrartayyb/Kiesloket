@@ -1,8 +1,11 @@
 package nl.hva.ict.sm3.backend.api;
 
 import nl.hva.ict.sm3.backend.model.Election;
+import nl.hva.ict.sm3.backend.model.PartyVotes;
 import nl.hva.ict.sm3.backend.service.DutchElectionService;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * Demo controller for showing how you could load the election data in the backend.
@@ -32,5 +35,11 @@ public class ElectionController {
         } else {
             return electionService.readResults(electionId, folderName);
         }
+    }
+
+    @GetMapping("{electionId}/partyResult")
+    public List<PartyVotes> readPartyVotes(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
+        Election election = readResults(electionId, folderName);
+        return election.getPartyVotesList();
     }
 }

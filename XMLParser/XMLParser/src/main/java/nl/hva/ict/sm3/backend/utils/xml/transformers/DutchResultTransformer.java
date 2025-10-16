@@ -26,31 +26,36 @@ public class DutchResultTransformer implements VotesTransformer, TagAndAttribute
 
     @Override
     public void registerPartyVotes(boolean aggregated, Map<String, String> electionData) {
-        if(!aggregated) return;
-        // if registered_app is empty try then with reg_name(key)
-        // first the fallback and then the check
+
         String partyName = electionData.get(REGISTERED_NAME);
-            if(partyName == null || partyName.isBlank()) {
-                System.err.println("missing field partyName");
-                return;
-
-        }
         String votes = electionData.get(VALID_VOTES);
-        //the fallback and then the check
-            if (votes == null || votes.isBlank()) {
-                System.err.println("missing field votes");
-                return;
-        }
-
-        //here only the check, because no other key
-        String seats = electionData.get(NUMBER_OF_SEATS);
-        if(seats==null || seats.isBlank()) {
-            System.out.println("missing field seats");
-            return;
-        }
-        PartyVotes partyVotes = new PartyVotes(electionData.get("RegisteredAppellation"));
+        PartyVotes partyVotes = new PartyVotes(partyName, votes);
         election.getPartyVotesList().add(partyVotes);
-
+//        if(!aggregated) return;
+//        // if registered_app is empty try then with reg_name(key)
+//        // first the fallback and then the check
+//        String partyName = electionData.get(REGISTERED_NAME);
+//            if(partyName == null || partyName.isBlank()) {
+//                System.err.println("missing field partyName");
+//                return;
+//
+//        }
+//        String votes = electionData.get(VALID_VOTES);
+//        //the fallback and then the check
+//            if (votes == null || votes.isBlank()) {
+//                System.err.println("missing field votes");
+//                return;
+//        }
+//
+//        //here only the check, because no other key
+//        String seats = electionData.get(NUMBER_OF_SEATS);
+//        if(seats==null || seats.isBlank()) {
+//            System.out.println("missing field seats");
+//            return;
+//        }
+//        PartyVotes partyVotes = new PartyVotes(electionData.get());
+//        election.getPartyVotesList().add(partyVotes);
+//
     }
 
     @Override
