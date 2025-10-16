@@ -2,7 +2,7 @@ import type {SignUpRequestDto} from '@/dto/request/signUpRequestDto'
 import type {SignUpResponseDto} from '@/dto/response/signUpResponseDto'
 
 export class SignupService {
-  private static readonly API_URL = 'http://localhost:8080/api/signUp'
+  private static readonly API_URL = 'http://localhost:8080/authentication/signUp'
 
   static async signUp(request: SignUpRequestDto): Promise<{
     data: SignUpResponseDto | string | null;
