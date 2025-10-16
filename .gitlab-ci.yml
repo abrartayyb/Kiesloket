@@ -1,6 +1,20 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - when: never
+
 variables:
   DEPLOY_MKDOCS: "true"
   DEPLOY_HIC: "false"
 
 include:
   - ".gitlab-ci.mkdocs.yml"
+
+job1:
+  script:
+    - echo "This job runs in merge request pipelines"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  tags:
+    - hva
