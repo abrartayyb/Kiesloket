@@ -1,5 +1,6 @@
 package com.example.electionsbackend.controller;
 
+import com.example.electionsbackend.dto.request.LogInRequestDto;
 import com.example.electionsbackend.dto.request.SignUpRequestDto;
 import com.example.electionsbackend.dto.response.SignUpResponseDto;
 import com.example.electionsbackend.service.serviceInterface.SignUpServiceInterface;
@@ -14,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/authentication")
 public class SignUpController {
     private final SignUpServiceInterface signUpServiceInterface;
+    private LogInController logInController;
+    private LogInRequestDto logInRequestDto;
 
     public SignUpController(SignUpServiceInterface signUpServiceInterface) {
         this.signUpServiceInterface = signUpServiceInterface;
@@ -40,7 +43,9 @@ public class SignUpController {
             SignUpResponseDto response = signUpServiceInterface.signUp(signUpRequestDto);
 
             if (response.isSuccess()) {
-                return ResponseEntity.status(HttpStatusCode.valueOf(200)).body(response.getReturnMessage());
+                logInRequestDto.setEmail(signUpRequestDto.getEmail());
+                logInRequestDto.setPassword(signUpRequestDto.getPlainTextPassword());
+                return logInController.handleLogin(logInRequestDto);
             } else {
                 return ResponseEntity.status(HttpStatusCode.valueOf(400)).body(response.getReturnMessage());
             }

@@ -1,5 +1,10 @@
 package com.example.electionsbackend.controller;
 
+import com.example.electionsbackend.model.User;
+import com.example.electionsbackend.repository.UserRepository;
+
+import com.example.electionsbackend.service.serviceInterface.SessionServiceInterface;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -9,15 +14,19 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.electionsbackend.dto.request.LogInRequestDto;
 import com.example.electionsbackend.dto.response.LogInResponseDto;
+import com.example.electionsbackend.dto.response.LogOutResponseDto;
 import com.example.electionsbackend.service.serviceInterface.LogInServiceInterface;
 
 @RestController
 @RequestMapping("/authentication")
 public class LogInController {
     private final LogInServiceInterface logInServiceInterface;
+    private final SessionServiceInterface sessionServiceInterface;
+    private UserRepository userRepository;
 
-    public LogInController(LogInServiceInterface logInServiceInterface) {
+    public LogInController(LogInServiceInterface logInServiceInterface, SessionServiceInterface sessionServiceInterface) {
         this.logInServiceInterface = logInServiceInterface;
+        this.sessionServiceInterface = sessionServiceInterface;
     }
 
     /**
@@ -32,15 +41,49 @@ public class LogInController {
     public ResponseEntity<LogInResponseDto> handleLogin(@RequestBody LogInRequestDto logInRequestDto) {
         try {
             LogInResponseDto response = logInServiceInterface.logInUser(logInRequestDto);
-
             if (response.isSuccess()) {
-                return ResponseEntity.status(HttpStatusCode.valueOf(200)).body(response);
+                String token;
+                try {
+                    User user = userRepository.getUserByEmail(logInRequestDto.getEmail());
+                    token = sessionServiceInterface.createSession(user);
+                } catch (Exception e) {
+                    response.setReturnMessage("Unexpected error when creating session.");
+                    response.setSuccess(false);
+                    return ResponseEntity.status(HttpStatusCode.valueOf(500)).body(response);
+                }
+                return ResponseEntity.status(HttpStatusCode.valueOf(200))
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                        .body(response);
             } else {
                 return ResponseEntity.status(HttpStatusCode.valueOf(400)).body(response);
             }
         } catch (Exception e) {
             LogInResponseDto response = new LogInResponseDto();
             response.setReturnMessage("Unexpected error.");
+            response.setSuccess(false);
+            return ResponseEntity.status(HttpStatusCode.valueOf(500)).body(response);
+        }
+    }
+
+
+    /**
+     * Logout request handling
+     * <p>
+     * Logout is handled client-side by dropping the token.
+     * This endpoint provides a confirmation.
+     * <p>
+     * Returns 200 with success message.
+     */
+    @PostMapping("/logout")
+    public ResponseEntity<LogOutResponseDto> handleLogOut() {
+        try {
+            LogOutResponseDto response = new LogOutResponseDto();
+            response.setSuccess(true);
+            response.setReturnMessage("User logged out successfully.");
+            return ResponseEntity.status(HttpStatusCode.valueOf(200)).body(response);
+        } catch (Exception e) {
+            LogOutResponseDto response = new LogOutResponseDto();
+            response.setReturnMessage("Unexpected error occurred upon logout.");
             response.setSuccess(false);
             return ResponseEntity.status(HttpStatusCode.valueOf(500)).body(response);
         }
