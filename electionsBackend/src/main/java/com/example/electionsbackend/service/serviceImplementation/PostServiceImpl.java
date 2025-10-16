@@ -47,8 +47,10 @@ public class PostServiceImpl implements IPostService {
         return repo.findAll();
     }
 
-
-
+    @Override
+    public Post getPostById(int postId) {
+        return repo.findById(postId).orElse(null);
+    }
 
 
 }

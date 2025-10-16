@@ -54,10 +54,16 @@ public class PostController{
         return iPostService.getAllPosts();
     }
 
-//@GetMapping("/")
-//public String showPostPage() {
-//    return "postPage";
-//}
+@GetMapping("/showPostPage/{postId}")
+public ResponseEntity<Post> showPostPage(@PathVariable String postId) {
+    Post post = iPostService.getPostById(Integer.parseInt(postId));
+    if (post != null) {
+        return ResponseEntity.ok(post);
+    } else {
+        return ResponseEntity.notFound().build();
+    }
+}
+
 //@PostMapping("/save")
 //    public Post savePost(
 //            @ModelAttribute Post post,
