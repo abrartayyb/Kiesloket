@@ -8,7 +8,7 @@ import SupportIcon from './icons/IconSupport.vue'
 
 const openReadmeInEditor = () => fetch('/__open-in-editor?file=README.md')
 </script>
-<!--publishing branch-->
+
 <template>
   <WelcomeItem>
     <template #icon>
@@ -18,7 +18,7 @@ const openReadmeInEditor = () => fetch('/__open-in-editor?file=README.md')
 
     Vue’s
     <a href="https://vuejs.org/" target="_blank" rel="noopener">official documentation</a>
-    provides you with all information you need to get started. TEST
+    provides you with all information you need to get started.
   </WelcomeItem>
 
   <WelcomeItem>
@@ -27,7 +27,7 @@ const openReadmeInEditor = () => fetch('/__open-in-editor?file=README.md')
     </template>
     <template #heading>Tooling</template>
 
-    This project is served and bundled with test
+    This project is served and bundled with
     <a href="https://vite.dev/guide/features.html" target="_blank" rel="noopener">Vite</a>. The
     recommended IDE setup is
     <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">VSCode</a>
