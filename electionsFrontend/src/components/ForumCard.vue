@@ -51,4 +51,7 @@ defineProps<{
   text-align: center;
   margin-bottom: 1%;
 }
+.post:hover {
+  transform: translateY(-1px);
+}
 </style>

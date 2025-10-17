@@ -180,6 +180,7 @@ onMounted(async () => {
   padding: .5rem .9rem;
   border-radius: 999px;
   border: 1px solid rgba(0, 0, 0, .06);
+  transition: transform 0.2s ease;
 }
 
 .search {
@@ -187,6 +188,8 @@ onMounted(async () => {
   border: 1px solid #e2e8f0;
   border-radius: 8px;
 }
-
+.btn:hover {
+  transform: translateY(-1px);
+}
 
 </style>

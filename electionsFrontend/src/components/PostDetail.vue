@@ -24,7 +24,7 @@ onMounted(async () => {
 
 <template>
   <div class="post-container">
-    <div class = detail-container>
+    <div class="detail-container">
       <h3 class="title">{{ title }}</h3>
       <p class="content">{{ content }}</p>
       <p class="date">Post datum: {{ publishedAt.slice(0, 10) }}</p>
@@ -34,52 +34,42 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-
-.post-container{
-  height:100%;
-  width:100%;
-
-
+.post-container {
+  height: 100%;
+  width: 100%;
 }
-.detail-container{
-
+.detail-container {
   margin: 2%;
   margin-top: 1%;
   background: dodgerblue;
   color: white;
   border-radius: 16px;
   padding: 2rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .08);  border: solid;
-  //border-width: thin;
-
-  //width: 60%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border: solid;
 }
 
-.title{
-margin: auto;
-  margin-top: 1%;
+.title {
+  margin: auto;
+  margin-top: 0.1%;
   text-align: center;
-
 }
 
-.content{
-
+.content {
   margin: auto;
   margin-top: 2%;
   text-align: center;
 }
 
-.date{
-margin: auto;
+.date {
+  margin: auto;
   margin-top: 2%;
   text-align: center;
 }
 
-.author{
-margin: auto;
+.author {
+  margin: auto;
   text-align: center;
-  margin-bottom: 1%;
+  margin-bottom: 0.1%;
 }
-
-
 </style>

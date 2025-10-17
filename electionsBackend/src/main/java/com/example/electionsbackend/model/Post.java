@@ -24,7 +24,7 @@ public class Post {
     @Column (name = "title", nullable = false, length = 60)
     private String title;
 
-    @Column ( name = "content", nullable = false, length = 120)
+    @Column ( name = "content", nullable = false, length = 520)
     private String content;
 
     @CreationTimestamp
