@@ -6,7 +6,7 @@
       <br>
       <br>
       <div class="questionboard">
-        <input type="text" v-model="input" placeholder="Zoek voor een post..." class="search-input" />
+        <input type="text" v-model="input" placeholder="Zoek voor een post..." class="search" />
 
         <div class="item error" v-if="input.length > 2 && filteredPosts.length === 0">
           <p>No results found!</p>
@@ -14,7 +14,7 @@
 
         <div v-if="posts.length === 0 && !input">Loading posts...</div>
 
-        <div class="post" id="post">
+        <div class="postfield" id="post">
           <router-link
             v-for="post in paginatedPosts"
             :key="post.postId"
@@ -56,7 +56,7 @@ import ForumCard from '@/components/ForumCard.vue'
 const posts = ref<Post[]>([])
 const input = ref('')
 const currentPage = ref(1)
-const postsPerPage = 8
+const postsPerPage = 4
 
 const filteredPosts = computed(() => {
   if (input.value.length <= 2) return posts.value
@@ -171,8 +171,22 @@ onMounted(async () => {
   opacity: 0.5;
   cursor: not-allowed;
 }
- .title {
-   font-weight: bold;
-   font-size: 1.5rem;
- }
+
+.btn {
+  background: dodgerblue;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: .5rem .9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, .06);
+}
+
+.search {
+  padding: .5rem .75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+
 </style>
