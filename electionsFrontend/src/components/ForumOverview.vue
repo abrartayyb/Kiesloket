@@ -180,7 +180,6 @@ onMounted(async () => {
   padding: .5rem .9rem;
   border-radius: 999px;
   border: 1px solid rgba(0, 0, 0, .06);
-  transition: transform 0.2s ease;
 }
 
 .search {
