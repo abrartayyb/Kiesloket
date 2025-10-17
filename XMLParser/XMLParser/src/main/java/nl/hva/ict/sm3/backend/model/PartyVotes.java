@@ -1,6 +1,12 @@
 package nl.hva.ict.sm3.backend.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "partyVotes")
 public class PartyVotes {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private String partyName;
     private String votes;
 
