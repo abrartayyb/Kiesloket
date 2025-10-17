@@ -7,5 +7,5 @@ import com.example.electionsbackend.dto.request.PostDto;
 public interface IPostService {
     public boolean savePost(PostDto postDto);
     public List <Post> getAllPosts();
-    public Post getPostById(int postId);
+    public PostDto getPostById(int postId);
 }

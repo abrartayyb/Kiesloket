@@ -1,5 +1,7 @@
 package com.example.electionsbackend.dto.request;
 
+import java.sql.Timestamp;
+
 /**
  *DTO for creating a post.
  *It holds title, content, and publishedBy values.
@@ -11,11 +13,13 @@ public class PostDto {
     private String title;
     private String content;
     private String publishedBy;
+    private Timestamp publishedOn;
 
-    public PostDto(String title, String content,  String publishedBy) {
+    public PostDto(String title, String content,  String publishedBy, Timestamp publishedOn) {
         this.title = title;
         this.content = content;
         this.publishedBy = publishedBy;
+        this.publishedOn = publishedOn;
     }
 
     public PostDto() {
@@ -42,5 +46,8 @@ public class PostDto {
     public void setPublishedBy(String publishedBy) {
         this.publishedBy = publishedBy;
     }
+
+    public Timestamp getPublishedAt() { return  publishedOn; }
+    public void setPublishedAt(Timestamp publishedOn) { this.publishedOn = publishedOn; }
 
 }

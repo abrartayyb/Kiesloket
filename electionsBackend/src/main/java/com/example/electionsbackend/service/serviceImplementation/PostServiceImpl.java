@@ -47,9 +47,18 @@ public class PostServiceImpl implements IPostService {
         return repo.findAll();
     }
 
+
     @Override
-    public Post getPostById(int postId) {
-        return repo.findById(postId).orElse(null);
+    public PostDto getPostById(int postId) {
+        PostDto postDto = new PostDto();
+        Post post = repo.findById(postId).get();
+        if(repo.findById(postId).isPresent()){
+            postDto.setTitle(post.getTitle());
+            postDto.setContent(post.getContent());
+            postDto.setPublishedBy(post.getPublishedBy());
+            postDto.setPublishedAt(post.getPublishingDate());
+        } else return null;
+        return postDto;
     }
 
 

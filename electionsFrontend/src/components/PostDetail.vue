@@ -8,7 +8,7 @@ const postId = route.params.id as string
 
 const title = ref('')
 const content = ref('')
-const publishingDate = ref('')
+const publishedAt = ref('')
 const publishedBy = ref ('')
 
 
@@ -17,7 +17,7 @@ onMounted(async () => {
   if (data) {
     title.value = data.title
     content.value = data.content
-    publishingDate.value = data.publishingDate
+    publishedAt.value = data.publishedAt
     publishedBy.value = data.publishedBy
   }
 })
@@ -26,10 +26,12 @@ onMounted(async () => {
 <template>
   <div class="post">
     <h3 class="title">{{ title }}</h3>
-    <p>{{ content }}</p>
-    <p> {{publishingDate.slice(0, 10)}}</p>
-    <p> {{publishedBy}}</p>
+    <p> {{ content }}</p>
+    <p> Post datum: {{publishedAt.slice(0, 10)}}</p>
+    <p> Gepubliceerd door: {{publishedBy}}</p>
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+
+</style>
