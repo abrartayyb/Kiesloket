@@ -27,7 +27,7 @@ defineOptions({name: "Navbar"})
 }
 
 .nav {
-  max-width: 100vw;
+  max-width: 1100px;
   margin: 0 auto;
   padding: .75rem 1rem;
   display: flex;

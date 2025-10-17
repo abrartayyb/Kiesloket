@@ -15,7 +15,7 @@ defineProps<{
   <div class="post">
     <h3 class="title">{{ post.title }}</h3>
     <p>{{ post.content }}</p>
-    <p> {{post.publishingDate.slice(0, 10)}}</p>
+    <p> {{ post.publishingDate.slice(0, 10) }}</p>
   </div>
 </template>
 

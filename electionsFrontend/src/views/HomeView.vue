@@ -63,7 +63,6 @@ onMounted(async () => {
   grid-template-columns: 1.2fr 1fr;
   gap: 2rem;
   align-items: center;
-  margin: 20px;
 }
 
 @media (max-width: 900px) {
@@ -126,5 +125,4 @@ onMounted(async () => {
   line-height: 1.6;
 }
 </style>
-
 
