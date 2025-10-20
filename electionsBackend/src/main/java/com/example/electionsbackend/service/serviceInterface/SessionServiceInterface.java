@@ -13,7 +13,7 @@ public interface SessionServiceInterface {
 
     /**
      * Create and assign session
-     * Session duration is configured in application properties
+     * The duration is configured in application properties
      *
      * @param user The user to create a session for
      * @return JWT token string
@@ -21,7 +21,7 @@ public interface SessionServiceInterface {
     String createSession(User user);
 
     /**
-     * Decode and validate JWT token
+     * Decode and validate JWT-token
      *
      * @param token The JWT token to decode
      * @return JWToken object with user information

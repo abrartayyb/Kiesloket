@@ -1,12 +1,13 @@
 package com.example.electionsbackend.service.implementation;
 
+import org.springframework.stereotype.Service;
+
+import com.example.electionsbackend.dto.request.LogInRequestDto;
+import com.example.electionsbackend.dto.response.LogInResponseDto;
 import com.example.electionsbackend.model.Password;
 import com.example.electionsbackend.repository.PasswordRepository;
 import com.example.electionsbackend.repository.UserRepository;
-import com.example.electionsbackend.dto.request.LogInRequestDto;
-import com.example.electionsbackend.dto.response.LogInResponseDto;
 import com.example.electionsbackend.service.serviceInterface.LogInServiceInterface;
-import org.springframework.stereotype.Service;
 
 @Service
 public class LogInServiceImplementation implements LogInServiceInterface {
@@ -18,17 +19,15 @@ public class LogInServiceImplementation implements LogInServiceInterface {
         this.passwordRepository = passwordRepository;
     }
 
+    @Override
     public LogInResponseDto logInUser(LogInRequestDto logInRequestDto) {
         LogInResponseDto logInResponseDto = new LogInResponseDto();
 
         // Validate user input and credentials
         if (!validateUserCredentials(logInRequestDto, logInResponseDto)) {
-            return logInResponseDto; // Return early if validation fails
+            return logInResponseDto; // Return if validation fails
         }
 
-        // Create session logic / assign session logic JWT here
-
-        // If all successful
         logInResponseDto.setSuccess(true);
         logInResponseDto.setReturnMessage("Login successful! Redirecting to homepage.");
         return logInResponseDto;
@@ -77,8 +76,8 @@ public class LogInServiceImplementation implements LogInServiceInterface {
     /**
      * Verify if the provided password matches the stored password hash
      *
-     * @param plainTextPassword the password provided by user
-     * @param email             the user's email to find their stored password
+     * @param plainTextPassword - the password provided by user
+     * @param email             - the user's email to find their stored password
      * @return true if password is correct, false otherwise
      */
     private boolean isPasswordCorrect(String plainTextPassword, String email) {
@@ -91,7 +90,6 @@ public class LogInServiceImplementation implements LogInServiceInterface {
             String storedHash = storedPassword.getPassword();
             return verifyPassword(plainTextPassword, storedHash);
         } catch (Exception e) {
-            // Log the exception in a real application
             return false;
         }
     }
@@ -99,8 +97,8 @@ public class LogInServiceImplementation implements LogInServiceInterface {
     /**
      * Verify password against stored Argon2 hash
      *
-     * @param plainTextPassword the plain text password to verify
-     * @param storedHash        the stored Argon2 hash
+     * @param plainTextPassword - the plain text password to verify
+     * @param storedHash        - the stored Argon2 hash
      * @return true if password matches, false otherwise
      */
     private boolean verifyPassword(String plainTextPassword, String storedHash) {

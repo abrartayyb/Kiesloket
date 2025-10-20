@@ -1,9 +1,5 @@
 package com.example.electionsbackend.controller;
 
-import com.example.electionsbackend.model.User;
-import com.example.electionsbackend.repository.UserRepository;
-
-import com.example.electionsbackend.service.serviceInterface.SessionServiceInterface;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -15,24 +11,30 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.electionsbackend.dto.request.LogInRequestDto;
 import com.example.electionsbackend.dto.response.LogInResponseDto;
 import com.example.electionsbackend.dto.response.LogOutResponseDto;
+import com.example.electionsbackend.model.User;
+import com.example.electionsbackend.repository.UserRepository;
 import com.example.electionsbackend.service.serviceInterface.LogInServiceInterface;
+import com.example.electionsbackend.service.serviceInterface.SessionServiceInterface;
 
 @RestController
 @RequestMapping("/authentication")
 public class LogInController {
     private final LogInServiceInterface logInServiceInterface;
     private final SessionServiceInterface sessionServiceInterface;
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
 
-    public LogInController(LogInServiceInterface logInServiceInterface, SessionServiceInterface sessionServiceInterface) {
+    public LogInController(LogInServiceInterface logInServiceInterface, SessionServiceInterface sessionServiceInterface,
+                           UserRepository userRepository) {
         this.logInServiceInterface = logInServiceInterface;
         this.sessionServiceInterface = sessionServiceInterface;
+        this.userRepository = userRepository;
     }
 
     /**
-     * Login request handeling
+     * Login request handling
      * <p>
-     * First checks user inputs -- returns 400 with custom return message from logInResponseDto
+     * First checks user inputs -- returns 400 with custom return message from
+     * logInResponseDto
      * If user input is 'correct' assigns a session -- returns 200 with JWT token
      * <p>
      * If anything goes wrong during this process return 500
@@ -65,7 +67,6 @@ public class LogInController {
         }
     }
 
-
     /**
      * Logout request handling
      * <p>
@@ -74,7 +75,7 @@ public class LogInController {
      * <p>
      * Returns 200 with success message.
      */
-    @PostMapping("/logout")
+    @PostMapping("/logOut")
     public ResponseEntity<LogOutResponseDto> handleLogOut() {
         try {
             LogOutResponseDto response = new LogOutResponseDto();
