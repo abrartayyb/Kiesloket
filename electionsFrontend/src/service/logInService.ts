@@ -1,14 +1,15 @@
 import type {LogInRequestDto} from '@/dto/request/logInRequestDto'
 import type {LogInResponseDto} from '@/dto/response/logInResponseDto'
+import {SessionService} from './sessionService'
 
 export class LogInService {
   private static readonly API_URL = 'http://localhost:8080/authentication/logIn'
 
   static async logIn(request: LogInRequestDto): Promise<{
-    data: LogInResponseDto | null;
+    data: LogInResponseDto | null
     status: number
+    sessionCreated: boolean
   }> {
-
     const response = await fetch(this.API_URL, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
@@ -31,6 +32,9 @@ export class LogInService {
       data = null
     }
 
-    return {data, status}
+    // Save the session token if login was successful
+    const sessionCreated = response.status === 200 && SessionService.saveToken(response)
+
+    return {data, status, sessionCreated}
   }
 }
