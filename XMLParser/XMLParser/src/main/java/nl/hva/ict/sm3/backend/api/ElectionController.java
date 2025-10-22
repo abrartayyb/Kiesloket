@@ -42,4 +42,11 @@ public class ElectionController {
         Election election = readResults(electionId, folderName);
         return election.getPartyVotesList();
     }
+
+    // test
+    @GetMapping("ping")
+    public String ping() {
+        System.out.println("PING hit");
+        return "pong";
+    }
 }

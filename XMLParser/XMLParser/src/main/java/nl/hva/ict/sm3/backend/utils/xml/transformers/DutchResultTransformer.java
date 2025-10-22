@@ -27,9 +27,11 @@ public class DutchResultTransformer implements VotesTransformer, TagAndAttribute
     @Override
     public void registerPartyVotes(boolean aggregated, Map<String, String> electionData) {
 
+
         String partyName = electionData.get(REGISTERED_NAME);
         String votes = electionData.get(VALID_VOTES);
-        PartyVotes partyVotes = new PartyVotes(partyName, votes);
+        String id = electionData.get(AFFILIATION_IDENTIFIER);
+        PartyVotes partyVotes = new PartyVotes(partyName, votes, id);
         election.getPartyVotesList().add(partyVotes);
 //        if(!aggregated) return;
 //        // if registered_app is empty try then with reg_name(key)
@@ -57,6 +59,12 @@ public class DutchResultTransformer implements VotesTransformer, TagAndAttribute
 //        election.getPartyVotesList().add(partyVotes);
 //
     }
+//    private Integer parseVotesStrict(String s) {
+//        if (s == null) return null;       // of 0 als je dat wilt
+//        String t = s.trim();
+//        if (!t.matches("\\d+")) return null; // alleen cijfers toegestaan
+//        return Integer.valueOf(t);
+//    }
 
     @Override
     public void registerCandidateVotes(boolean aggregated, Map<String, String> electionData) {
