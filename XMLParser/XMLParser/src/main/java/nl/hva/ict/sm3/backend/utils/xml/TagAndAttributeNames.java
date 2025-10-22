@@ -7,6 +7,7 @@ public interface TagAndAttributeNames {
     String ACCEPT_CENTRAL_SUBMISSIONS = "AcceptCentralSubmissions";
     String AFFILIATION = "Affiliation";
     String AFFILIATION_IDENTIFIER = "AffiliationIdentifier";
+    String AFFILIATION_IDENTIFIER_ID = String.format("%s-%s", AFFILIATION_IDENTIFIER, "Id");
     String ALGORITHM = "Algorithm";
     String AUTHORITY_ADDRESS = "AuthorityAddress";
     String AUTHORITY_IDENTIFIER = "AuthorityIdentifier";

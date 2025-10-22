@@ -44,7 +44,7 @@ public class ElectionController {
     }
 
     // test
-    @GetMapping("ping")
+    @GetMapping("/ping")
     public String ping() {
         System.out.println("PING hit");
         return "pong";

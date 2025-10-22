@@ -4,8 +4,10 @@ import nl.hva.ict.sm3.backend.model.Election;
 import nl.hva.ict.sm3.backend.model.PartyVotes;
 import nl.hva.ict.sm3.backend.utils.xml.TagAndAttributeNames;
 import nl.hva.ict.sm3.backend.utils.xml.VotesTransformer;
+import org.apache.logging.log4j.Logger;
 
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * Just prints to content of electionData to the standard output.>br/>
@@ -23,17 +25,25 @@ public class DutchResultTransformer implements VotesTransformer, TagAndAttribute
     public DutchResultTransformer(Election election) {
         this.election = election;
     }
-
+    Logger log = null;
     @Override
     public void registerPartyVotes(boolean aggregated, Map<String, String> electionData) {
 
-
         String partyName = electionData.get(REGISTERED_NAME);
-        String votes = electionData.get(VALID_VOTES);
-        String id = electionData.get(AFFILIATION_IDENTIFIER);
-        PartyVotes partyVotes = new PartyVotes(partyName, votes, id);
+        String partyId = electionData.get(AFFILIATION_IDENTIFIER_ID);
+//        String votesStr = Objects.requireNonNull(electionData.get(TagAndAttributeNames.VALID_VOTES), "no votes");
+        var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
+        System.out.print("votes: " + votesStr);
+        long votes = Long.parseLong(votesStr);
+        PartyVotes partyVotes = new PartyVotes(partyName, votes);
         election.getPartyVotesList().add(partyVotes);
-//        if(!aggregated) return;
+
+        if (votes < 0) {
+
+            log.error("there are no votes", votes);
+        }
+
+            //        if(!aggregated) return;
 //        // if registered_app is empty try then with reg_name(key)
 //        // first the fallback and then the check
 //        String partyName = electionData.get(REGISTERED_NAME);
@@ -58,14 +68,13 @@ public class DutchResultTransformer implements VotesTransformer, TagAndAttribute
 //        PartyVotes partyVotes = new PartyVotes(electionData.get());
 //        election.getPartyVotesList().add(partyVotes);
 //
-    }
 //    private Integer parseVotesStrict(String s) {
-//        if (s == null) return null;       // of 0 als je dat wilt
+//        if (s == null) return null;
 //        String t = s.trim();
-//        if (!t.matches("\\d+")) return null; // alleen cijfers toegestaan
+//        if (!t.matches("\\d+")) return null;
 //        return Integer.valueOf(t);
 //    }
-
+    }
     @Override
     public void registerCandidateVotes(boolean aggregated, Map<String, String> electionData) {
         System.out.printf("National candidate result: %s\n", electionData);

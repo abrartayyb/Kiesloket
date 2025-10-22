@@ -7,13 +7,11 @@ import jakarta.persistence.*;
 public class PartyVotes {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private String id;
     private String partyName;
-    private String votes;
+    private long votes;
 
 
-    public PartyVotes( String partyName, String votes, String id ) {
-        this.id = id;
+    public PartyVotes( String partyName, long votes) {
         this.partyName = partyName;
         this.votes = votes;
 
@@ -21,8 +19,9 @@ public class PartyVotes {
 
     public PartyVotes(){}
 
-    public String id(){return id;}
-    public void setId(String id){this.id = id;}
+    public PartyVotes(long votes) {
+    }
+
 
     public String getPartyName() {
         return partyName;
@@ -32,11 +31,11 @@ public class PartyVotes {
         this.partyName = partyName;
     }
 
-    public String getVotes(){
+    public long getVotes(){
         return votes;
     }
 
-    public void setVotes(String Votes){
+    public void setVotes(long Votes){
         this.votes = Votes;
     }
 
