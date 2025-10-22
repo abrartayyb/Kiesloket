@@ -10,17 +10,15 @@ import java.util.List;
 public class Election {
     private final String id;
 
-    private static List<PartyVotes> partyVotesList = new ArrayList<>();
-
+    private List<PartyVotes> partyVotesList = new ArrayList<>();
 
     public Election(String id) {
         this.id = id;
     }
 
-
-
     public String getId(){return id;}
-    public static List<PartyVotes> getPartyVotesList(){return partyVotesList;}
+
+    public List<PartyVotes> getPartyVotesList(){return partyVotesList;}
 
     //test
     @Override
