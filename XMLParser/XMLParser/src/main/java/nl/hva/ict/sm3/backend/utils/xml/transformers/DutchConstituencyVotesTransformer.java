@@ -26,11 +26,11 @@ public class DutchConstituencyVotesTransformer implements VotesTransformer, TagA
 
     @Override
     public void registerPartyVotes(boolean aggregated, Map<String, String> electionData) {
-        String RegisteredName = electionData.get(REGISTERED_NAME);
+        String registeredName = electionData.get(REGISTERED_NAME);
         var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
         System.out.print("votes: " + votesStr);
         long votes = Long.parseLong(votesStr);
-        ConstituencyVotes constituencyVotes = new ConstituencyVotes(RegisteredName, votes);
+        ConstituencyVotes constituencyVotes = new ConstituencyVotes(registeredName, votes);
         election.getConstituencyVotes().add(constituencyVotes);
 
         if (votes < 0) {

@@ -1,6 +1,7 @@
 package nl.hva.ict.sm3.backend.service;
 
 import nl.hva.ict.sm3.backend.model.*;
+import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
 import nl.hva.ict.sm3.backend.repository.ResultRepository;
 import nl.hva.ict.sm3.backend.utils.PathUtils;
 import nl.hva.ict.sm3.backend.utils.xml.*;
@@ -24,9 +25,11 @@ import static org.apache.logging.log4j.util.Strings.isBlank;
 public class DutchElectionService {
 
     private final ResultRepository resultRepository; // instance
+    private final ConstituencyVotesRepository constituencyVotesRepository;
 
-    public DutchElectionService(ResultRepository resultRepository) {
+    public DutchElectionService(ResultRepository resultRepository, ConstituencyVotesRepository constituencyVotesRepository) {
         this.resultRepository = resultRepository;
+        this.constituencyVotesRepository = constituencyVotesRepository;
     }
 
     public Election readResults(String electionId, String folderName) {
@@ -57,14 +60,22 @@ public class DutchElectionService {
             // filter: keep the rows that are not completely empty
             // toList:collect the kept rows into a new list called toInsert
             // Then save them all to the database in one go (saveAll)
-            var toInsert = election.getResult().stream()
-                    .filter(r -> !(isBlank(r.getPartyName())
-                            && isBlank(r.getFirstName())
-                            && isBlank(r.getLastName())
-                            && isBlank(r.getLocalityName())))
-                    .toList();
+            //ref: https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html
+            // ref: https://www.baeldung.com/spring-data-save-saveall
+//            var toInsert = election.getResult().stream()
+//                    .filter(r -> !(isBlank(r.getPartyName())
+//                            && isBlank(r.getFirstName())
+//                            && isBlank(r.getLastName())
+//                            && isBlank(r.getLocalityName())))
+//                    .toList();
 
-            resultRepository.saveAll(toInsert);
+            resultRepository.saveAll(election.getResult());
+
+            // only skip the fields that are empty
+
+            constituencyVotesRepository.saveAll(election.getConstituencyVotes());
+
+
 
 
 

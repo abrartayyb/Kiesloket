@@ -3,16 +3,16 @@ package nl.hva.ict.sm3.backend.model;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name= " constituencyVotes")
+@Table(name= "constituency_votes")
 public class ConstituencyVotes {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
-    private String RegisteredName;
+    private String registeredName;
     private long votes;
 
     public ConstituencyVotes( String registeredName, long votes) {
-        RegisteredName = registeredName;
+        this.registeredName = registeredName;
         this.votes = votes;
     }
 
@@ -24,7 +24,7 @@ public class ConstituencyVotes {
     }
 
     public String getRegisteredName() {
-        return RegisteredName;
+        return registeredName;
     }
 
     public long getVotes() {
@@ -36,7 +36,7 @@ public class ConstituencyVotes {
     }
 
     public void setRegisteredName(String registeredName) {
-        RegisteredName = registeredName;
+        this.registeredName = registeredName;
     }
 
     public void setVotes(long votes) {
