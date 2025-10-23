@@ -1,7 +1,10 @@
 package nl.hva.ict.sm3.backend.utils.xml.transformers;
 
+import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
 import nl.hva.ict.sm3.backend.model.Election;
+import nl.hva.ict.sm3.backend.utils.xml.TagAndAttributeNames;
 import nl.hva.ict.sm3.backend.utils.xml.VotesTransformer;
+import org.apache.logging.log4j.Logger;
 
 import java.util.Map;
 
@@ -9,9 +12,9 @@ import java.util.Map;
  * Just prints to content of electionData to the standard output.>br/>
  * <b>This class needs heavy modification!</b>
  */
-public class DutchConstituencyVotesTransformer implements VotesTransformer {
+public class DutchConstituencyVotesTransformer implements VotesTransformer, TagAndAttributeNames {
     private final Election election;
-
+    Logger log = null;
     /**
      * Creates a new transformer for handling the votes at the constituency level. It expects an instance of
      * Election that can be used for storing the results.
@@ -23,7 +26,17 @@ public class DutchConstituencyVotesTransformer implements VotesTransformer {
 
     @Override
     public void registerPartyVotes(boolean aggregated, Map<String, String> electionData) {
-        System.out.printf("%s party votes: %s\n", aggregated ? "Constituency" : "Municipality", electionData);
+        String RegisteredName = electionData.get(REGISTERED_NAME);
+        var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
+        System.out.print("votes: " + votesStr);
+        long votes = Long.parseLong(votesStr);
+        ConstituencyVotes constituencyVotes = new ConstituencyVotes(RegisteredName, votes);
+        election.getConstituencyVotes().add(constituencyVotes);
+
+        if (votes < 0) {
+
+            log.error("there are no votes", votes);
+        }
     }
 
     @Override

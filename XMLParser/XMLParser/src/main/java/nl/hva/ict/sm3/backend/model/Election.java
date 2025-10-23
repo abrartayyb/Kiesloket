@@ -11,6 +11,7 @@ public class Election {
     private final String id;
 
     private List<Result> result = new ArrayList<>();
+    private List<ConstituencyVotes> constituencyVotes = new ArrayList<>();
 
     public Election(String id) {
         this.id = id;
@@ -19,6 +20,7 @@ public class Election {
     public String getId(){return id;}
 
     public List<Result> getResult(){return result;}
+    public List<ConstituencyVotes> getConstituencyVotes(){return constituencyVotes;}
 
     //test
     @Override
