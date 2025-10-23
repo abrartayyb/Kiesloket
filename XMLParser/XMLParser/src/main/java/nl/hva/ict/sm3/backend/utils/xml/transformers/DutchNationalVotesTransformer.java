@@ -1,8 +1,6 @@
 package nl.hva.ict.sm3.backend.utils.xml.transformers;
 
 import nl.hva.ict.sm3.backend.model.Election;
-import nl.hva.ict.sm3.backend.model.PartyVotes;
-import nl.hva.ict.sm3.backend.utils.xml.TagAndAttributeNames;
 import nl.hva.ict.sm3.backend.utils.xml.VotesTransformer;
 
 import java.util.Map;
@@ -25,11 +23,6 @@ public class DutchNationalVotesTransformer implements VotesTransformer {
 
     @Override
     public void registerPartyVotes(boolean aggregated, Map<String, String> electionData) {
-//        var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
-//        System.out.print("votes: " + votesStr);
-//        long votes = Long.parseLong(votesStr);
-//        PartyVotes partyVotes = new PartyVotes(votes);
-//        election.getPartyVotesList().add(partyVotes);
 
     }
 

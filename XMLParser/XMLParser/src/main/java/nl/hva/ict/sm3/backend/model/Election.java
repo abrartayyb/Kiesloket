@@ -10,7 +10,7 @@ import java.util.List;
 public class Election {
     private final String id;
 
-    private List<PartyVotes> partyVotesList = new ArrayList<>();
+    private List<Result> result = new ArrayList<>();
 
     public Election(String id) {
         this.id = id;
@@ -18,7 +18,7 @@ public class Election {
 
     public String getId(){return id;}
 
-    public List<PartyVotes> getPartyVotesList(){return partyVotesList;}
+    public List<Result> getResult(){return result;}
 
     //test
     @Override
