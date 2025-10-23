@@ -1,6 +1,7 @@
 package nl.hva.ict.sm3.backend.service;
 
 import nl.hva.ict.sm3.backend.model.*;
+import nl.hva.ict.sm3.backend.repository.ResultRepository;
 import nl.hva.ict.sm3.backend.utils.PathUtils;
 import nl.hva.ict.sm3.backend.utils.xml.*;
 import nl.hva.ict.sm3.backend.utils.xml.transformers.*;
@@ -10,6 +11,9 @@ import org.xml.sax.SAXException;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.stream.XMLStreamException;
 import java.io.IOException;
+import java.util.List;
+
+import static org.apache.logging.log4j.util.Strings.isBlank;
 
 /**
  * A demo service for demonstrating how an EML-XML parser can be used inside a backend application.<br/>
@@ -18,6 +22,12 @@ import java.io.IOException;
  */
 @Service
 public class DutchElectionService {
+
+    private final ResultRepository resultRepository; // instance
+
+    public DutchElectionService(ResultRepository resultRepository) {
+        this.resultRepository = resultRepository;
+    }
 
     public Election readResults(String electionId, String folderName) {
         System.out.println("Processing files...");
@@ -42,6 +52,23 @@ public class DutchElectionService {
             System.out.println("Dutch Election results: " + election);
             // Now is also the time to send the election information to a database for example.
 
+            // list of rows to insert
+            // stream: goes through the list per item
+            // filter: keep the rows that are not completely empty
+            // toList:collect the kept rows into a new list called toInsert
+            // Then save them all to the database in one go (saveAll)
+            var toInsert = election.getResult().stream()
+                    .filter(r -> !(isBlank(r.getPartyName())
+                            && isBlank(r.getFirstName())
+                            && isBlank(r.getLastName())
+                            && isBlank(r.getLocalityName())))
+                    .toList();
+
+            resultRepository.saveAll(toInsert);
+
+
+
+
             return election;
         } catch (IOException | XMLStreamException | NullPointerException | ParserConfigurationException | SAXException e) {
             // FIXME You should do here some proper error handling! The code below is NOT how you handle errors properly!
@@ -49,6 +76,8 @@ public class DutchElectionService {
             e.printStackTrace();
             return null;
         }
+
     }
+
 
 }

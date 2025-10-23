@@ -12,7 +12,7 @@ public class Result {
     private String firstName;
     private String lastName;
     private String localityName;
-//    private long votes;
+
 
 
     public Result(String partyName, String firstName, String lastName, String localityName) {
@@ -21,14 +21,16 @@ public class Result {
         this.lastName = lastName;
         this.localityName = localityName;
 
-//        this.votes = votes;
 
     }
 
     public Result(){}
 
-//    public PartyVotes(long votes) {
-//    }
+    public Result(String partyName) {
+    }
+
+    public Result(String firstName, String lastName, String localityName) {
+    }
 
 
     public long getId() {
@@ -67,13 +69,6 @@ public class Result {
         this.partyName = partyName;
     }
 
-//    public long getVotes(){
-//        return votes;
-//    }
-//
-//    public void setVotes(long Votes){
-//        this.votes = Votes;
-//    }
 
 
 }
