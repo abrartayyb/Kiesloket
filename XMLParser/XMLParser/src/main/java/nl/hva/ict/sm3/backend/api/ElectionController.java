@@ -1,5 +1,6 @@
 package nl.hva.ict.sm3.backend.api;
 
+import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
 import nl.hva.ict.sm3.backend.model.Election;
 import nl.hva.ict.sm3.backend.model.Result;
 import nl.hva.ict.sm3.backend.service.DutchElectionService;
@@ -35,6 +36,12 @@ public class ElectionController {
         } else {
             return electionService.readResults(electionId, folderName);
         }
+    }
+
+    @GetMapping("{electionId}/constituencyResult")
+    public List<ConstituencyVotes>  readConstituencyResults(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
+        Election election = readResults(electionId, folderName);
+        return election.getConstituencyVotes();
     }
 
     @GetMapping("{electionId}/partyResult")
