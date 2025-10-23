@@ -78,6 +78,10 @@ public class DutchElectionService {
         }
 
     }
+    // get everything from the database.
+    public List<Result> getAllResults() {
+        return resultRepository.findAll();
+    }
 
 
 }

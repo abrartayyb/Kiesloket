@@ -43,6 +43,11 @@ public class ElectionController {
         return election.getResult();
     }
 
+    @GetMapping("/results")
+    public List<Result> getResultsFromDb() {
+        return electionService.getAllResults();
+    }
+
     // test
     @GetMapping("/ping")
     public String ping() {
