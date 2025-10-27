@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 @Table(name= "constituency_votes")
 public class ConstituencyVotes {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private String registeredName;
     private long votes;
@@ -34,9 +34,6 @@ public class ConstituencyVotes {
         return votes;
     }
 
-    public void setId(long id) {
-        this.id = id;
-    }
 
     public void setRegisteredName(String registeredName) {
         this.registeredName = registeredName;

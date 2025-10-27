@@ -13,7 +13,7 @@ import java.util.List;
 @Table(name="election")
 public class Election {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private String id;
 
     @OneToMany
