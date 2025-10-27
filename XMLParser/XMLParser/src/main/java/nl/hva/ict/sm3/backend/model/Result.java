@@ -13,6 +13,10 @@ public class Result {
     private String lastName;
     private String localityName;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Election election;
+
+
 
 
     public Result(String partyName, String firstName, String lastName, String localityName) {
@@ -68,6 +72,14 @@ public class Result {
     public void setPartyName(String partyName) {
         this.partyName = partyName;
     }
+
+    public Election getElection() {
+        return election;
+    }
+    public void setElection(Election election) {
+        this.election = election;
+    }
+
 
 
 
