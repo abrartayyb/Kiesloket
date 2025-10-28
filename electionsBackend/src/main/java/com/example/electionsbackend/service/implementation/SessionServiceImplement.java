@@ -57,7 +57,7 @@ public class SessionServiceImplement implements SessionServiceInterface {
     }
 
     /**
-     * Decode and validate JWT token
+     * Decode and validate JWT-token
      */
     @Override
     public JWToken validateToken(String token) {
@@ -69,7 +69,7 @@ public class SessionServiceImplement implements SessionServiceInterface {
     }
 
     /**
-     * Get user user type from session, for user permissions used in other functionalities.
+     * Get users user type from session, for user permissions used in other functionalities.
      */
     @Override
     public UserType getUserTypeFromSession(String token) {
