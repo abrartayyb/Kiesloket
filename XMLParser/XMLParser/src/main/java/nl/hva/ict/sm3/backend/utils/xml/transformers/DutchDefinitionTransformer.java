@@ -1,9 +1,9 @@
-package nl.hva.ict.sm3.backend.xml.transformers;
+package nl.hva.ict.sm3.backend.utils.xml.transformers;
 
 //import com.example.electionsbackend.model.electionData;
 import nl.hva.ict.sm3.backend.model.Election;
 //import nl.hva.ict.sm3.backend.model.Party;
-import nl.hva.ict.sm3.backend.xml.DefinitionTransformer;
+import nl.hva.ict.sm3.backend.utils.xml.DefinitionTransformer;
 
 import java.util.Map;
 

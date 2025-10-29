@@ -3,10 +3,10 @@ package nl.hva.ict.sm3.backend.service;
 import nl.hva.ict.sm3.backend.model.*;
 import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
 import nl.hva.ict.sm3.backend.repository.ResultRepository;
-import nl.hva.ict.sm3.backend.xml.transformers.DutchConstituencyVotesTransformer;
-import nl.hva.ict.sm3.backend.xml.transformers.DutchDefinitionTransformer;
-import nl.hva.ict.sm3.backend.xml.transformers.DutchNationalVotesTransformer;
-import nl.hva.ict.sm3.backend.xml.transformers.DutchResultTransformer;
+import nl.hva.ict.sm3.backend.utils.xml.transformers.DutchConstituencyVotesTransformer;
+import nl.hva.ict.sm3.backend.utils.xml.transformers.DutchDefinitionTransformer;
+import nl.hva.ict.sm3.backend.utils.xml.transformers.DutchNationalVotesTransformer;
+import nl.hva.ict.sm3.backend.utils.xml.transformers.DutchResultTransformer;
 import org.springframework.stereotype.Service;
 import org.xml.sax.SAXException;
 

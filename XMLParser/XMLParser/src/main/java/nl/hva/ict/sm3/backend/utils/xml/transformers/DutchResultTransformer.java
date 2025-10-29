@@ -1,9 +1,9 @@
-package nl.hva.ict.sm3.backend.xml.transformers;
+package nl.hva.ict.sm3.backend.utils.xml.transformers;
 
 import nl.hva.ict.sm3.backend.model.Election;
 import nl.hva.ict.sm3.backend.model.Result;
-import nl.hva.ict.sm3.backend.xml.TagAndAttributeNames;
-import nl.hva.ict.sm3.backend.xml.VotesTransformer;
+import nl.hva.ict.sm3.backend.utils.xml.TagAndAttributeNames;
+import nl.hva.ict.sm3.backend.utils.xml.VotesTransformer;
 import org.apache.logging.log4j.Logger;
 
 import java.util.Map;
