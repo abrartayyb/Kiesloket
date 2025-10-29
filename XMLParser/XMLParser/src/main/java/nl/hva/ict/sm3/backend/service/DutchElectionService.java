@@ -2,6 +2,7 @@ package nl.hva.ict.sm3.backend.service;
 
 import nl.hva.ict.sm3.backend.model.*;
 import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
+import nl.hva.ict.sm3.backend.repository.MunicipalityVotesRepository;
 import nl.hva.ict.sm3.backend.repository.ResultRepository;
 import nl.hva.ict.sm3.backend.utils.PathUtils;
 import nl.hva.ict.sm3.backend.utils.xml.*;
@@ -26,10 +27,12 @@ public class DutchElectionService {
 
     private final ResultRepository resultRepository; // instance
     private final ConstituencyVotesRepository constituencyVotesRepository;
+    private final MunicipalityVotesRepository municipalityVotesRepository;
 
-    public DutchElectionService(ResultRepository resultRepository, ConstituencyVotesRepository constituencyVotesRepository) {
+    public DutchElectionService(ResultRepository resultRepository, ConstituencyVotesRepository constituencyVotesRepository, MunicipalityVotesRepository municipalityVotesRepository) {
         this.resultRepository = resultRepository;
         this.constituencyVotesRepository = constituencyVotesRepository;
+        this.municipalityVotesRepository = municipalityVotesRepository;
     }
 
     public Election readResults(String electionId, String folderName) {
@@ -74,6 +77,7 @@ public class DutchElectionService {
             // only skip the fields that are empty
 
             constituencyVotesRepository.saveAll(election.getConstituencyVotes());
+            municipalityVotesRepository.saveAll(election.getMunicipalityVotes());
 
 
 
