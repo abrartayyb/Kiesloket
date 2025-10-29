@@ -2,7 +2,11 @@ package com.example.electionsbackend.controller;
 
 import com.example.electionsbackend.dto.request.SignUpRequestDto;
 import com.example.electionsbackend.dto.response.SignUpResponseDto;
+import com.example.electionsbackend.model.User;
+import com.example.electionsbackend.repository.UserRepository;
 import com.example.electionsbackend.service.serviceInterface.SignUpServiceInterface;
+import com.example.electionsbackend.service.serviceInterface.SessionServiceInterface;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,9 +18,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/authentication")
 public class SignUpController {
     private final SignUpServiceInterface signUpServiceInterface;
+    private SessionServiceInterface sessionServiceInterface;
+    private UserRepository userRepository;
 
-    public SignUpController(SignUpServiceInterface signUpServiceInterface) {
+
+    public SignUpController(SignUpServiceInterface signUpServiceInterface, SessionServiceInterface sessionServiceInterface, UserRepository userRepository) {
         this.signUpServiceInterface = signUpServiceInterface;
+        this.sessionServiceInterface = sessionServiceInterface;
+        this.userRepository = userRepository;
     }
 
     /**
@@ -38,11 +47,21 @@ public class SignUpController {
     public ResponseEntity<?> signUp(@RequestBody SignUpRequestDto signUpRequestDto) {
         try {
             SignUpResponseDto response = signUpServiceInterface.signUp(signUpRequestDto);
-
             if (response.isSuccess()) {
-                return ResponseEntity.status(HttpStatusCode.valueOf(200)).body(response.getReturnMessage());
+                String token;
+                try {
+                    User user = userRepository.getUserByEmail(signUpRequestDto.getEmail());
+                    token = sessionServiceInterface.createSession(user);
+                } catch (Exception e) {
+                    response.setReturnMessage("Unexpected error when creating session.");
+                    response.setSuccess(false);
+                    return ResponseEntity.status(HttpStatusCode.valueOf(500)).body(response);
+                }
+                return ResponseEntity.status(HttpStatusCode.valueOf(200))
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                        .body(response);
             } else {
-                return ResponseEntity.status(HttpStatusCode.valueOf(400)).body(response.getReturnMessage());
+                return ResponseEntity.status(HttpStatusCode.valueOf(400)).body(response);
             }
         } catch (Exception e) {
             SignUpResponseDto response = signUpServiceInterface.signUp(signUpRequestDto);

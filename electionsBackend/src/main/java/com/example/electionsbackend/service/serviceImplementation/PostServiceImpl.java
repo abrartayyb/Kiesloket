@@ -16,38 +16,44 @@ public class PostServiceImpl implements IPostService {
     private PostRepository repo;
     @Override
     public boolean savePost(PostDto postDto) {
-        if (!assignValues(postDto)){
-            return false;
-        }
-
-        return true;
-    }
-
-    private boolean assignValues(PostDto postDto){
         try {
+
             Post post = new Post();
             post.setTitle(postDto.getTitle());
             post.setContent(postDto.getContent());
             post.setPublishedBy(postDto.getPublishedBy());
 
-            repo.save(post);
+            Post savedPost = repo.save(post);
+
             return true;
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+
             return false;
         }
+
     }
 
-    /**
-     * Retrieves all posts from the database
-     * @return a list of posts
-     */
     @Override
     public List<Post> getAllPosts() {
         return repo.findAll();
     }
 
 
+
+    @Override
+    public Post getPostById(int id) {
+        return null;
+    }
+
+    @Override
+    public Post deletePostById(int id) {
+        return null;
+    }
+
+    @Override
+    public Post updatePostById(int id, Post post) {
+        return null;
+    }
 
 
 

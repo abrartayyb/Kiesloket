@@ -6,7 +6,8 @@
       <br>
       <br>
       <div class="questionboard">
-        <input type="text" v-model="input" placeholder="Zoek voor een post..." class="search-input" />
+        <input type="text" v-model="input" placeholder="Zoek voor een post..."
+               class="search-input"/>
 
         <div class="item error" v-if="input.length > 2 && filteredPosts.length === 0">
           <p>No results found!</p>
@@ -21,7 +22,7 @@
             :to="`/posts/${post.postId}`"
             class="post-link"
           >
-            <ForumCard :post="post" />
+            <ForumCard :post="post"/>
           </router-link>
         </div>
 
@@ -49,8 +50,8 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, ref, computed, watch } from 'vue'
-import { getAllPosts, type Post } from '@/service/forumService.ts'
+import {onMounted, ref, computed, watch} from 'vue'
+import {getAllPosts, type Post} from '@/service/forumService.ts'
 import ForumCard from '@/components/ForumCard.vue'
 
 const posts = ref<Post[]>([])
@@ -136,11 +137,13 @@ onMounted(async () => {
   gap: 1rem;
   min-height: 60vh;
 }
+
 .post-link {
   text-decoration: none;
   color: inherit;
   display: block;
 }
+
 .pagination {
   display: flex;
   gap: 0.5rem;
@@ -171,8 +174,9 @@ onMounted(async () => {
   opacity: 0.5;
   cursor: not-allowed;
 }
- .title {
-   font-weight: bold;
-   font-size: 1.5rem;
- }
+
+.title {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
 </style>
