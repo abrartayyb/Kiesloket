@@ -10,7 +10,7 @@ public class ConstituencyVotes {
     private long id;
     private String registeredName;
     private long votes;
-//    private long totalVotes;
+
 
     @ManyToOne(fetch = FetchType.LAZY)
     private Election election;
@@ -18,7 +18,6 @@ public class ConstituencyVotes {
     public ConstituencyVotes( String registeredName, long votes) {
         this.registeredName = registeredName;
         this.votes = votes;
-//        this.totalVotes = totalVotes;
         
     }
 
@@ -54,11 +53,4 @@ public class ConstituencyVotes {
     public void setElection(Election election) {
         this.election = election;
     }
-    
-//    public long getTotalVotes() {
-//        return totalVotes;
-//    }
-//    public void setTotalVotes(long totalVotes) {
-//        this.totalVotes = totalVotes;
-//    }
 }
