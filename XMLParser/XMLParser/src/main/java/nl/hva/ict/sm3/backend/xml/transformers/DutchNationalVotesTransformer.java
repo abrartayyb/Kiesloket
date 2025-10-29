@@ -1,7 +1,7 @@
-package nl.hva.ict.sm3.backend.utils.xml.transformers;
+package nl.hva.ict.sm3.backend.xml.transformers;
 
 import nl.hva.ict.sm3.backend.model.Election;
-import nl.hva.ict.sm3.backend.utils.xml.VotesTransformer;
+import nl.hva.ict.sm3.backend.xml.VotesTransformer;
 
 import java.util.Map;
 

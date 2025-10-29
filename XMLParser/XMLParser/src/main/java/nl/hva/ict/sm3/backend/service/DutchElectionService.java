@@ -3,9 +3,10 @@ package nl.hva.ict.sm3.backend.service;
 import nl.hva.ict.sm3.backend.model.*;
 import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
 import nl.hva.ict.sm3.backend.repository.ResultRepository;
-import nl.hva.ict.sm3.backend.utils.PathUtils;
-import nl.hva.ict.sm3.backend.utils.xml.*;
-import nl.hva.ict.sm3.backend.utils.xml.transformers.*;
+import nl.hva.ict.sm3.backend.xml.transformers.DutchConstituencyVotesTransformer;
+import nl.hva.ict.sm3.backend.xml.transformers.DutchDefinitionTransformer;
+import nl.hva.ict.sm3.backend.xml.transformers.DutchNationalVotesTransformer;
+import nl.hva.ict.sm3.backend.xml.transformers.DutchResultTransformer;
 import org.springframework.stereotype.Service;
 import org.xml.sax.SAXException;
 
@@ -13,8 +14,6 @@ import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.stream.XMLStreamException;
 import java.io.IOException;
 import java.util.List;
-
-import static org.apache.logging.log4j.util.Strings.isBlank;
 
 /**
  * A demo service for demonstrating how an EML-XML parser can be used inside a backend application.<br/>

@@ -1,4 +1,4 @@
-package nl.hva.ict.sm3.backend.utils.xml;
+package nl.hva.ict.sm3.backend.xml;
 
 /**
  * Definitions of all the known tags and their attributes.
