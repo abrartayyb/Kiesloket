@@ -11,6 +11,7 @@ import java.util.List;
 /**
  * Demo controller for showing how you could load the election data in the backend.
  */
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("elections")
 public class ElectionController {
