@@ -1,4 +1,4 @@
-package nl.hva.ict.sm3.backend.xml;
+package nl.hva.ict.sm3.backend.utils.xml;
 
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;

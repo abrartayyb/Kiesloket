@@ -1,6 +1,5 @@
-package nl.hva.ict.sm3.backend.xml;
+package nl.hva.ict.sm3.backend.utils.xml;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.xml.sax.SAXException;
 
@@ -11,16 +10,14 @@ import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@Disabled("diabled it because it was giving errors everytime i install maven.")
-class CandidateListsParserTests extends AbstractParserTests {
+class ResultParserTests extends AbstractParserTests {
 
     @Test
-    public void testCandidates2023() throws IOException, XMLStreamException, ParserConfigurationException, SAXException {
+    void testResult2023() throws IOException, XMLStreamException, ParserConfigurationException, SAXException {
         List<Map<String, String>> expectedDataList  = new LinkedList<>();
-        createExpectedDataList(expectedDataList, "Kandidatenlijsten_TK2023_Haarlem-Partial-Copy.eml.xml");
-        createExpectedDataList(expectedDataList, "Kandidatenlijsten_TK2023_Haarlem-Partial.eml.xml");
+        createExpectedDataList(expectedDataList, "Resultaat_TK2023-Partial.eml.xml");
 
-        electionProcessor.parseResults("TK2023", nl.hva.ict.sm3.backend.utils.PathUtils.getResourcePath("/%s".formatted("TK2023-Partial/Structure")));
+        electionProcessor.parseResults("TK2023", nl.hva.ict.sm3.backend.utils.PathUtils.getResourcePath("/%s".formatted("TK2023-Partial/Result")));
 
         compareMaps(expectedDataList, transformer.data);
         Set<Integer> usedResults = new HashSet<>();
@@ -29,81 +26,84 @@ class CandidateListsParserTests extends AbstractParserTests {
         }
         usedResults.remove(-1);
         assertEquals(expectedDataList.size(), usedResults.size());
-        assertEquals(0, transformer.regionCalls, "CandidateTransformer.registerRegion should NOT have been called!");
-        assertEquals(0, transformer.partyCalls, "CandidateTransformer.registerParty should NOT have been called!");
-        assertEquals(8, transformer.candidateCalls, "The calls to CandidateTransformer.registerCandidate don't match!");
-        assertEquals(0, transformer.partyVoteCalls, "CandidateTransformer.registerPartyVote should NOT have been called!");
-        assertEquals(0, transformer.candidateVoteCalls, "CandidateTransformer.registerCandidateVote should NOT have been called!");
-        assertEquals(0, transformer.metadataCalls, "CandidateTransformer.registerMeta should NOT have been called!");
+        assertEquals(0, transformer.regionCalls, "VotesTransformer.registerRegion should NOT have been called!");
+        assertEquals(0, transformer.partyCalls, "VotesTransformer.registerParty should NOT have been called!");
+        assertEquals(0, transformer.candidateCalls, "VotesTransformer.registerCandidate should NOT have been called!");
+        assertEquals(2, transformer.partyVoteCalls, "The calls to VotesTransformer.registerPartyVote don't match!");
+        assertEquals(4, transformer.candidateVoteCalls, "The calls to VotesTransformer.registerCandidateVote don't match!");
+        assertEquals(0, transformer.metadataCalls, "VotesTransformer.registerMeta should NOT have been called!");
     }
 
     private static void createExpectedDataList(List<Map<String, String>> expectedDataList, String fileName) {
         Map<String, String> baseData = new HashMap<>();
         baseData.put("fileName", fileName);
-        baseData.put("EML-Id", "230b");
+        baseData.put("EML-Id", "520");
         baseData.put("EML-SchemaVersion", "5");
         baseData.put("TransactionId", "1");
         baseData.put("AuthorityIdentifier-Id", "CSB");
         baseData.put("AuthorityIdentifier", "De Kiesraad");
-        baseData.put("IssueDate", "2023-10-13");
-        baseData.put("CreationDateTime", "2023-10-13T17:59:22.402");
+        baseData.put("CreationDateTime", "2023-12-03T14:22:26.741");
         baseData.put("CanonicalizationMethod-Algorithm", "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments");
         baseData.put("ElectionIdentifier-Id", "TK2023");
         baseData.put("ElectionName", "Tweede Kamer der Staten-Generaal 2023");
         baseData.put("ElectionCategory", "TK");
         baseData.put("ElectionSubcategory", "TK");
         baseData.put("ElectionDate", "2023-11-22");
-        baseData.put("NominationDate", "2023-10-09");
-        baseData.put("ContestIdentifier-Id", "10");
-        baseData.put("ContestName", "Haarlem");
+        baseData.put("ContestIdentifier-Id", "alle");
+        baseData.put("aggregated", "true");
 
+        // 0
         Map<String, String> partyData = new HashMap<>(baseData);
         partyData.put("AffiliationIdentifier-Id", "1");
         partyData.put("RegisteredName", "VVD");
-        partyData.put("Type", "stel gelijkluidende lijsten");
-        partyData.put("ListData-BelongsToSet", "1");
-        partyData.put("ListData-PublicationLanguage", "nl");
-        partyData.put("ListData-PublishGender", "true");
-        // 0
-        Map<String, String> candidateData = new HashMap<>(partyData);
+        partyData.put("Elected", "yes");
+        expectedDataList.add(Map.copyOf(partyData));
+        // 1
+        Map<String, String> candidateData = new HashMap<>(baseData);
         candidateData.put("CandidateIdentifier-Id", "1");
+        candidateData.put("CandidateIdentifier-ShortCode", "YeşilgözD");
         candidateData.put("NameLine-NameType", "Initials");
         candidateData.put("NameLine", "D.");
         candidateData.put("FirstName", "Dilan");
         candidateData.put("LastName", "Yeşilgöz");
         candidateData.put("Gender", "female");
         candidateData.put("LocalityName", "Amsterdam");
+        candidateData.put("Ranking", "1");
+        candidateData.put("Elected", "yes");
         expectedDataList.add(Map.copyOf(candidateData));
-        // 1
+        // 2
         candidateData.put("CandidateIdentifier-Id", "2");
+        candidateData.put("CandidateIdentifier-ShortCode", "HermansSTM");
         candidateData.put("NameLine", "S.T.M.");
         candidateData.put("FirstName", "Sophie");
         candidateData.put("LastName", "Hermans");
         candidateData.put("LocalityName", "Vreeland");
         expectedDataList.add(Map.copyOf(candidateData));
-
+        // 3
         partyData = new HashMap<>(baseData);
         partyData.put("AffiliationIdentifier-Id", "2");
         partyData.put("RegisteredName", "D66");
-        partyData.put("Type", "stel gelijkluidende lijsten");
-        partyData.put("ListData-BelongsToSet", "1");
-        partyData.put("ListData-PublicationLanguage", "nl");
-        partyData.put("ListData-PublishGender", "false");
-        // 2
-        candidateData = new HashMap<>(partyData);
+        partyData.put("Elected", "yes");
+        expectedDataList.add(Map.copyOf(partyData));
+        // 4
+        candidateData = new HashMap<>(baseData);
         candidateData.put("CandidateIdentifier-Id", "1");
+        candidateData.put("CandidateIdentifier-ShortCode", "JettenRAA");
         candidateData.put("NameLine-NameType", "Initials");
         candidateData.put("NameLine", "R.A.A.");
         candidateData.put("FirstName", "Rob");
         candidateData.put("LastName", "Jetten");
         candidateData.put("LocalityName", "Ubbergen");
+        candidateData.put("Ranking", "1");
+        candidateData.put("Elected", "yes");
         expectedDataList.add(Map.copyOf(candidateData));
-        // 3
+        // 5
         candidateData.put("CandidateIdentifier-Id", "2");
-        candidateData.put("NameLine", "J.M.");
-        candidateData.put("FirstName", "Jan");
-        candidateData.put("LastName", "Paternotte");
-        candidateData.put("LocalityName", "Leiderdorp");
+        candidateData.put("CandidateIdentifier-ShortCode", "PodtA");
+        candidateData.put("NameLine", "A.");
+        candidateData.put("FirstName", "Anne-Marijke");
+        candidateData.put("LastName", "Podt");
+        candidateData.put("LocalityName", "Utrecht");
         expectedDataList.add(Map.copyOf(candidateData));
     }
 
