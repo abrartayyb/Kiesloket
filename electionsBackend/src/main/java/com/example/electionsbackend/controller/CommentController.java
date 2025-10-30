@@ -37,13 +37,10 @@ public class CommentController {
     @GetMapping("/comments/{postId}")
     public ResponseEntity<?> getCommentsForPost(@PathVariable Integer postId) {
         try {
-            System.out.println("yes");
             System.out.println(postId);
             List<Comment> commentList = commentServiceInterface.getCommentsByPostId(postId);
-            System.out.println("Yes");
             return ResponseEntity.status(HttpStatusCode.valueOf(200)).body(commentList);
         } catch (Exception e) {
-            System.out.println("No");
             return ResponseEntity.status(HttpStatusCode.valueOf(500)).body("something fucked up");
         }
     }
@@ -57,9 +54,11 @@ public class CommentController {
     @PostMapping("/addComment/{postId}")
     public ResponseEntity<?> addCommentToPost(@PathVariable Integer postId, @RequestBody NewCommentDto newCommentDto) {
         try {
-            System.out.println(newCommentDto);
-            commentServiceInterface.createComment(postId, newCommentDto);
-            return ResponseEntity.status(HttpStatusCode.valueOf(200)).body("great success");
+            if (commentServiceInterface.createComment(postId, newCommentDto)) {
+                return ResponseEntity.status(HttpStatusCode.valueOf(200)).body("great success");
+            } else {
+                return ResponseEntity.status(HttpStatusCode.valueOf(400)).body("fucked up somewhere along the way");
+            }
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatusCode.valueOf(500)).body("something fucked up");
         }

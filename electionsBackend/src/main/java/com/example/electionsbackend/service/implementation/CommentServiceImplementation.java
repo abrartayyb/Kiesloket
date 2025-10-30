@@ -35,20 +35,17 @@ public class CommentServiceImplementation implements CommentServiceInterface {
      */
     @Override
     public boolean createComment(Integer postId, NewCommentDto newCommentDto) {
-        if (meetsRequirements(postId)) {
+        if (meetsRequirements(postId, newCommentDto)) {
             try {
                 Comment comment = new Comment();
                 comment.setPostId(postId);
                 comment.setCommentContent(newCommentDto.getCommentContent());
-                System.out.println("Assigned");
                 commentRepository.save(comment);
                 return true;
             } catch (Exception E) {
-                System.out.println("E fuck up");
                 return false;
             }
         }
-        System.out.println("Req. fuck up");
         return false;
     }
 
@@ -57,12 +54,9 @@ public class CommentServiceImplementation implements CommentServiceInterface {
      */
     @Override
     public List<Comment> getCommentsByPostId(Integer postId) {
-        System.out.println("Reached");
         if (postExists(postId)) {
-            System.out.println("Post exists");
-            return commentRepository.getCommentByPostId(postId);
+            return commentRepository.getCommentByPostIdOrderByPublishingDateAsc(postId);
         } else {
-            System.out.println("Issue");
             return null;
         }
     }
@@ -70,26 +64,21 @@ public class CommentServiceImplementation implements CommentServiceInterface {
     /**
      * Check if requirements are met when creating a comment.
      */
-    private boolean meetsRequirements(Integer postId) {
+    private boolean meetsRequirements(Integer postId, NewCommentDto newCommentDto) {
         if (!postExists(postId)) {
-            System.out.println("nice try, 404");
             return false;
-        } else if (isCommentEmpty()) {
-            System.out.println("nice try, yeet");
+        } else if (isCommentEmpty(newCommentDto)) {
             return false;
-        } else if (!aboveCharacterLimit()) {
-            System.out.println("Nice try, too long");
+        } else if (aboveCharacterLimit(newCommentDto)) {
             return false;
         }
-        System.out.println("Requirements succeed");
         return true;
     }
 
     /**
      * Check if comment that has been received is empty
      */
-    private boolean isCommentEmpty() {
-        System.out.println("very much empty");
+    private boolean isCommentEmpty(NewCommentDto newCommentDto) {
         return newCommentDto.getCommentContent() == null || newCommentDto.getCommentContent().trim().isEmpty();
     }
 
@@ -103,11 +92,10 @@ public class CommentServiceImplementation implements CommentServiceInterface {
     /**
      * Check if message is above the character limit for the database (max 300 characters)
      */
-    private boolean aboveCharacterLimit() {
-        System.out.println("300+ check");
+    private boolean aboveCharacterLimit(NewCommentDto newCommentDto) {
         int maxLength = 300;
         int messageLength = newCommentDto.getCommentContent().length();
-        return !(messageLength < maxLength);
+        return (messageLength > maxLength);
     }
 
     /**
