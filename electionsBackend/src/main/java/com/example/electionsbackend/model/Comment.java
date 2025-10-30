@@ -8,23 +8,29 @@ import java.sql.Time;
 import java.sql.Timestamp;
 
 @Entity
+@Table(name = "comments")
 public class Comment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "commentId")
     private Integer commentId;
     // FIX
 //    @ManyToOne
 //    @JoinColumn(referencedColumnName = "idPost")
-    private int postId;
+    @Column(name = "postId")
+    private Integer postId;
+    @Column(name = "user")
     private String user;
+    @Column(name = "commentContent")
     private String commentContent;
     @CreationTimestamp
+    @Column(name = "publishingDate")
     private Timestamp publishingDate;
 
     public Comment() {
     }
 
-    public Comment(Integer commentId, int postId, String user, String commentContent, Timestamp publishingDate) {
+    public Comment(Integer commentId, Integer postId, String user, String commentContent, Timestamp publishingDate) {
         this.commentId = commentId;
         this.postId = postId;
         this.user = user;

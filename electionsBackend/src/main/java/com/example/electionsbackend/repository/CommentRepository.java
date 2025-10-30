@@ -8,5 +8,5 @@ import java.util.List;
 
 @Repository
 public interface CommentRepository extends JpaRepository<Comment, Integer> {
-    List<Comment> getCommentByPostId(int postId);
+    List<Comment> getCommentByPostId(Integer postId);
 }
