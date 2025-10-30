@@ -2,6 +2,7 @@ package nl.hva.ict.sm3.backend.api;
 
 import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
 import nl.hva.ict.sm3.backend.model.Election;
+import nl.hva.ict.sm3.backend.model.MunicipalityVotes;
 import nl.hva.ict.sm3.backend.model.Result;
 import nl.hva.ict.sm3.backend.service.DutchElectionService;
 import org.springframework.web.bind.annotation.*;
@@ -44,6 +45,11 @@ public class ElectionController {
         return election.getConstituencyVotes();
     }
 
+    @GetMapping("{electionId}/municipalityResult")
+    public List<MunicipalityVotes>  readMunicipalityResults(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
+        Election election = readResults(electionId, folderName);
+        return election.getMunicipalityVotes();
+    }
     @GetMapping("{electionId}/partyResult")
     public List<Result> readPartyVotes(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
         Election election = readResults(electionId, folderName);
