@@ -4,6 +4,7 @@ import com.example.electionsbackend.dto.request.NewCommentDto;
 import com.example.electionsbackend.dto.response.ExistingCommentDto;
 import com.example.electionsbackend.model.Comment;
 import com.example.electionsbackend.repository.CommentRepository;
+import com.example.electionsbackend.repository.PostRepository;
 import com.example.electionsbackend.service.serviceInterface.CommentServiceInterface;
 import com.example.electionsbackend.service.serviceInterface.IPostService;
 import com.example.electionsbackend.service.serviceInterface.SessionServiceInterface;
@@ -22,9 +23,11 @@ public class CommentServiceImplementation implements CommentServiceInterface {
     private NewCommentDto newCommentDto;
     private ExistingCommentDto existingCommentDto;
     private final CommentRepository commentRepository;
+    private final PostRepository postRepository;
 
-    public CommentServiceImplementation(CommentRepository commentRepository) {
+    public CommentServiceImplementation(CommentRepository commentRepository, PostRepository postRepository) {
         this.commentRepository = commentRepository;
+        this.postRepository = postRepository;
     }
 
     /**
@@ -37,12 +40,15 @@ public class CommentServiceImplementation implements CommentServiceInterface {
                 Comment comment = new Comment();
                 comment.setPostId(postId);
                 comment.setCommentContent(newCommentDto.getCommentContent());
+                System.out.println("Assigned");
                 commentRepository.save(comment);
                 return true;
             } catch (Exception E) {
+                System.out.println("E fuck up");
                 return false;
             }
         }
+        System.out.println("Req. fuck up");
         return false;
     }
 
@@ -50,19 +56,13 @@ public class CommentServiceImplementation implements CommentServiceInterface {
      * Fetch all comments that have a certain post id
      */
     @Override
-    public List<ExistingCommentDto> getCommentsByPostId(Integer postId) {
+    public List<Comment> getCommentsByPostId(Integer postId) {
+        System.out.println("Reached");
         if (postExists(postId)) {
-            Comment comment = (Comment) commentRepository.getCommentByPostId(postId);
-            existingCommentDto.setCommentId(comment.getCommentId());
-            existingCommentDto.setIsAdminComment(isAdmin());
-            existingCommentDto.setCommentContent(comment.getCommentContent());
-            existingCommentDto.setUsername(comment.getUser());
-            existingCommentDto.setPublishingDate(comment.getPublishingDate());
-//        return List<existingCommentDto>;
-            System.out.println("Fuckup");
-            return (List<ExistingCommentDto>) comment;
+            System.out.println("Post exists");
+            return commentRepository.getCommentByPostId(postId);
         } else {
-            System.out.println("ISsue");
+            System.out.println("Issue");
             return null;
         }
     }
@@ -72,17 +72,24 @@ public class CommentServiceImplementation implements CommentServiceInterface {
      */
     private boolean meetsRequirements(Integer postId) {
         if (!postExists(postId)) {
+            System.out.println("nice try, 404");
             return false;
         } else if (isCommentEmpty()) {
+            System.out.println("nice try, yeet");
             return false;
-        } else return !aboveCharacterLimit();
-
+        } else if (!aboveCharacterLimit()) {
+            System.out.println("Nice try, too long");
+            return false;
+        }
+        System.out.println("Requirements succeed");
+        return true;
     }
 
     /**
      * Check if comment that has been received is empty
      */
     private boolean isCommentEmpty() {
+        System.out.println("very much empty");
         return newCommentDto.getCommentContent() == null || newCommentDto.getCommentContent().trim().isEmpty();
     }
 
@@ -90,13 +97,14 @@ public class CommentServiceImplementation implements CommentServiceInterface {
      * Check if post exists
      */
     private boolean postExists(Integer postId) {
-        return iPostService.getPostById(postId) != null;
+        return postRepository.getPostByPostId(postId) != null;
     }
 
     /**
      * Check if message is above the character limit for the database (max 300 characters)
      */
     private boolean aboveCharacterLimit() {
+        System.out.println("300+ check");
         int maxLength = 300;
         int messageLength = newCommentDto.getCommentContent().length();
         return !(messageLength < maxLength);

@@ -19,7 +19,7 @@ import java.util.List;
 @RequestMapping("/api")
 public class CommentController {
     private ExceptionMessages exceptionMessages;
-    private CommentServiceInterface commentServiceInterface;
+    private final CommentServiceInterface commentServiceInterface;
     private SessionServiceInterface sessionServiceInterface;
     private ExistingCommentDto existingCommentDto;
 
@@ -38,6 +38,7 @@ public class CommentController {
     public ResponseEntity<?> getCommentsForPost(@PathVariable Integer postId) {
         try {
             System.out.println("yes");
+            System.out.println(postId);
             List<Comment> commentList = commentServiceInterface.getCommentsByPostId(postId);
             System.out.println("Yes");
             return ResponseEntity.status(HttpStatusCode.valueOf(200)).body(commentList);
@@ -54,10 +55,10 @@ public class CommentController {
      * @return succes and post (eventually)
      */
     @PostMapping("/addComment/{postId}")
-    public ResponseEntity<?> addCommentToPost(@PathVariable Integer postId, RequestBody newCommentDto) {
+    public ResponseEntity<?> addCommentToPost(@PathVariable Integer postId, @RequestBody NewCommentDto newCommentDto) {
         try {
-            NewCommentDto addComment = (NewCommentDto) newCommentDto;
-            commentServiceInterface.createComment(postId, addComment);
+            System.out.println(newCommentDto);
+            commentServiceInterface.createComment(postId, newCommentDto);
             return ResponseEntity.status(HttpStatusCode.valueOf(200)).body("great success");
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatusCode.valueOf(500)).body("something fucked up");
