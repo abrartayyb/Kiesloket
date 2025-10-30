@@ -4,6 +4,7 @@ import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
 import nl.hva.ict.sm3.backend.model.Election;
 import nl.hva.ict.sm3.backend.model.Result;
 import nl.hva.ict.sm3.backend.service.DutchElectionService;
+import org.springframework.context.annotation.Primary;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,6 +12,7 @@ import java.util.List;
 /**
  * Demo controller for showing how you could load the election data in the backend.
  */
+
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("elections")
@@ -39,12 +41,6 @@ public class ElectionController {
         }
     }
 
-    // maak een aparte controller
-    @GetMapping("{electionId}/constituencyResult")
-    public List<ConstituencyVotes>  readConstituencyResults(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
-        Election election = readResults(electionId, folderName);
-        return election.getConstituencyVotes();
-    }
 
     @GetMapping("{electionId}/partyResult")
     public List<Result> readPartyVotes(@PathVariable String electionId, @RequestParam(required = false) String folderName) {

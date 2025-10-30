@@ -3,28 +3,28 @@ package nl.hva.ict.sm3.backend.api;
 import nl.hva.ict.sm3.backend.Dto.request.ConstituencyRequestDto;
 import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
 import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
+import nl.hva.ict.sm3.backend.service.ConstituencyService;
 import nl.hva.ict.sm3.backend.service.DutchElectionService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api")
 public class ConstituencyController {
 
-    private final DutchElectionService dutchElectionService;
+    private final ConstituencyService constituencyService;
 
-    public ConstituencyController(DutchElectionService dutchElectionService) {
-        this.dutchElectionService = dutchElectionService;
+    public ConstituencyController(ConstituencyService constituencyService) {
+        this.constituencyService = constituencyService;
     }
 
     @GetMapping("/constituencyResult")
-    public ResponseEntity<ConstituencyVotes>  getConstituencyResult(ConstituencyRequestDto dto)
-    {ConstituencyVotes constituencyVotes = new ConstituencyVotes();
-        constituencyVotes.setVotes(dto.getVotes());
-        constituencyVotes.setRegisteredName(dto.getRegisterdName());
-        return dutchElectionService.getAllConstituencies().
+    public List<ConstituencyVotes> getAll() {
+        return constituencyService.getAllConstituencies();
     }
+
+
+
 }
