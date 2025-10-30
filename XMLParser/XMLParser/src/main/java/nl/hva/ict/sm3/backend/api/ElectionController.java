@@ -39,6 +39,7 @@ public class ElectionController {
         }
     }
 
+    // maak een aparte controller
     @GetMapping("{electionId}/constituencyResult")
     public List<ConstituencyVotes>  readConstituencyResults(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
         Election election = readResults(electionId, folderName);

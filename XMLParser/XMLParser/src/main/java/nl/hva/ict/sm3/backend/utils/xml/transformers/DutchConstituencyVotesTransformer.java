@@ -33,9 +33,8 @@ public class DutchConstituencyVotesTransformer implements VotesTransformer, TagA
         }
         String registeredName = electionData.get(REGISTERED_NAME);
         String partyId = electionData.get(AFFILIATION_IDENTIFIER_ID);
-        String affilition = electionData.get(AFFILIATION);
         var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
-        System.out.print("votes: " + votesStr + affilition);
+        System.out.print("votes: " + votesStr);
         long votes = Long.parseLong(votesStr);
 //        String municipality = electionData.get(CONTEST_NAME);
 //        var theTotalVotes = electionData.get(TagAndAttributeNames.TOTAL_COUNTED);

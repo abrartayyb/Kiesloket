@@ -91,6 +91,7 @@ public class DutchElectionService {
     public List<Result> getAllResults() {
         return resultRepository.findAll();
     }
+    public List<ConstituencyVotes> getAllConstituencies() {return constituencyVotesRepository.findAll();}
 
 
 }
