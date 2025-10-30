@@ -4,13 +4,16 @@ import com.example.electionsbackend.dto.request.NewCommentDto;
 import com.example.electionsbackend.dto.response.ExistingCommentDto;
 import com.example.electionsbackend.model.Comment;
 import com.example.electionsbackend.repository.CommentRepository;
+import com.example.electionsbackend.service.serviceInterface.CommentServiceInterface;
 import com.example.electionsbackend.service.serviceInterface.IPostService;
 import com.example.electionsbackend.service.serviceInterface.SessionServiceInterface;
 import com.example.electionsbackend.service.serviceInterface.UserServiceInterface;
 
+import java.util.List;
+
 import java.util.Objects;
 
-public class CommentServiceImplementation {
+public class CommentServiceImplementation implements CommentServiceInterface {
     private UserServiceInterface userServiceInterface;
     private IPostService iPostService;
     private SessionServiceInterface sessionServiceInterface;
@@ -21,13 +24,12 @@ public class CommentServiceImplementation {
     /**
      * Create new comment
      */
-    public boolean createComment(Token) {
+    public boolean createComment(int postId) {
         if (meetsRequirements()) {
             try {
                 Comment comment = new Comment();
                 comment.setPostId(newCommentDto.getPostId());
                 comment.setCommentContent(newCommentDto.getCommentContent());
-                comment.setUser(sessionServiceInterface.getUsernameFromSession(Token));
                 commentRepository.save(comment);
                 return true;
             } catch (Exception E) {
@@ -40,6 +42,9 @@ public class CommentServiceImplementation {
     /**
      * Fetch all comments that have a certain post id
      */
+    public List getCommentsByPostId(int postId) {
+        return commentRepository.getCommentByPostId(postId);
+    }
 
     /**
      * Check if requirements are met when creating a comment.

@@ -13,8 +13,8 @@ public class Comment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer commentId;
     // FIX
-    @ManyToOne
-    @JoinColumn(referencedColumnName = "idPost")
+//    @ManyToOne
+//    @JoinColumn(referencedColumnName = "idPost")
     private int postId;
     private String user;
     private String commentContent;
