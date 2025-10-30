@@ -2,7 +2,8 @@ package nl.hva.ict.sm3.backend.api;
 
 import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
 import nl.hva.ict.sm3.backend.model.Election;
-import nl.hva.ict.sm3.backend.model.MunicipalityVotes;
+import nl.hva.ict.sm3.backend.model.MunicipalityPartyVotes;
+import nl.hva.ict.sm3.backend.model.MunicipalityCandidateVotes;
 import nl.hva.ict.sm3.backend.model.Result;
 import nl.hva.ict.sm3.backend.service.DutchElectionService;
 import org.springframework.web.bind.annotation.*;
@@ -45,10 +46,15 @@ public class ElectionController {
         return election.getConstituencyVotes();
     }
 
-    @GetMapping("{electionId}/municipalityResult")
-    public List<MunicipalityVotes>  readMunicipalityResults(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
+    @GetMapping("{electionId}/municipalityPartyResult")
+    public List<MunicipalityPartyVotes>  readMunicipalityPartyResults(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
         Election election = readResults(electionId, folderName);
-        return election.getMunicipalityVotes();
+        return election.getMunicipalityPartyVotes();
+    }
+    @GetMapping("{electionId}/municipalityCandidateResult")
+    public List<MunicipalityCandidateVotes>  readMunicipalityCandidateResults(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
+        Election election = readResults(electionId, folderName);
+        return election.getMunicipalityCandidateVotes();
     }
     @GetMapping("{electionId}/partyResult")
     public List<Result> readPartyVotes(@PathVariable String electionId, @RequestParam(required = false) String folderName) {

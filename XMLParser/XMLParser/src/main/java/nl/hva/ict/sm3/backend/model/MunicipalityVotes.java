@@ -1,49 +1,17 @@
 package nl.hva.ict.sm3.backend.model;
 
 import jakarta.persistence.*;
+ @Entity
+    @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+    @DiscriminatorColumn(name = "vote_type")
+    public abstract class MunicipalityVotes {
+        @Id
+        @GeneratedValue
+        private Long id;
 
-@Entity
-@Table(name = "municipality_votes")
-public class MunicipalityVotes {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
-    private String registeredName;
-    private long votes;
-
-    public MunicipalityVotes(String registeredName, long votes)
-    {
-     this.registeredName = registeredName;
-     this.votes = votes;
-    }
-
-    public MunicipalityVotes() {
+//        private String municipalityName;
+        private long votes;
 
     }
 
 
-    public long getId() {
-        return id;
-    }
-
-    public void setId(long id) {
-        this.id = id;
-    }
-
-    public String getRegisteredName() {
-        return registeredName;
-    }
-
-    public void setRegisteredName(String registeredName) {
-        this.registeredName = registeredName;
-    }
-
-    public long getVotes() {
-        return votes;
-    }
-
-    public void setVotes(long votes) {
-        this.votes = votes;
-    }
-
-}

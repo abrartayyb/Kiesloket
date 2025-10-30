@@ -13,7 +13,9 @@ public class Election {
 
     private List<Result> result = new ArrayList<>();
     private List<ConstituencyVotes> constituencyVotes = new ArrayList<>();
-    private List<MunicipalityVotes>  municipalityVotes = new ArrayList<>();
+    private List<MunicipalityPartyVotes>  municipalityPartyVotes = new ArrayList<>();
+    private List<MunicipalityCandidateVotes>  municipalityCandidateVotes = new ArrayList<>();
+
 
     public Election(String id) {
         this.id = id;
@@ -24,8 +26,11 @@ public class Election {
     public List<Result> getResult(){return result;}
     public List<ConstituencyVotes> getConstituencyVotes(){return constituencyVotes;}
 
-    public List<MunicipalityVotes> getMunicipalityVotes() {
-        return municipalityVotes;
+    public List<MunicipalityPartyVotes> getMunicipalityPartyVotes() {
+        return municipalityPartyVotes;
+    }
+    public List<MunicipalityCandidateVotes> getMunicipalityCandidateVotes(){
+        return  municipalityCandidateVotes;
     }
 
     //test

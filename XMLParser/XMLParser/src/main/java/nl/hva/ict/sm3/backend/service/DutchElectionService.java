@@ -2,7 +2,9 @@ package nl.hva.ict.sm3.backend.service;
 
 import nl.hva.ict.sm3.backend.model.*;
 import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
-import nl.hva.ict.sm3.backend.repository.MunicipalityVotesRepository;
+import nl.hva.ict.sm3.backend.repository.MunicipalityCandidateVotesRepository;
+import nl.hva.ict.sm3.backend.repository.MunicipalityPartyVotesRepository;
+
 import nl.hva.ict.sm3.backend.repository.ResultRepository;
 import nl.hva.ict.sm3.backend.utils.PathUtils;
 import nl.hva.ict.sm3.backend.utils.xml.*;
@@ -15,8 +17,6 @@ import javax.xml.stream.XMLStreamException;
 import java.io.IOException;
 import java.util.List;
 
-import static org.apache.logging.log4j.util.Strings.isBlank;
-
 /**
  * A demo service for demonstrating how an EML-XML parser can be used inside a backend application.<br/>
  * <br/>
@@ -27,12 +27,14 @@ public class DutchElectionService {
 
     private final ResultRepository resultRepository; // instance
     private final ConstituencyVotesRepository constituencyVotesRepository;
-    private final MunicipalityVotesRepository municipalityVotesRepository;
+    private final MunicipalityPartyVotesRepository municipalityPartyVotesRepository;
+    private final MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository;
 
-    public DutchElectionService(ResultRepository resultRepository, ConstituencyVotesRepository constituencyVotesRepository, MunicipalityVotesRepository municipalityVotesRepository) {
+    public DutchElectionService(ResultRepository resultRepository, ConstituencyVotesRepository constituencyVotesRepository, MunicipalityPartyVotesRepository municipalityPartyVotesRepository, MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository) {
         this.resultRepository = resultRepository;
         this.constituencyVotesRepository = constituencyVotesRepository;
-        this.municipalityVotesRepository = municipalityVotesRepository;
+        this.municipalityPartyVotesRepository = municipalityPartyVotesRepository;
+        this.municipalityCandidateVotesRepository = municipalityCandidateVotesRepository;
     }
 
     public Election readResults(String electionId, String folderName) {
@@ -77,8 +79,8 @@ public class DutchElectionService {
             // only skip the fields that are empty
 
             constituencyVotesRepository.saveAll(election.getConstituencyVotes());
-            municipalityVotesRepository.saveAll(election.getMunicipalityVotes());
-
+            municipalityPartyVotesRepository.saveAll(election.getMunicipalityPartyVotes());
+    municipalityCandidateVotesRepository.saveAll(election.getMunicipalityCandidateVotes());
 
 
 

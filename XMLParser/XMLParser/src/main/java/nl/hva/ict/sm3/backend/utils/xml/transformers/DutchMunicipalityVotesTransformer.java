@@ -1,15 +1,14 @@
 package nl.hva.ict.sm3.backend.utils.xml.transformers;
 
 import nl.hva.ict.sm3.backend.model.Election;
-import nl.hva.ict.sm3.backend.model.MunicipalityVotes;
+import nl.hva.ict.sm3.backend.model.MunicipalityCandidateVotes;
+import nl.hva.ict.sm3.backend.model.MunicipalityPartyVotes;
 import nl.hva.ict.sm3.backend.utils.xml.TagAndAttributeNames;
 import nl.hva.ict.sm3.backend.utils.xml.VotesTransformer;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.util.Map;
-
-import static nl.hva.ict.sm3.backend.utils.xml.TagAndAttributeNames.*;
 
 /**
  * Just prints to content of electionData to the standard output.>br/>
@@ -30,44 +29,46 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
 
     @Override
     public void registerPartyVotes(boolean aggregated, Map<String, String> electionData) {
+        if(aggregated){
+            log.debug("Duplicate party entry found={}",
+                    electionData.get(AFFILIATION_IDENTIFIER_ID));
+                    electionData.get(AFFILIATION_IDENTIFIER_ID);
+        }
             String registeredName = electionData.get(REGISTERED_NAME);
+            String municipality = electionData.get(CONTEST_NAME);
+            String pollingStation = electionData.get(REPORTING_UNIT_IDENTIFIER);
             var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
             long votes = Long.parseLong(votesStr);
-            String partyId = electionData.getOrDefault(AFFILIATION_IDENTIFIER_ID, "");
+//            String partyId = electionData.getOrDefault(AFFILIATION_IDENTIFIER_ID, "");
             System.out.println("Municipality raw data: " + electionData);
-            MunicipalityVotes municipalityVotes = new MunicipalityVotes(registeredName, votes);
-            election.getMunicipalityVotes().add(municipalityVotes);
+            MunicipalityPartyVotes municipalityPartyVotes = new MunicipalityPartyVotes(registeredName,municipality, pollingStation, votes);
+            election.getMunicipalityPartyVotes().add(municipalityPartyVotes);
 
-
-//            if (registeredName != null && votesStr != null) {
-//                long votes = Long.parseLong(votesStr);
-//                MunicipalityVotes municipalityVotes = new MunicipalityVotes(registeredName, partyId, votes);
-//                election.getMunicipalityVotes().add(municipalityVotes);
-//
-//                String context = aggregated ? "Municipality" : "Polling station";
-//                System.out.println("Municipality raw data: " + electionData);
-//                System.out.printf("[%s] Registered %s: %d votes%n", context, registeredName, votes);
-//            }
-//        } catch (Exception e) {
-//            log.error("Error registering party votes: {}", electionData, e);
-//
     }
 
     @Override
     public void registerCandidateVotes(boolean aggregated, Map<String, String> electionData) {
-//        try {
-//            String candidateId = electionData.get(CANDIDATE_IDENTIFIER_ID);
-//            String votesStr = electionData.get(VALID_VOTES);
-//
-//            if (candidateId != null && votesStr != null) {
-//                long votes = Long.parseLong(votesStr);
-//                String context = aggregated ? "Municipality" : "Polling station";
-//                System.out.printf("[%s] Candidate %s votes: %d%n", context, candidateId, votes);
-//            }
-//        } catch (Exception e) {
-//            log.error("Error registering candidate votes: {}", electionData, e);
-//        }
-    }
+        {
+            if(aggregated){
+                log.debug("Duplicate candidate entry found={}",
+                        electionData.get(AFFILIATION_IDENTIFIER_ID));
+                electionData.get(AFFILIATION_IDENTIFIER_ID);
+            }
+            String registeredName = electionData.get(REGISTERED_NAME);
+            String candidateId = electionData.get(CANDIDATE_IDENTIFIER_ID);
+            String municipality = electionData.get(CONTEST_NAME);
+            var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
+            long votes = Long.parseLong(votesStr);
+//            String partyId = electionData.getOrDefault(AFFILIATION_IDENTIFIER_ID, "");
+            System.out.println("Municipality raw data: " + electionData);
+            MunicipalityCandidateVotes municipalityCandidateVotes = new MunicipalityCandidateVotes(registeredName ,votes ,municipality, candidateId);
+            election.getMunicipalityCandidateVotes().add(municipalityCandidateVotes);
+
+        }
+
+
+        }
+
 
 
     @Override
