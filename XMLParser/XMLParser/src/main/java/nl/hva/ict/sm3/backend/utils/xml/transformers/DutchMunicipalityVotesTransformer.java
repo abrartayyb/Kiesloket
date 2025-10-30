@@ -30,41 +30,43 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
 
     @Override
     public void registerPartyVotes(boolean aggregated, Map<String, String> electionData) {
-        try {
-            // Check if this selection has a party
             String registeredName = electionData.get(REGISTERED_NAME);
-            String votesStr = electionData.get(VALID_VOTES);
+            var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
+            long votes = Long.parseLong(votesStr);
             String partyId = electionData.getOrDefault(AFFILIATION_IDENTIFIER_ID, "");
             System.out.println("Municipality raw data: " + electionData);
+            MunicipalityVotes municipalityVotes = new MunicipalityVotes(registeredName, votes);
+            election.getMunicipalityVotes().add(municipalityVotes);
 
-            if (registeredName != null && votesStr != null) {
-                long votes = Long.parseLong(votesStr);
-                MunicipalityVotes municipalityVotes = new MunicipalityVotes(registeredName, partyId, votes);
-                election.getMunicipalityVotes().add(municipalityVotes);
 
-                String context = aggregated ? "Municipality" : "Polling station";
-                System.out.println("Municipality raw data: " + electionData);
-                System.out.printf("[%s] Registered %s: %d votes%n", context, registeredName, votes);
-            }
-        } catch (Exception e) {
-            log.error("Error registering party votes: {}", electionData, e);
-        }
+//            if (registeredName != null && votesStr != null) {
+//                long votes = Long.parseLong(votesStr);
+//                MunicipalityVotes municipalityVotes = new MunicipalityVotes(registeredName, partyId, votes);
+//                election.getMunicipalityVotes().add(municipalityVotes);
+//
+//                String context = aggregated ? "Municipality" : "Polling station";
+//                System.out.println("Municipality raw data: " + electionData);
+//                System.out.printf("[%s] Registered %s: %d votes%n", context, registeredName, votes);
+//            }
+//        } catch (Exception e) {
+//            log.error("Error registering party votes: {}", electionData, e);
+//
     }
 
     @Override
     public void registerCandidateVotes(boolean aggregated, Map<String, String> electionData) {
-        try {
-            String candidateId = electionData.get(CANDIDATE_IDENTIFIER_ID);
-            String votesStr = electionData.get(VALID_VOTES);
-
-            if (candidateId != null && votesStr != null) {
-                long votes = Long.parseLong(votesStr);
-                String context = aggregated ? "Municipality" : "Polling station";
-                System.out.printf("[%s] Candidate %s votes: %d%n", context, candidateId, votes);
-            }
-        } catch (Exception e) {
-            log.error("Error registering candidate votes: {}", electionData, e);
-        }
+//        try {
+//            String candidateId = electionData.get(CANDIDATE_IDENTIFIER_ID);
+//            String votesStr = electionData.get(VALID_VOTES);
+//
+//            if (candidateId != null && votesStr != null) {
+//                long votes = Long.parseLong(votesStr);
+//                String context = aggregated ? "Municipality" : "Polling station";
+//                System.out.printf("[%s] Candidate %s votes: %d%n", context, candidateId, votes);
+//            }
+//        } catch (Exception e) {
+//            log.error("Error registering candidate votes: {}", electionData, e);
+//        }
     }
 
 
