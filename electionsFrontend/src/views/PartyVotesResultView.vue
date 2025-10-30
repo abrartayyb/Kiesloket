@@ -20,10 +20,17 @@ onMounted(async() => {
 <template>
 
   <div>
+
     <h2>De resultaten van 2023</h2>
       <li v-for="item in partyVotes" :key="item.registeredName">
-        <strong>{{ item.registeredName }}</strong>: {{ item.votes }} stemmen
+        <h3>
+          <strong>{{ item.registeredName }}</strong>:
+        </h3>
+        <h3>
+        {{ item.votes }} stemmen
+        </h3>
       </li>
+
   </div>
 </template>
 
