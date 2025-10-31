@@ -19,6 +19,7 @@ public class ConstituencyService{
     }
 
     public List<ConstituencyVotes>getAllConstituencies() {
+        // Fetch all data
        return conRepo.findAll();
 
     }

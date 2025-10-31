@@ -53,23 +53,10 @@ public class DutchElectionService {
             System.out.println("Dutch Election results: " + election);
             // Now is also the time to send the election information to a database for example.
 
-            // list of rows to insert
-            // stream: goes through the list per item
-            // filter: keep the rows that are not completely empty
-            // toList:collect the kept rows into a new list called toInsert
+
             // Then save them all to the database in one go (saveAll)
-            //ref: https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html
-            // ref: https://www.baeldung.com/spring-data-save-saveall
-//            var toInsert = election.getResult().stream()
-//                    .filter(r -> !(isBlank(r.getPartyName())
-//                            && isBlank(r.getFirstName())
-//                            && isBlank(r.getLastName())
-//                            && isBlank(r.getLocalityName())))
-//                    .toList();
 
             resultRepository.saveAll(election.getResult());
-
-            // only skip the fields that are empty
 
             constituencyVotesRepository.saveAll(election.getConstituencyVotes());
 
