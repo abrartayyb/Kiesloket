@@ -10,7 +10,11 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class UserServiceImplementation implements UserServiceInterface {
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
+
+    public UserServiceImplementation(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     @Override
     public String checkUserRole(String userName) {

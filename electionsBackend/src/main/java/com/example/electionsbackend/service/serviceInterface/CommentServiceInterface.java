@@ -3,7 +3,10 @@ package com.example.electionsbackend.service.serviceInterface;
 import com.example.electionsbackend.dto.request.NewCommentDto;
 import com.example.electionsbackend.dto.response.ExistingCommentDto;
 import com.example.electionsbackend.model.Comment;
+import com.example.electionsbackend.model.dataModel.PaginationRequest;
+import com.example.electionsbackend.model.dataModel.PagingResult;
 
+import java.awt.print.Pageable;
 import java.util.List;
 
 public interface CommentServiceInterface {
@@ -16,5 +19,5 @@ public interface CommentServiceInterface {
      * @param postId
      * @return List of comments with the requested postId
      */
-    List<Comment> getCommentsByPostId(Integer postId);
+    PagingResult<ExistingCommentDto> getCommentsByPostId(Integer postId, PaginationRequest paginationRequest);
 }

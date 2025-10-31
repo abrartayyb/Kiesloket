@@ -79,6 +79,17 @@
             <artifactId>argon2-jvm</artifactId>
             <version>2.7</version>
         </dependency>
+        <!-- Used for pagination in the backend -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
     </dependencies>
 
     <build>

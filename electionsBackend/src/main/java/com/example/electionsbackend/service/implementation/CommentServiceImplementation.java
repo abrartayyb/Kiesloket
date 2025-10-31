@@ -3,12 +3,15 @@ package com.example.electionsbackend.service.implementation;
 import com.example.electionsbackend.dto.request.NewCommentDto;
 import com.example.electionsbackend.dto.response.ExistingCommentDto;
 import com.example.electionsbackend.model.Comment;
+import com.example.electionsbackend.model.dataModel.PaginationRequest;
+import com.example.electionsbackend.model.dataModel.PagingResult;
 import com.example.electionsbackend.repository.CommentRepository;
 import com.example.electionsbackend.repository.PostRepository;
 import com.example.electionsbackend.service.serviceInterface.CommentServiceInterface;
-import com.example.electionsbackend.service.serviceInterface.IPostService;
-import com.example.electionsbackend.service.serviceInterface.SessionServiceInterface;
 import com.example.electionsbackend.service.serviceInterface.UserServiceInterface;
+import com.example.electionsbackend.util.PaginationUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -49,12 +52,28 @@ public class CommentServiceImplementation implements CommentServiceInterface {
     }
 
     /**
-     * Fetch all comments that have a certain post id
+     * Fetch all comments that have a certain post id -- Should return a list of comment DTOs
      */
     @Override
-    public List<Comment> getCommentsByPostId(Integer postId) {
+    public PagingResult<ExistingCommentDto> getCommentsByPostId(Integer postId, PaginationRequest paginationRequest) {
         if (postExists(postId)) {
-            return commentRepository.getCommentByPostIdOrderByPublishingDateAsc(postId);
+            try {
+                final Pageable pageable = PaginationUtils.getPageable(paginationRequest);
+                final Page<Comment> comments = commentRepository.getCommentByPostId(postId, pageable);
+                // Map comment entities returned to the expected ExistingCommentDto
+                final List<ExistingCommentDto> commentDtos = comments.stream().map().toList();
+
+                return new PagingResult<>(
+                        commentDtos,
+                        comments.getTotalPages(),
+                        comments.getTotalElements(),
+                        comments.getSize(),
+                        comments.getNumber(),
+                        comments.isEmpty()
+                );
+            } catch (){
+
+            }
         } else {
             return null;
         }

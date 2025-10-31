@@ -21,7 +21,7 @@ public class Comment {
     private Integer postId;
     @Column(name = "user")
     private String user;
-    @Column(name = "commentContent")
+    @Column(name = "commentContent", length = 300)
     private String commentContent;
     @CreationTimestamp
     @Column(name = "publishingDate")

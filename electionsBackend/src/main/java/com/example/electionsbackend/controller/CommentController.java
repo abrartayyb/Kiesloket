@@ -1,9 +1,13 @@
 package com.example.electionsbackend.controller;
 
 import com.example.electionsbackend.dto.request.NewCommentDto;
+import com.example.electionsbackend.dto.response.ExistingCommentDto;
 import com.example.electionsbackend.model.Comment;
+import com.example.electionsbackend.model.dataModel.PaginationRequest;
+import com.example.electionsbackend.model.dataModel.PagingResult;
 import com.example.electionsbackend.service.serviceInterface.CommentServiceInterface;
 import com.example.electionsbackend.service.serviceInterface.SessionServiceInterface;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -33,9 +37,13 @@ public class CommentController {
      * @return Response Entity with propper status code and message
      */
     @GetMapping("/comments/{postId}")
-    public ResponseEntity<?> getCommentsForPost(@PathVariable Integer postId) {
+    public ResponseEntity<?> getCommentsForPost(@PathVariable Integer postId, @RequestParam(required = false) Integer page,
+                                                @RequestParam(required = false) Integer size,
+                                                @RequestParam(required = false) String sortField,
+                                                @RequestParam(required = false) Sort.Direction direction) {
         try {
-            List<Comment> commentList = commentServiceInterface.getCommentsByPostId(postId);
+            final PaginationRequest paginationRequest = new PaginationRequest(page, size, sortField, direction);
+            final PagingResult<ExistingCommentDto> commentList = commentServiceInterface.getCommentsByPostId(postId, paginationRequest);
             return ResponseEntity.status(HttpStatusCode.valueOf(200)).body(commentList);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatusCode.valueOf(500)).body("something fucked up");
@@ -66,9 +74,10 @@ public class CommentController {
             // Set username in DTO to use in comment service
             newCommentDto.setUsername(username);
 
-            if(commentServiceInterface.createComment(postId, newCommentDto)){
-            return ResponseEntity.status(HttpStatusCode.valueOf(200))
-                    .body("Comment added successfully");}else {
+            if (commentServiceInterface.createComment(postId, newCommentDto)) {
+                return ResponseEntity.status(HttpStatusCode.valueOf(200))
+                        .body("Comment added successfully");
+            } else {
                 return ResponseEntity.status(HttpStatusCode.valueOf(400))
                         .body("Bad request.");
             }
