@@ -15,8 +15,10 @@ import java.util.List;
 /**
 * Creates a REST controller under /api.
 * POST /api/createPost reads a PostDto, builds a Post, and saves it with PostRepository.
+ * GET /api/GetAllPost returns a list of all the posts.
+ * GET /api/{postId} returns all the contents of the posts.
 * Returns the saved Post with HTTP 201 -> Created.
-* @author: Abrar
+* @author: Abrar & Michel Bos
 */
 @RestController
 @RequestMapping ("/api")

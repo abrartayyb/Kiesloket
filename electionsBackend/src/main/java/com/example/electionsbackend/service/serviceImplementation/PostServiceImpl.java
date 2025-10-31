@@ -48,6 +48,12 @@ public class PostServiceImpl implements IPostService {
     }
 
 
+    /**
+     * Gets details of post based on the ID
+     * @param postId
+     * @return post details
+     * @Author Michel Bos
+     */
     @Override
     public PostDto getPostById(int postId) {
         PostDto postDto = new PostDto();

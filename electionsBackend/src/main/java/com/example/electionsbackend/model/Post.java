@@ -9,6 +9,7 @@ import java.sql.Timestamp;
 JPA entity mapped to the post table with an auto increment id.
 Stores title, content, publishingDate, auto set with @CreationTimestamp and publishedBy.
 Constructors and getters/setters let JPA (and JSON) read and write the data.
+ *  @Author Michel Bos
 */
 
 @Entity

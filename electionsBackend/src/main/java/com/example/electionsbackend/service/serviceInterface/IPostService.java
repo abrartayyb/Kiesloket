@@ -4,6 +4,11 @@ import com.example.electionsbackend.model.Post;
 import com.example.electionsbackend.dto.request.PostDto;
 
 
+/**
+ * Interface declaring abstract methods for the post service
+ *
+ * @Author Michel Bos
+ */
 public interface IPostService {
     public boolean savePost(PostDto postDto);
     public List <Post> getAllPosts();
