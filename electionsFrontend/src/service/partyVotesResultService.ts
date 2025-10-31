@@ -4,7 +4,7 @@ export async function getPartyVotesResult(
 ): Promise<partyVotesResultResponseDto[]> {
   try {
     const res = await fetch(
-      `http://localhost:8081/api/constituencyResult`
+      `http://localhost:8081/api/constituencies`
     )
     if(!res.ok){
       throw new Error(`Could not fetch party votes from API`);

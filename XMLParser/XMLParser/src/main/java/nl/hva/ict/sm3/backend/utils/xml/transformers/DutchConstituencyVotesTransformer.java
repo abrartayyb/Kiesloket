@@ -28,26 +28,31 @@ public class DutchConstituencyVotesTransformer implements VotesTransformer, TagA
     @Override
     public void registerPartyVotes(boolean aggregated, Map<String, String> electionData) {
         if(aggregated) {
+            System.out.println("============");
             log.debug("do not show this={}",
                     electionData.get(AFFILIATION_IDENTIFIER_ID));
-        }
-        String registeredName = electionData.get(REGISTERED_NAME);
-        String partyId = electionData.get(AFFILIATION_IDENTIFIER_ID);
-        var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
-        System.out.print("votes: " + votesStr);
-        long votes = Long.parseLong(votesStr);
+            String registeredName = electionData.get(REGISTERED_NAME);
+//            String partyId = electionData.get(AFFILIATION_IDENTIFIER_ID);
+            var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
+            System.out.println("Constituency data: " + electionData);
+//            System.out.println("votes: " + votesStr);
+            long votes = Long.parseLong(votesStr);
 //        String municipality = electionData.get(CONTEST_NAME);
 //        var theTotalVotes = electionData.get(TagAndAttributeNames.TOTAL_COUNTED);
-//        System.out.printf("total votes: %d\n", theTotalVotes);
+//            System.out.printf("=====================");
 //        long totalVotes = Long.parseLong(theTotalVotes);
-        ConstituencyVotes constituencyVotes = new ConstituencyVotes(registeredName, votes);
+            ConstituencyVotes constituencyVotes = new ConstituencyVotes(registeredName, votes);
 //        System.err.println(constituencyVotes+"here");
-        election.getConstituencyVotes().add(constituencyVotes);
+            election.getConstituencyVotes().add(constituencyVotes);
 
-        if (votes < 0) {
+            if (votes < 0) {
 
-            log.error("there are no votes", votes);
+                log.error("there are no votes", votes);
+            }
+
+
         }
+
     }
 
     @Override

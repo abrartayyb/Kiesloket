@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/constituencies")
 public class ConstituencyController {
 
     private final ConstituencyService constituencyService;
@@ -20,7 +20,7 @@ public class ConstituencyController {
         this.constituencyService = constituencyService;
     }
 
-    @GetMapping("/constituencyResult")
+    @GetMapping()
     public ResponseEntity<List<ConstituencyVotes>> getAll() {
         try{
             return ResponseEntity.ok(constituencyService.getAllConstituencies());
