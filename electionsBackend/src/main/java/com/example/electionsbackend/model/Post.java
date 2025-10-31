@@ -4,12 +4,12 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.sql.Timestamp;
-import java.time.LocalDateTime;
-import java.util.Date;
+
 /**
 JPA entity mapped to the post table with an auto increment id.
 Stores title, content, publishingDate, auto set with @CreationTimestamp and publishedBy.
 Constructors and getters/setters let JPA (and JSON) read and write the data.
+ *  @Author Michel Bos
 */
 
 @Entity
@@ -25,7 +25,7 @@ public class Post {
     @Column (name = "title", nullable = false, length = 60)
     private String title;
 
-    @Column ( name = "content", nullable = false, length = 120)
+    @Column ( name = "content", nullable = false, length = 520)
     private String content;
 
     @CreationTimestamp
@@ -59,6 +59,9 @@ public void setTitle(String title) {
     this.title = title;
 }
 
+public String getTitle() {
+        return title;
+}
 public String getContent() {
     return content;
 }

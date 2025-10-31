@@ -19,12 +19,13 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 /**
- * Creates a REST controller under /api.
- * POST /api/createPost reads a PostDto, builds a Post, and saves it with PostRepository.
- * Returns the saved Post with HTTP 201 -> Created.
- *
- * @author: Abrar
- */
+* Creates a REST controller under /api.
+* POST /api/createPost reads a PostDto, builds a Post, and saves it with PostRepository.
+ * GET /api/GetAllPost returns a list of all the posts.
+ * GET /api/{postId} returns all the contents of the posts.
+* Returns the saved Post with HTTP 201 -> Created.
+* @author: Abrar & Michel Bos
+*/
 @RestController
 @RequestMapping("/api")
 public class PostController {
@@ -58,10 +59,16 @@ public class PostController {
         return postServiceImpl.getAllPosts();
     }
 
-//@GetMapping("/")
-//public String showPostPage() {
-//    return "postPage";
-//}
+@GetMapping("/showPostPage/{postId}")
+public ResponseEntity<PostDto> showPostPage(@PathVariable String postId) {
+    PostDto post = iPostService.getPostById(Integer.parseInt(postId));
+    if (post != null) {
+        return ResponseEntity.ok(post);
+    } else {
+        return ResponseEntity.notFound().build();
+    }
+}
+
 //@PostMapping("/save")
 //    public Post savePost(
 //            @ModelAttribute Post post,
