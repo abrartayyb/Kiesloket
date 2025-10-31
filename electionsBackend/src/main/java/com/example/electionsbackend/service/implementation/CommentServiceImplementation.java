@@ -17,17 +17,15 @@ import java.util.Objects;
 
 @Service
 public class CommentServiceImplementation implements CommentServiceInterface {
-    private UserServiceInterface userServiceInterface;
-    private IPostService iPostService;
-    private SessionServiceInterface sessionServiceInterface;
-    private NewCommentDto newCommentDto;
     private ExistingCommentDto existingCommentDto;
     private final CommentRepository commentRepository;
     private final PostRepository postRepository;
+    private final UserServiceInterface userServiceInterface;
 
-    public CommentServiceImplementation(CommentRepository commentRepository, PostRepository postRepository) {
+    public CommentServiceImplementation(CommentRepository commentRepository, PostRepository postRepository, UserServiceInterface userServiceInterface) {
         this.commentRepository = commentRepository;
         this.postRepository = postRepository;
+        this.userServiceInterface = userServiceInterface;
     }
 
     /**
@@ -40,6 +38,7 @@ public class CommentServiceImplementation implements CommentServiceInterface {
                 Comment comment = new Comment();
                 comment.setPostId(postId);
                 comment.setCommentContent(newCommentDto.getCommentContent());
+                comment.setUser(newCommentDto.getUsername());
                 commentRepository.save(comment);
                 return true;
             } catch (Exception E) {
@@ -69,10 +68,7 @@ public class CommentServiceImplementation implements CommentServiceInterface {
             return false;
         } else if (isCommentEmpty(newCommentDto)) {
             return false;
-        } else if (aboveCharacterLimit(newCommentDto)) {
-            return false;
-        }
-        return true;
+        } else return !aboveCharacterLimit(newCommentDto);
     }
 
     /**
