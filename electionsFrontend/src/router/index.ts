@@ -50,6 +50,11 @@ const routes = [
     name: 'signup',
     component: () => import('../views/SignUpView.vue'),
   },
+  {
+    path:'/partyVotesResult',
+    name: 'partyVotesResult',
+    component: () => import('../views/PartyVotesResultView.vue'),
+  },
 ]
 
 // Create and export router
