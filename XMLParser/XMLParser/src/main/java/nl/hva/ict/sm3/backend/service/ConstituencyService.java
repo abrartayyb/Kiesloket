@@ -12,7 +12,7 @@ import java.util.List;
 public class ConstituencyService{
 
 
-    private ConstituencyVotesRepository conRepo;
+    private final ConstituencyVotesRepository conRepo;
 
     public ConstituencyService(ConstituencyVotesRepository conRepo) {
         this.conRepo = conRepo;

@@ -21,8 +21,14 @@ public class ConstituencyController {
     }
 
     @GetMapping("/constituencyResult")
-    public List<ConstituencyVotes> getAll() {
-        return constituencyService.getAllConstituencies();
+    public ResponseEntity<List<ConstituencyVotes>> getAll() {
+        try{
+            return ResponseEntity.ok(constituencyService.getAllConstituencies());
+        } catch (Exception e){
+            return ResponseEntity.notFound().build();
+        }
+
+
     }
 
 
