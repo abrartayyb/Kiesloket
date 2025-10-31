@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref, onMounted, computed } from "vue";
-import { getAllParties, Party } from "@/services/partyPageOverviewService";
+import {ref, onMounted, computed} from "vue";
+import {getAllParties} from "@/services/partyPageOverviewService";
+import type {Party} from "@/services/partyPageOverviewService";
 
 const parties = ref<Party[]>([]);
 const chosenParties = ref<Party | null>(null);
@@ -71,7 +72,7 @@ onMounted(async () => {
         <button class="close-btn" @click="chosenParties = null">×</button>
 
         <div class="card-header">
-          <img :src="chosenLogo" :alt="chosenParties.name" class="logo" />
+          <img :src="chosenLogo" :alt="chosenParties.name" class="logo"/>
           <img
             :src="chosenLeaderPhoto"
             :alt="chosenParties.factionleader"

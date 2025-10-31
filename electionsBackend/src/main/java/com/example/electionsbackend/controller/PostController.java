@@ -1,13 +1,19 @@
 package com.example.electionsbackend.controller;
 
 //import ch.qos.logback.core.model.Model;
+
 import com.example.electionsbackend.dto.request.PostDto;
+import com.example.electionsbackend.repository.PostRepository;
+import com.example.electionsbackend.service.serviceImplementation.PostServiceImpl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.ui.Model;
 
 import com.example.electionsbackend.model.Post;
 import com.example.electionsbackend.service.serviceInterface.IPostService;
+import org.springframework.beans.factory.annotation.Autowired;
 
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,34 +27,36 @@ import java.util.List;
 * @author: Abrar & Michel Bos
 */
 @RestController
-@RequestMapping ("/api")
-@CrossOrigin(
-        origins = "http://localhost:5174",
-        allowedHeaders = "*",
-        methods = {RequestMethod.GET, RequestMethod.POST}
-)
-public class PostController{
+@RequestMapping("/api")
+public class PostController {
 
+
+    @Autowired
+    private PostRepository postRepository;
+
+    @Autowired
+    private PostServiceImpl postServiceImpl;
+    @Autowired
     private IPostService iPostService;
 
-    public PostController(IPostService iPostService){
-    this.iPostService = iPostService;
-}
-
-
-    @PostMapping("/createPost")
-    public ResponseEntity<?> create(@RequestBody PostDto dto){
-        boolean saved = iPostService.savePost(dto);
-        if (!saved) {
-            return ResponseEntity.badRequest().body("post not saved");
-        }
-        return ResponseEntity.status(HttpStatus.CREATED).body("Post saved!");
+    public PostController(IPostService service) {
+//    this.service =service;
     }
 
 
+    @PostMapping("/createPost")
+    public ResponseEntity<Post> create(@RequestBody PostDto dto) {
+        Post post = new Post();
+        post.setTitle(dto.getTitle());
+        post.setContent(dto.getContent());
+        post.setPublishedBy(dto.getPublishedBy());
+        Post saved = postRepository.save(post);
+        return ResponseEntity.status(201).body(saved);
+    }
+
     @GetMapping("/GetAllPost")
     public List<Post> getAllPosts() {
-        return iPostService.getAllPosts();
+        return postServiceImpl.getAllPosts();
     }
 
 @GetMapping("/showPostPage/{postId}")

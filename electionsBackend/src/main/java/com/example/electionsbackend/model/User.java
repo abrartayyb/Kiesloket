@@ -4,8 +4,10 @@ import jakarta.persistence.*;
 
 import java.sql.Date;
 
-@Entity @Table(name = "user")
+@Entity
+@Table(name = "users")
 public class User {
+
     @Id
     @Column(name = "username", nullable = false, unique = true, length = 45)
     private String userName;
@@ -21,10 +23,11 @@ public class User {
     private UserType userType;
 
     // Empty constructor required by Spring Boot
-    public User(){}
+    public User() {
+    }
 
     // Getters and setters for the User entity
-    public User(String email, String userName, Date dateOfBirth, UserType userType){
+    public User(String email, String userName, Date dateOfBirth, UserType userType) {
         this.email = email;
         this.userName = userName;
         this.dateOfBirth = dateOfBirth;

@@ -1,4 +1,5 @@
-np<template>
+np
+<template>
   <div class="about">
     <img src="@/assets/Kiesloket.logo.png" alt="Logo" class="logo"/>
     <h1>Het Kies Loket</h1>
@@ -14,3 +15,5 @@ np<template>
   }
 }
 </style>
+<script setup lang="ts">
+</script>

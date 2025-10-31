@@ -22,16 +22,14 @@ public class HomePageController {
     private IPartyService service;
 
 
-
     @GetMapping("/")
     public String showHomePage() {
         return "homePage";
     }
 
     /**
-     *
      * @ModelAttribute is an annotation that binds a method parameter or method
-     return value to a named model attribute, and then it exposes it to a web view
+     * return value to a named model attribute, and then it exposes it to a web view
      */
     @PostMapping("/save")
     public String saveParty(
@@ -44,24 +42,24 @@ public class HomePageController {
     }
 
     @GetMapping("/getLatestParties")
-    public String getLatestParties (
+    public String getLatestParties(
     ) {
-        List<Party> parties= service.getLatestParties();
-                return "latestParties";
+        List<Party> parties = service.getLatestParties();
+        return "latestParties";
     }
 
 
     /**
-    * ref: https://www.baeldung.com/spring-mvc-and-the-modelattribute-annotation
+     * ref: https://www.baeldung.com/spring-mvc-and-the-modelattribute-annotation
      */
     @PostMapping("/update")
     public String updateParty(
 
             @ModelAttribute Party party,
-           RedirectAttributes redirectAttributes
+            RedirectAttributes redirectAttributes
     ) {
         service.updateParty(party);
-        int id = service.getPartyById( party.getPartyId()).getPartyId();
+        int id = service.getPartyById(party.getPartyId()).getPartyId();
         redirectAttributes.addAttribute("id", id);
         return "redirect:/party/getLatestParties";
     }
@@ -69,7 +67,7 @@ public class HomePageController {
     @GetMapping("/delete")
     public String deleteParty(
             @RequestParam Integer partyId,
-            RedirectAttributes  redirectAttributes
+            RedirectAttributes redirectAttributes
     ) {
         try {
             service.deleteParty(partyId);
@@ -81,7 +79,7 @@ public class HomePageController {
         return "redirect:/party/getLatestParties";
     }
 
-    }
+}
 
 
 

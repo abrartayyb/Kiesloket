@@ -23,7 +23,8 @@ public class DataLoader implements CommandLineRunner {
     public void run(String... args) throws Exception {
         if (partyRepository.count() == 0) {
             ObjectMapper mapper = new ObjectMapper();
-            TypeReference<List<Party>> typeReference = new TypeReference<>() {};
+            TypeReference<List<Party>> typeReference = new TypeReference<>() {
+            };
             InputStream inputStream = getClass().getResourceAsStream("/partijen.json");
 
             try {

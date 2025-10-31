@@ -1,12 +1,13 @@
 package com.example.electionsbackend.service.implementation;
 
+import org.springframework.stereotype.Service;
+
+import com.example.electionsbackend.dto.request.LogInRequestDto;
+import com.example.electionsbackend.dto.response.LogInResponseDto;
 import com.example.electionsbackend.model.Password;
 import com.example.electionsbackend.repository.PasswordRepository;
 import com.example.electionsbackend.repository.UserRepository;
-import com.example.electionsbackend.dto.request.LogInRequestDto;
-import com.example.electionsbackend.dto.response.LogInResponseDto;
 import com.example.electionsbackend.service.serviceInterface.LogInServiceInterface;
-import org.springframework.stereotype.Service;
 
 @Service
 public class LogInServiceImplementation implements LogInServiceInterface {
@@ -18,45 +19,49 @@ public class LogInServiceImplementation implements LogInServiceInterface {
         this.passwordRepository = passwordRepository;
     }
 
+    @Override
     public LogInResponseDto logInUser(LogInRequestDto logInRequestDto) {
         LogInResponseDto logInResponseDto = new LogInResponseDto();
 
         // Validate user input and credentials
         if (!validateUserCredentials(logInRequestDto, logInResponseDto)) {
-            return logInResponseDto; // Return early if validation fails
+            return logInResponseDto; // Return if validation fails
         }
 
-        // Create session logic / assign session logic JWT here
-
-        // If all successful
         logInResponseDto.setSuccess(true);
         logInResponseDto.setReturnMessage("Login successful! Redirecting to homepage.");
         return logInResponseDto;
     }
 
     private boolean validateUserCredentials(LogInRequestDto logInRequestDto, LogInResponseDto logInResponseDto) {
-        // Check for empty fields
-        if (!hasRequiredFields(logInRequestDto)) {
-            logInResponseDto.setReturnMessage("Please fill out all fields.");
+        try {
+            // Check for empty fields
+            if (!hasRequiredFields(logInRequestDto)) {
+                logInResponseDto.setReturnMessage("Please fill out all fields.");
+                logInResponseDto.setSuccess(false);
+                return false;
+            }
+
+            // Check if user exists
+            if (!userExists(logInRequestDto.getEmail())) {
+                logInResponseDto.setReturnMessage("This account does not exist.");
+                logInResponseDto.setSuccess(false);
+                return false;
+            }
+
+            // Check password
+            if (!isPasswordCorrect(logInRequestDto.getPassword(), logInRequestDto.getEmail())) {
+                logInResponseDto.setReturnMessage("Incorrect password.");
+                logInResponseDto.setSuccess(false);
+                return false;
+            }
+
+            return true; // All validations passed
+        } catch (Exception e) {
+            logInResponseDto.setReturnMessage("An unexpected error occurred. Please try again later.");
             logInResponseDto.setSuccess(false);
             return false;
         }
-
-        // Check if user exists
-        if (!userExists(logInRequestDto.getEmail())) {
-            logInResponseDto.setReturnMessage("This account does not exist.");
-            logInResponseDto.setSuccess(false);
-            return false;
-        }
-
-        // Check password
-        if (!isPasswordCorrect(logInRequestDto.getPassword(), logInRequestDto.getEmail())) {
-            logInResponseDto.setReturnMessage("Incorrect password.");
-            logInResponseDto.setSuccess(false);
-            return false;
-        }
-
-        return true; // All validations passed
     }
 
     private boolean hasRequiredFields(LogInRequestDto logInRequestDto) {
@@ -70,28 +75,28 @@ public class LogInServiceImplementation implements LogInServiceInterface {
      * @param email the email to check
      * @return true if user exists, false otherwise
      */
-    private boolean userExists(String email) {
+    private boolean userExists(String email) throws Exception {
         return !userRepository.getUsersByEmail(email).isEmpty();
     }
 
     /**
      * Verify if the provided password matches the stored password hash
      *
-     * @param plainTextPassword the password provided by user
-     * @param email             the user's email to find their stored password
+     * @param plainTextPassword - the password provided by user
+     * @param email             - the user's email to find their stored password
      * @return true if password is correct, false otherwise
      */
-    private boolean isPasswordCorrect(String plainTextPassword, String email) {
-        try {
-            Password storedPassword = passwordRepository.findByUserEmail(email);
-            if (storedPassword == null) {
-                return false;
-            }
+    private boolean isPasswordCorrect(String plainTextPassword, String email) throws Exception {
+        Password storedPassword = passwordRepository.findByUserEmail(email);
+        if (storedPassword == null) {
+            return false;
+        }
 
-            String storedHash = storedPassword.getPassword();
+        String storedHash = storedPassword.getPassword();
+        try {
             return verifyPassword(plainTextPassword, storedHash);
         } catch (Exception e) {
-            // Log the exception in a real application
+            // Catch database related errors
             return false;
         }
     }
@@ -99,18 +104,18 @@ public class LogInServiceImplementation implements LogInServiceInterface {
     /**
      * Verify password against stored Argon2 hash
      *
-     * @param plainTextPassword the plain text password to verify
-     * @param storedHash        the stored Argon2 hash
+     * @param plainTextPassword - the plain text password to verify
+     * @param storedHash        - the stored Argon2 hash
      * @return true if password matches, false otherwise
      */
     private boolean verifyPassword(String plainTextPassword, String storedHash) {
         de.mkammerer.argon2.Argon2 argon2 = de.mkammerer.argon2.Argon2Factory.create();
+        char[] passwordChars = plainTextPassword.toCharArray();
         try {
-            char[] passwordChars = plainTextPassword.toCharArray();
             return argon2.verify(storedHash, passwordChars);
         } finally {
-            // Wipe the password from memory for security
-            argon2.wipeArray(plainTextPassword.toCharArray());
+            // Wipe the password array
+            argon2.wipeArray(passwordChars);
         }
     }
 }
