@@ -30,8 +30,8 @@ public class JWTRequestFilter extends OncePerRequestFilter {
         if (requestPath.contains("/authentication/logIn") ||
                 requestPath.contains("/authentication/signUp") ||
                 requestPath.contains("/authentication/logout") ||
-                requestPath.contains("/GetAllPost") ||
-                requestPath.contains("/showPostPage"))
+                requestPath.contains("/api/GetAllPost") ||
+                requestPath.contains("/api/showPostPage"))
 
         {
             chain.doFilter(request, response);
