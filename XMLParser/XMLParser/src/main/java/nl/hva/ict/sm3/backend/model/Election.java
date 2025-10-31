@@ -13,12 +13,11 @@ import java.util.List;
 @Table(name="election")
 public class Election {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private String id;
 
-    @OneToMany
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Result> result = new ArrayList<>();
-    @OneToMany
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ConstituencyVotes> constituencyVotes = new ArrayList<>();
 
     public Election(String id) {
