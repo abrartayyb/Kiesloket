@@ -20,7 +20,7 @@ public class ConstituencyController {
         this.constituencyService = constituencyService;
     }
 
-    @GetMapping()
+    @GetMapping
     public ResponseEntity<List<ConstituencyVotes>> getAll() {
         try{
             return ResponseEntity.ok(constituencyService.getAllConstituencies()); // returns 200 + body.
@@ -31,6 +31,12 @@ public class ConstituencyController {
 
     }
 
+    // api/constituencies either for TK2023 or TK2021
+    // @PathVariable reads the year from the URL
+    @GetMapping("/{electionId}")
+    public ResponseEntity<List<ConstituencyVotes>> getByElectionId(@PathVariable String electionId) {
+        return ResponseEntity.ok(constituencyService.getByElection(electionId));
+    }
 
 
 }
