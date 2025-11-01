@@ -1,21 +1,23 @@
 package com.example.electionsbackend.controller;
 
-import com.example.electionsbackend.dto.request.NewCommentDto;
-import com.example.electionsbackend.dto.response.ExistingCommentDto;
-import com.example.electionsbackend.model.Comment;
-import com.example.electionsbackend.model.dataModel.PaginationRequest;
-import com.example.electionsbackend.model.dataModel.PagingResult;
-import com.example.electionsbackend.service.serviceInterface.CommentServiceInterface;
-import com.example.electionsbackend.service.serviceInterface.SessionServiceInterface;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.RequestParam;
 
-import java.util.List;
+import com.example.electionsbackend.dto.request.NewCommentDto;
+import com.example.electionsbackend.dto.response.ExistingCommentDto;
+import com.example.electionsbackend.model.dataModel.PaginationRequest;
+import com.example.electionsbackend.model.dataModel.PagingResult;
+import com.example.electionsbackend.service.serviceInterface.CommentServiceInterface;
+import com.example.electionsbackend.service.serviceInterface.SessionServiceInterface;
 
 @Controller
 @RequestMapping("/api")
@@ -23,37 +25,84 @@ public class CommentController {
     private final CommentServiceInterface commentServiceInterface;
     private final SessionServiceInterface sessionServiceInterface;
 
-    public CommentController(CommentServiceInterface commentServiceInterface, SessionServiceInterface sessionServiceInterface) {
+    public CommentController(CommentServiceInterface commentServiceInterface,
+                             SessionServiceInterface sessionServiceInterface) {
         this.commentServiceInterface = commentServiceInterface;
         this.sessionServiceInterface = sessionServiceInterface;
+    }
 
+    private boolean isValidSortField(String field) {
+        // Add all valid field names from Comment entity
+        return field != null && (
+                field.equals("commentId") ||
+                        field.equals("postId") ||
+                        field.equals("user") ||
+                        field.equals("commentContent") ||
+                        field.equals("publishingDate")
+        );
     }
 
     /**
-     * Should return a list of comment entities that have been places on the post with the id from the request url (and status code 200)
-     * Else it should return the propper exception message. (500 if something went wrong server side, 400 if bad request)
+     * Should return a list of comment entities that have been places on the post
+     * with the id from the request url (and status code 200)
+     * Else it should return the propper exception message. (500 if something went
+     * wrong server side, 400 if bad request)
+     *
+     * Structuring of this has mostly been based on these sources:
+     * - https://www.baeldung.com/spring-data-jpa-pagination-sorting
+     * - https://ardijorganxhi.medium.com/implement-pagination-at-your-spring-boot-application-a540270b5f60
      *
      * @param postId - post to fetch comments for
      * @return Response Entity with propper status code and message
      */
     @GetMapping("/comments/{postId}")
-    public ResponseEntity<?> getCommentsForPost(@PathVariable Integer postId, @RequestParam(required = false) Integer page,
+    public ResponseEntity<?> getCommentsForPost(@PathVariable Integer postId,
+                                                @RequestParam(required = false) Integer page,
                                                 @RequestParam(required = false) Integer size,
                                                 @RequestParam(required = false) String sortField,
                                                 @RequestParam(required = false) Sort.Direction direction) {
         try {
-            final PaginationRequest paginationRequest = new PaginationRequest(page, size, sortField, direction);
-            final PagingResult<ExistingCommentDto> commentList = commentServiceInterface.getCommentsByPostId(postId, paginationRequest);
-            return ResponseEntity.status(HttpStatusCode.valueOf(200)).body(commentList);
+            // Create and validate pagination request
+            final PaginationRequest paginationRequest = new PaginationRequest();
+
+            // Set and validate page number
+            int pageNum = (page != null && page >= 0) ? page : 0;
+            paginationRequest.setPage(pageNum);
+
+            // Set and validate page size
+            int pageSize = (size != null && size > 0) ? size : 10;
+            paginationRequest.setSize(pageSize);
+
+            // Set and validate sort field (must match entity field names)
+            String validSortField = (sortField != null && !sortField.trim().isEmpty()) ? sortField : "commentId";
+            // Validate the sort field is a valid field name from the Comment entity
+            if (!isValidSortField(validSortField)) {
+                validSortField = "commentId"; // fallback to default if invalid
+            }
+            paginationRequest.setSortField(validSortField);
+
+            // Set and validate sort direction
+            Sort.Direction sortDir = (direction != null) ? direction : Sort.Direction.DESC;
+            paginationRequest.setDirection(sortDir);
+
+            final PagingResult<ExistingCommentDto> commentList = commentServiceInterface.getCommentsByPostId(postId,
+                    paginationRequest);
+
+            if (commentList == null) {
+                return ResponseEntity.status(HttpStatusCode.valueOf(404)).body("No comments found");
+            }
+
+            return ResponseEntity.ok(commentList);
+
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatusCode.valueOf(500)).body("something fucked up");
+            return ResponseEntity.status(HttpStatusCode.valueOf(500))
+                    .body("Error fetching comments: " + e.getMessage());
         }
     }
 
     /**
      * Should create the users comment in the database.
      *
-     * @param postId - post to comment on
      * @return succes and post (eventually)
      */
     @PostMapping("/addComment/{postId}")

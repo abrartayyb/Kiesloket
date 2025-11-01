@@ -1,28 +1,56 @@
 package com.example.electionsbackend.model.dataModel;
 
-
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.experimental.SuperBuilder;
 import org.springframework.data.domain.Sort;
 
-@Data
-@SuperBuilder
-@NoArgsConstructor
-@AllArgsConstructor
 public class PaginationRequest {
-
-    @Builder.Default
-    private Integer page = 1;
-
-    @Builder.Default
+    private Integer page = 0;
     private Integer size = 10;
-
-    @Builder.Default
     private String sortField = "id";
-
-    @Builder.Default
     private Sort.Direction direction = Sort.Direction.DESC;
+
+    // Getters
+    public Integer getPage() {
+        return page;
+    }
+
+    public Integer getSize() {
+        return size;
+    }
+
+    public String getSortField() {
+        return sortField;
+    }
+
+    public Sort.Direction getDirection() {
+        return direction;
+    }
+
+    // Setters
+    public void setPage(Integer page) {
+        this.page = page;
+    }
+
+    public void setSize(Integer size) {
+        this.size = size;
+    }
+
+    public void setSortField(String sortField) {
+        this.sortField = sortField;
+    }
+
+    public void setDirection(Sort.Direction direction) {
+        this.direction = direction;
+    }
+
+    // Default constructor with default values
+    public PaginationRequest() {
+    }
+
+    // Constructor with all fields
+    public PaginationRequest(Integer page, Integer size, String sortField, Sort.Direction direction) {
+        this.page = page != null ? page : 0;
+        this.size = size != null ? size : 10;
+        this.sortField = sortField != null ? sortField : "id";
+        this.direction = direction != null ? direction : Sort.Direction.DESC;
+    }
 }

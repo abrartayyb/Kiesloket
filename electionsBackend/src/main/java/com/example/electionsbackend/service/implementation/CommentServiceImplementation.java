@@ -1,5 +1,12 @@
 package com.example.electionsbackend.service.implementation;
 
+import java.util.List;
+import java.util.Objects;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
 import com.example.electionsbackend.dto.request.NewCommentDto;
 import com.example.electionsbackend.dto.response.ExistingCommentDto;
 import com.example.electionsbackend.model.Comment;
@@ -10,17 +17,9 @@ import com.example.electionsbackend.repository.PostRepository;
 import com.example.electionsbackend.service.serviceInterface.CommentServiceInterface;
 import com.example.electionsbackend.service.serviceInterface.UserServiceInterface;
 import com.example.electionsbackend.util.PaginationUtils;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Service;
-
-import java.util.List;
-
-import java.util.Objects;
 
 @Service
 public class CommentServiceImplementation implements CommentServiceInterface {
-    private ExistingCommentDto existingCommentDto;
     private final CommentRepository commentRepository;
     private final PostRepository postRepository;
     private final UserServiceInterface userServiceInterface;
@@ -57,23 +56,28 @@ public class CommentServiceImplementation implements CommentServiceInterface {
     @Override
     public PagingResult<ExistingCommentDto> getCommentsByPostId(Integer postId, PaginationRequest paginationRequest) {
         if (postExists(postId)) {
-            try {
-                final Pageable pageable = PaginationUtils.getPageable(paginationRequest);
-                final Page<Comment> comments = commentRepository.getCommentByPostId(postId, pageable);
-                // Map comment entities returned to the expected ExistingCommentDto
-                final List<ExistingCommentDto> commentDtos = comments.stream().map().toList();
-
-                return new PagingResult<>(
-                        commentDtos,
-                        comments.getTotalPages(),
-                        comments.getTotalElements(),
-                        comments.getSize(),
-                        comments.getNumber(),
-                        comments.isEmpty()
-                );
-            } catch (){
-
-            }
+            final Pageable pageable = PaginationUtils.getPageable(paginationRequest);
+            final Page<Comment> comments = commentRepository.getCommentByPostId(postId, pageable);
+            // Map comment entities returned to the expected ExistingCommentDto
+            final List<ExistingCommentDto> commentDtos = comments.stream()
+                    .map(comment -> {
+                        ExistingCommentDto dto = new ExistingCommentDto(
+                                comment.getUser(),
+                                comment.getCommentContent(),
+                                new java.util.Date(comment.getPublishingDate().getTime()),
+                                comment.getCommentId(),
+                                isAdmin(comment.getUser())
+                        );
+                        return dto;
+                    }).toList();
+            return new PagingResult<>(
+                    commentDtos,
+                    comments.getTotalPages(),
+                    comments.getTotalElements(),
+                    comments.getSize(),
+                    comments.getNumber(),
+                    comments.isEmpty()
+            );
         } else {
             return null;
         }
@@ -116,7 +120,7 @@ public class CommentServiceImplementation implements CommentServiceInterface {
     /**
      * Check if comment has been made by a user with an Admin role / user type
      */
-    private boolean isAdmin() {
-        return Objects.equals(this.userServiceInterface.checkUserRole(existingCommentDto.getCommentContent()), "Admin");
+    private boolean isAdmin(String username) {
+        return Objects.equals(this.userServiceInterface.checkUserRole(username), "admin");
     }
 }

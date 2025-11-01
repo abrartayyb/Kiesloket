@@ -1,9 +1,12 @@
 package com.example.electionsbackend.service.implementation;
 
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
 import com.example.electionsbackend.model.User;
 import com.example.electionsbackend.repository.UserRepository;
 import com.example.electionsbackend.service.serviceInterface.UserServiceInterface;
-import org.springframework.stereotype.Service;
 
 /**
  * User service for user related queries
@@ -18,7 +21,10 @@ public class UserServiceImplementation implements UserServiceInterface {
 
     @Override
     public String checkUserRole(String userName) {
-        User user = (User) this.userRepository.getUsersByUserName(userName);
-        return user.getUserType().toString();
+        List<User> users = this.userRepository.getUsersByUserName(userName);
+        if (users.isEmpty()) {
+            return "user";  // Default to regular user if not found
+        }
+        return users.get(0).getUserType().toString();
     }
 }

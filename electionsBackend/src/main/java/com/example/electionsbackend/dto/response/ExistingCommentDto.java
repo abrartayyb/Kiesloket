@@ -9,6 +9,17 @@ public class ExistingCommentDto {
     private Integer commentId;
     private boolean isAdminComment;
 
+    public ExistingCommentDto() {
+    }
+
+    public ExistingCommentDto(String username, String commentContent, Date publishingDate, Integer commentId, boolean isAdminComment) {
+        this.username = username;
+        this.commentContent = commentContent;
+        this.publishingDate = publishingDate;
+        this.commentId = commentId;
+        this.isAdminComment = isAdminComment;
+    }
+
     public void setUsername(String username) {
         this.username = username;
     }
@@ -45,7 +56,7 @@ public class ExistingCommentDto {
         return commentContent;
     }
 
-    private boolean getIsAdminComment() {
+    public boolean getIsAdminComment() {
         return isAdminComment;
     }
 }
