@@ -39,7 +39,7 @@ public class DutchConstituencyVotesTransformer implements VotesTransformer, TagA
             long votes = Long.parseLong(votesStr);
             ConstituencyVotes constituencyVotes = new ConstituencyVotes(registeredName, votes);
             constituencyVotes.setElection(election); // back reference
-            election.getConstituencyVotes().add(constituencyVotes);
+            election.addConstituencyVote(constituencyVotes);
 
             //votes should never be negative.
             if (votes < 0) {

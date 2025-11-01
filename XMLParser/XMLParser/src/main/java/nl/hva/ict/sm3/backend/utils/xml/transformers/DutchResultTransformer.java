@@ -47,7 +47,7 @@ public class DutchResultTransformer implements VotesTransformer, TagAndAttribute
         String lastName = electionData.get(LAST_NAME);
         String localityName = electionData.get(LOCALITY_NAME);
         Result result = new Result(partyName, firstName, lastName, localityName);
-        election.getResult().add(result);
+        election.addResult(result);
     }
 
     @Override
