@@ -1,10 +1,6 @@
 package nl.hva.ict.sm3.backend.api;
 
-import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
-import nl.hva.ict.sm3.backend.model.Election;
-import nl.hva.ict.sm3.backend.model.MunicipalityPartyVotes;
-import nl.hva.ict.sm3.backend.model.MunicipalityCandidateVotes;
-import nl.hva.ict.sm3.backend.model.Result;
+import nl.hva.ict.sm3.backend.model.*;
 import nl.hva.ict.sm3.backend.service.DutchElectionService;
 import org.springframework.web.bind.annotation.*;
 
@@ -40,6 +36,15 @@ public class ElectionController {
         }
     }
 
+    @GetMapping("{electionId}/structure")
+    public National readNationalStructure(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
+        Election election = readResults(electionId, folderName);
+        if (election == null) {
+            throw new IllegalStateException("Election data could not be loaded for electionId: " + electionId);
+        }
+        return election.getNational();
+    }
+
     @GetMapping("{electionId}/constituencyResult")
     public List<ConstituencyVotes>  readConstituencyResults(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
         Election election = readResults(electionId, folderName);
@@ -61,6 +66,12 @@ public class ElectionController {
         Election election = readResults(electionId, folderName);
         return election.getResult();
     }
+
+//    @GetMapping("{electionId}/municipalty")
+//    public List<Municipality> readMunicipalities(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
+//        Election election = readResults(electionId, folderName);
+//        return election.addMunicipality();
+//    }
 
     @GetMapping("/results")
     public List<Result> getResultsFromDb() {

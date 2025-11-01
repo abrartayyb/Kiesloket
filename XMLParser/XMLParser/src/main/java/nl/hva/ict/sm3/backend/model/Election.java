@@ -15,9 +15,12 @@ public class Election {
     private List<ConstituencyVotes> constituencyVotes = new ArrayList<>();
     private List<MunicipalityPartyVotes>  municipalityPartyVotes = new ArrayList<>();
     private List<MunicipalityCandidateVotes>  municipalityCandidateVotes = new ArrayList<>();
+    private List<Municipality> municipality = new ArrayList<>();
+    private National national;
 
 
     public Election(String id) {
+
         this.id = id;
     }
 
@@ -25,21 +28,24 @@ public class Election {
 
     public List<Result> getResult(){return result;}
     public List<ConstituencyVotes> getConstituencyVotes(){return constituencyVotes;}
-
+    public List<Municipality> getMunicipality(){return municipality;}
     public List<MunicipalityPartyVotes> getMunicipalityPartyVotes() {
         return municipalityPartyVotes;
     }
     public List<MunicipalityCandidateVotes> getMunicipalityCandidateVotes(){
         return  municipalityCandidateVotes;
     }
-
+    public National getNational() {
+        return national;
+    }
     //test
     @Override
     public String toString() {
-        return "You have to create a proper election model yourself!";
+        return null;
     }
 
 
-
-
+    public void setNational(National national) {
+        this.national = national;
+    }
 }

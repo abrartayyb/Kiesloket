@@ -1,57 +1,41 @@
 package nl.hva.ict.sm3.backend.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "municipality")
 public class Municipality {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-    private long municipalityId;
-    private long ConstituencyId;
-    private String Name;
 
-    public Municipality(String name, long municipalityId, long constituencyId) {
+    private String name;
 
-        this.municipalityId = municipalityId;
-        this.ConstituencyId = constituencyId;
-        this.Name = name;
+    @ManyToOne
+    @JoinColumn(name = "constituency_id") // FK to Constituency
+    @JsonBackReference
+    private Constituency constituency;
+
+    public Municipality() {}
+
+    public Municipality(String name, Constituency constituency) {
+        this.name = name;
+        this.constituency = constituency;
     }
 
-    public Municipality() {
+    // Getters and setters
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
 
-    }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    public long getId() {
-        return id;
-    }
-
-    public void setId(long id) {
-        this.id = id;
-    }
-
-    public long getMunicipalityId() {
-        return municipalityId;
-    }
-
-    public void setMunicipalityId(long municipalityId) {
-        this.municipalityId = municipalityId;
-    }
+    public Constituency getConstituency() { return constituency; }
+    public void setConstituency(Constituency constituency) { this.constituency = constituency; }
 
     public long getConstituencyId() {
-        return ConstituencyId;
-    }
-
-    public void setConstituencyId(long constituencyId) {
-        ConstituencyId = constituencyId;
-    }
-
-    public String getName() {
-        return Name;
-    }
-
-    public void setName(String name) {
-        Name = name;
+        return constituency.getId();
     }
 }

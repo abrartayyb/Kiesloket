@@ -1,11 +1,8 @@
 package nl.hva.ict.sm3.backend.service;
 
 import nl.hva.ict.sm3.backend.model.*;
-import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
-import nl.hva.ict.sm3.backend.repository.MunicipalityCandidateVotesRepository;
-import nl.hva.ict.sm3.backend.repository.MunicipalityPartyVotesRepository;
+import nl.hva.ict.sm3.backend.repository.*;
 
-import nl.hva.ict.sm3.backend.repository.ResultRepository;
 import nl.hva.ict.sm3.backend.utils.PathUtils;
 import nl.hva.ict.sm3.backend.utils.xml.*;
 import nl.hva.ict.sm3.backend.utils.xml.transformers.*;
@@ -29,12 +26,16 @@ public class DutchElectionService {
     private final ConstituencyVotesRepository constituencyVotesRepository;
     private final MunicipalityPartyVotesRepository municipalityPartyVotesRepository;
     private final MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository;
+    private final MunicipalityRepository municipalityRepository;
+    private final NationalRepository nationalRepository;
 
-    public DutchElectionService(ResultRepository resultRepository, ConstituencyVotesRepository constituencyVotesRepository, MunicipalityPartyVotesRepository municipalityPartyVotesRepository, MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository) {
+    public DutchElectionService(ResultRepository resultRepository, MunicipalityRepository municipalityRepository, ConstituencyVotesRepository constituencyVotesRepository, MunicipalityPartyVotesRepository municipalityPartyVotesRepository, MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository, NationalRepository nationalRepository) {
         this.resultRepository = resultRepository;
         this.constituencyVotesRepository = constituencyVotesRepository;
         this.municipalityPartyVotesRepository = municipalityPartyVotesRepository;
+        this.municipalityRepository =  municipalityRepository;
         this.municipalityCandidateVotesRepository = municipalityCandidateVotesRepository;
+        this.nationalRepository = nationalRepository;
     }
 
     public Election readResults(String electionId, String folderName) {
@@ -73,7 +74,7 @@ public class DutchElectionService {
 //                            && isBlank(r.getLastName())
 //                            && isBlank(r.getLocalityName())))
 //                    .toList();
-
+            nationalRepository.save(election.getNational());
             resultRepository.saveAll(election.getResult());
 
             // only skip the fields that are empty
@@ -81,7 +82,7 @@ public class DutchElectionService {
             constituencyVotesRepository.saveAll(election.getConstituencyVotes());
             municipalityPartyVotesRepository.saveAll(election.getMunicipalityPartyVotes());
     municipalityCandidateVotesRepository.saveAll(election.getMunicipalityCandidateVotes());
-
+//municipalityRepository.saveAll(election.addMunicipality());
 
 
 
