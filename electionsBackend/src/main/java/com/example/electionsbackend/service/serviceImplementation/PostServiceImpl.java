@@ -39,22 +39,24 @@ public class PostServiceImpl implements IPostService {
     }
 
 
-
+    /**
+     * Gets details of post based on the ID
+     * @param postId
+     * @return post details
+     * @Author Michel Bos
+     */
     @Override
-    public Post getPostById(int id) {
-        return null;
+    public PostDto getPostById(int postId) {
+        PostDto postDto = new PostDto();
+        Post post = repo.findById(postId).get();
+        if(repo.findById(postId).isPresent()){
+            postDto.setTitle(post.getTitle());
+            postDto.setContent(post.getContent());
+            postDto.setPublishedBy(post.getPublishedBy());
+            postDto.setPublishedAt(post.getPublishingDate());
+        } else return null;
+        return postDto;
     }
-
-    @Override
-    public Post deletePostById(int id) {
-        return null;
-    }
-
-    @Override
-    public Post updatePostById(int id, Post post) {
-        return null;
-    }
-
 
 
 }
