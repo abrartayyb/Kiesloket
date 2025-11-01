@@ -34,8 +34,16 @@ public class ConstituencyController {
     // api/constituencies either for TK2023 or TK2021
     // @PathVariable reads the year from the URL
     @GetMapping("/{electionId}")
-    public ResponseEntity<List<ConstituencyVotes>> getByElectionId(@PathVariable String electionId) {
-        return ResponseEntity.ok(constituencyService.getByElection(electionId));
+    public ResponseEntity<List<ConstituencyRequestDto>> getByElectionId(@PathVariable String electionId) {
+        var entities = constituencyService.getByElection(electionId);
+
+        System.out.println("API returns size=" + entities.size());
+
+        var dtoList = entities.stream()
+                .map(cv -> new ConstituencyRequestDto(cv.getId(), cv.getRegisteredName(), cv.getVotes()))
+                .toList();
+
+        return ResponseEntity.ok(dtoList);
     }
 
 

@@ -19,6 +19,8 @@ onMounted(async() => {
     ])
   console.log('2021:', data2021.value.length, 'items');
   console.log('2023:', data2023.value.length, 'items');
+  console.log('2023 items:', data2023.value.length, data2023.value.slice(0,5));
+
 })
 
 </script>
@@ -41,6 +43,7 @@ onMounted(async() => {
       </li>
     </ul>
     </section>
+
 
     <h2>Resultaten 2023</h2>
     <p v-if="!data2023?.length" class="empty" >no data</p>
