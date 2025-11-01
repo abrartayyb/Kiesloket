@@ -15,7 +15,6 @@ class ConstituencyVotesParserTests extends AbstractParserTests {
     @Test
     void testTotal2023() throws IOException, XMLStreamException, ParserConfigurationException, SAXException {
         List<Map<String, String>> expectedDataList  = new LinkedList<>();
-        createExpectedDataList(expectedDataList, "Telling_TK2023_kieskring_Haarlem-Partial-Copy.eml.xml");
         createExpectedDataList(expectedDataList, "Telling_TK2023_kieskring_Haarlem-Partial.eml.xml");
 
         electionProcessor.parseResults("TK2023", nl.hva.ict.sm3.backend.utils.PathUtils.getResourcePath("/%s".formatted("TK2023-Partial/Constituency")));
