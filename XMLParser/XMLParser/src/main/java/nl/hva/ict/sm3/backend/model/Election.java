@@ -44,6 +44,10 @@ public class Election {
     public List<Party> getParty() {
         return party;
     }
+
+//    public List<Candidate> getCandidate() {
+//        return candidate;
+//    }
     //test
     @Override
     public String toString() {

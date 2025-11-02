@@ -65,7 +65,44 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
 
     @Override
     public void registerCandidateVotes(boolean aggregated, Map<String, String> electionData) {
-//        {
+        {
+
+
+            String authorityId = electionData.get(AUTHORITY_IDENTIFIER + "-Id");
+            if(aggregated) {
+                log.debug("do not show this ={}",
+                        electionData.get(CANDIDATE_IDENTIFIER_ID));
+                return;
+            }
+
+            long unitId = Long.parseLong(authorityId);
+//            String RegisteredName = electionData.get(REGISTERED_NAME);
+
+//            Candidate candidateObj = election.getCandidate().stream()
+//                    .filter(p -> p.getName().equals(electionData.get(REGISTERED_NAME)))
+//                    .findFirst()
+//                    .orElseThrow(() -> new RuntimeException("Party not found"));
+
+            Municipality municipalityObj = election.getMunicipality().stream()
+                    .filter(m -> m.getRegionNumber() == unitId)
+                    .findFirst()
+                    .orElseGet(() -> {
+                        Municipality newM = new Municipality();
+                        newM.setRegionNumber(unitId);
+                        election.getMunicipality().add(newM);
+                        return newM;
+                    });
+
+            String candidate = electionData.get(CANDIDATE_IDENTIFIER_ID);
+            var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
+            long votes = Long.parseLong(votesStr);
+
+            String pollingStation = electionData.get(TagAndAttributeNames.REPORTING_UNIT_IDENTIFIER + "-Id");
+
+            MunicipalityCandidateVotes votesEntry = new MunicipalityCandidateVotes(votes, municipalityObj, candidate, pollingStation);
+            election.getMunicipalityCandidateVotes().add(votesEntry);
+
+        }
 //            if(aggregated){
 //                log.debug("Duplicate candidate entry found={}",
 //                        electionData.get(AFFILIATION_IDENTIFIER_ID));

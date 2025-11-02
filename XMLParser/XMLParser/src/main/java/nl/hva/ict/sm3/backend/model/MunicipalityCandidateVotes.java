@@ -8,24 +8,29 @@ public class MunicipalityCandidateVotes {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-    private String registeredName;
-    private String municipality;
-    private String candidateId;
-    private long votes;
 
-    public MunicipalityCandidateVotes(String registeredName, long votes, String municipality, String candidateId)
+//    @ManyToOne
+//    @JoinColumn(name ="candidate_id")
+    private String  candidateId;
+    @ManyToOne
+    @JoinColumn(name ="municipality_id")
+    private Municipality municipality;
+    private long votes;
+    private String  pollingStation;
+
+    public MunicipalityCandidateVotes( long votes, Municipality municipality, String candidateId, String pollingStation)
     {
-        this.registeredName = registeredName;
-        this.votes = votes;
         this.municipality = municipality;
         this.candidateId = candidateId;
+        this.pollingStation = pollingStation;
+        this.votes = votes;
     }
 
     public MunicipalityCandidateVotes() {
 
     }
 
-    public String getMunicipality() {
+    public Municipality getMunicipality() {
         return municipality;
     }
 
@@ -45,12 +50,12 @@ public class MunicipalityCandidateVotes {
         this.id = id;
     }
 
-    public String getRegisteredName() {
-        return registeredName;
+    public String getPollingStation() {
+        return pollingStation;
     }
 
-    public void setRegisteredName(String registeredName) {
-        this.registeredName = registeredName;
+    public void setPollingStation(String pollingStation) {
+        this.pollingStation = pollingStation;
     }
 
     public long getVotes() {
