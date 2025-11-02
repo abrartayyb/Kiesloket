@@ -103,25 +103,7 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
             election.getMunicipalityCandidateVotes().add(votesEntry);
 
         }
-//            if(aggregated){
-//                log.debug("Duplicate candidate entry found={}",
-//                        electionData.get(AFFILIATION_IDENTIFIER_ID));
-//                electionData.get(AFFILIATION_IDENTIFIER_ID);
-//            }
-//            String registeredName = electionData.get(REGISTERED_NAME);
-//            String candidateId = electionData.get(CANDIDATE_IDENTIFIER_ID);
-//            String municipality = electionData.get(CONTEST_NAME);
-//            var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
-//            long votes = Long.parseLong(votesStr);
-////            String partyId = electionData.getOrDefault(AFFILIATION_IDENTIFIER_ID, "");
-//            System.out.println("Municipality raw data: " + electionData);
-//            MunicipalityCandidateVotes municipalityCandidateVotes = new MunicipalityCandidateVotes(registeredName ,votes ,municipality, candidateId);
-//            election.getMunicipalityCandidateVotes().add(municipalityCandidateVotes);
-//
-//        }
-
-
-        }
+    }
 
 
 
