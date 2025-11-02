@@ -17,6 +17,7 @@ public class DutchDefinitionTransformer implements DefinitionTransformer, TagAnd
     /**
      * Creates a new transformer for handling the structure of the constituencies, municipalities and the parties.
      * It expects an instance of Election that can be used for storing the results.
+     *
      * @param election the election in which the votes wil be stored.
      */
     public DutchDefinitionTransformer(Election election) {
@@ -30,9 +31,9 @@ public class DutchDefinitionTransformer implements DefinitionTransformer, TagAnd
         String regionNumberStr = electionData.get("Region-" + TagAndAttributeNames.REGION_NUMBER);
         String superiorRegionNumberStr = electionData.get("Region-" + TagAndAttributeNames.SUPERIOR_REGION_NUMBER);
 
+        // Handle state, constituency, and municipality as before
         switch (category) {
             case "STAAT" -> {
-
                 if (election.getNational() == null) {
                     election.setNational(new National(name));
                 }
@@ -71,23 +72,21 @@ public class DutchDefinitionTransformer implements DefinitionTransformer, TagAnd
                 boolean exists = parent.getMunicipalities().stream()
                         .anyMatch(m -> m.getName().equals(name));
                 if (!exists) {
-                    Municipality municipality = new Municipality(name, parent);
+                    Municipality municipality = new Municipality(name, parent, municipalityNumber);
                     parent.addMunicipality(municipality);
                 }
             }
-
-            default -> System.out.println("Unknown region category: " + category);
         }
     }
 
+
     @Override
     public void registerParty(Map<String, String> electionData) {
+        String appellation = electionData.get(TagAndAttributeNames.REGISTERED_APPELLATION);
+        Party party = new Party(appellation);
+        election.getParty().add(party);
 
-//        Party party = new Party(electionData.get("RegisterdAppelation"));
-//      election.getParties().add(party);
-//        String partyName = electionData.get("PARTY_NAME");
-//        String PartyId = electionData.get("PARTY_ID");
-
-      System.out.println("Party: " + electionData);
+        System.out.println("Party: " + electionData);
     }
 }
+

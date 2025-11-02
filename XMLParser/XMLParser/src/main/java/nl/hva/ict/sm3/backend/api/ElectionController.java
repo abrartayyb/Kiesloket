@@ -6,9 +6,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-/**
- * Demo controller for showing how you could load the election data in the backend.
- */
 @RestController
 @RequestMapping("elections")
 public class ElectionController {
@@ -19,66 +16,53 @@ public class ElectionController {
     }
 
     /**
-     * Processes the result for a specific election.
-     * @param electionId the id of the election, e.g. the value of the Id attribute from the ElectionIdentifier tag.
-     * @param folderName the name of the folder that contains the XML result files. If none is provided the value from
-     *                   the electionId is used.
-     * @return Election if the results have been processed successfully. Please be sure yoy don't output all the data!
-     * Just the general data about the election should be sent back to the front-end!<br/>
-     * <i>If you want to return something else please feel free to do so!</i>
+     * Unified method to load election data
      */
-    @PostMapping("{electionId}")
-    public Election readResults(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
-        if (folderName == null) {
-            return electionService.readResults(electionId, electionId);
-        } else {
-            return electionService.readResults(electionId, folderName);
-        }
+    private Election loadElection(String electionId, String folderName) {
+        if (folderName == null) folderName = electionId;
+        return electionService.readResults(electionId, folderName);
     }
 
     @GetMapping("{electionId}/structure")
-    public National readNationalStructure(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
-        Election election = readResults(electionId, folderName);
+    public National getNationalStructure(@PathVariable String electionId,
+                                         @RequestParam(required = false) String folderName) {
+        Election election = loadElection(electionId, folderName);
         if (election == null) {
             throw new IllegalStateException("Election data could not be loaded for electionId: " + electionId);
         }
         return election.getNational();
     }
 
-    @GetMapping("{electionId}/constituencyResult")
-    public List<ConstituencyVotes>  readConstituencyResults(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
-        Election election = readResults(electionId, folderName);
-        return election.getConstituencyVotes();
-    }
-
     @GetMapping("{electionId}/municipalityPartyResult")
-    public List<MunicipalityPartyVotes>  readMunicipalityPartyResults(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
-        Election election = readResults(electionId, folderName);
-        return election.getMunicipalityPartyVotes();
-    }
-    @GetMapping("{electionId}/municipalityCandidateResult")
-    public List<MunicipalityCandidateVotes>  readMunicipalityCandidateResults(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
-        Election election = readResults(electionId, folderName);
-        return election.getMunicipalityCandidateVotes();
-    }
-    @GetMapping("{electionId}/partyResult")
-    public List<Result> readPartyVotes(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
-        Election election = readResults(electionId, folderName);
-        return election.getResult();
+    public List<MunicipalityPartyVotes> getMunicipalityPartyResults(@PathVariable String electionId,
+                                                                    @RequestParam(required = false) String folderName) {
+        return loadElection(electionId, folderName).getMunicipalityPartyVotes();
     }
 
-//    @GetMapping("{electionId}/municipalty")
-//    public List<Municipality> readMunicipalities(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
-//        Election election = readResults(electionId, folderName);
-//        return election.addMunicipality();
-//    }
+    @GetMapping("{electionId}/municipalityCandidateResult")
+    public List<MunicipalityCandidateVotes> getMunicipalityCandidateResults(@PathVariable String electionId,
+                                                                            @RequestParam(required = false) String folderName) {
+        return loadElection(electionId, folderName).getMunicipalityCandidateVotes();
+    }
+
+    @GetMapping("{electionId}/partyResult")
+    public List<Result> getPartyVotes(@PathVariable String electionId,
+                                      @RequestParam(required = false) String folderName) {
+        return loadElection(electionId, folderName).getResult();
+    }
+
+    @GetMapping("{electionId}/party")
+    public List<Party> getParties(@PathVariable String electionId,
+                                  @RequestParam(required = false) String folderName) {
+        return loadElection(electionId, folderName).getParty();
+    }
 
     @GetMapping("/results")
     public List<Result> getResultsFromDb() {
         return electionService.getAllResults();
     }
 
-    // test
+
     @GetMapping("/ping")
     public String ping() {
         System.out.println("PING hit");

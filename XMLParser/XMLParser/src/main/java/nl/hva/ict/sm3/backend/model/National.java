@@ -6,14 +6,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "national")
+@Table(name = "national",
+        uniqueConstraints = @UniqueConstraint(columnNames = {"name"}))
+
 public class National {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
-//    private long regionNumber;
     private String name;
     @OneToMany(mappedBy = "national", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference

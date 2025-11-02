@@ -1,8 +1,6 @@
 package nl.hva.ict.sm3.backend.utils.xml.transformers;
 
-import nl.hva.ict.sm3.backend.model.Election;
-import nl.hva.ict.sm3.backend.model.MunicipalityCandidateVotes;
-import nl.hva.ict.sm3.backend.model.MunicipalityPartyVotes;
+import nl.hva.ict.sm3.backend.model.*;
 import nl.hva.ict.sm3.backend.utils.xml.TagAndAttributeNames;
 import nl.hva.ict.sm3.backend.utils.xml.VotesTransformer;
 import org.apache.logging.log4j.LogManager;
@@ -29,42 +27,61 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
 
     @Override
     public void registerPartyVotes(boolean aggregated, Map<String, String> electionData) {
-        if(aggregated){
-            log.debug("Duplicate party entry found={}",
-                    electionData.get(AFFILIATION_IDENTIFIER_ID));
-                    electionData.get(AFFILIATION_IDENTIFIER_ID);
-        }
-            String registeredName = electionData.get(REGISTERED_NAME);
-            String municipality = electionData.get(CONTEST_NAME);
-            String pollingStation = electionData.get(REPORTING_UNIT_IDENTIFIER);
-            var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
-            long votes = Long.parseLong(votesStr);
-//            String partyId = electionData.getOrDefault(AFFILIATION_IDENTIFIER_ID, "");
-            System.out.println("Municipality raw data: " + electionData);
-            MunicipalityPartyVotes municipalityPartyVotes = new MunicipalityPartyVotes(registeredName,municipality, pollingStation, votes);
-            election.getMunicipalityPartyVotes().add(municipalityPartyVotes);
 
-    }
+        String authorityId = electionData.get(AUTHORITY_IDENTIFIER + "-Id");
+        if(aggregated) {
+            log.debug("do not show this={}",
+                    electionData.get(AFFILIATION_IDENTIFIER_ID));
+            return;
+        }
+
+        long unitId = Long.parseLong(authorityId);
+        String RegisteredName = electionData.get(REGISTERED_NAME);
+
+        Party partyObj = election.getParty().stream()
+                .filter(p -> p.getName().equals(electionData.get(REGISTERED_NAME)))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("Party not found"));
+
+        Municipality municipalityObj = election.getMunicipality().stream()
+                .filter(m -> m.getRegionNumber() == unitId)
+                .findFirst()
+                .orElseGet(() -> {
+                    Municipality newM = new Municipality();
+                    newM.setRegionNumber(unitId);
+                    election.getMunicipality().add(newM);
+                    return newM;
+                });
+
+        var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
+    long votes = Long.parseLong(votesStr);
+
+    String pollingStation = electionData.get(TagAndAttributeNames.REPORTING_UNIT_IDENTIFIER + "-Id");
+
+        MunicipalityPartyVotes votesEntry = new MunicipalityPartyVotes(partyObj, municipalityObj, votes, pollingStation);
+        election.getMunicipalityPartyVotes().add(votesEntry);
+
+}
 
     @Override
     public void registerCandidateVotes(boolean aggregated, Map<String, String> electionData) {
-        {
-            if(aggregated){
-                log.debug("Duplicate candidate entry found={}",
-                        electionData.get(AFFILIATION_IDENTIFIER_ID));
-                electionData.get(AFFILIATION_IDENTIFIER_ID);
-            }
-            String registeredName = electionData.get(REGISTERED_NAME);
-            String candidateId = electionData.get(CANDIDATE_IDENTIFIER_ID);
-            String municipality = electionData.get(CONTEST_NAME);
-            var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
-            long votes = Long.parseLong(votesStr);
-//            String partyId = electionData.getOrDefault(AFFILIATION_IDENTIFIER_ID, "");
-            System.out.println("Municipality raw data: " + electionData);
-            MunicipalityCandidateVotes municipalityCandidateVotes = new MunicipalityCandidateVotes(registeredName ,votes ,municipality, candidateId);
-            election.getMunicipalityCandidateVotes().add(municipalityCandidateVotes);
-
-        }
+//        {
+//            if(aggregated){
+//                log.debug("Duplicate candidate entry found={}",
+//                        electionData.get(AFFILIATION_IDENTIFIER_ID));
+//                electionData.get(AFFILIATION_IDENTIFIER_ID);
+//            }
+//            String registeredName = electionData.get(REGISTERED_NAME);
+//            String candidateId = electionData.get(CANDIDATE_IDENTIFIER_ID);
+//            String municipality = electionData.get(CONTEST_NAME);
+//            var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
+//            long votes = Long.parseLong(votesStr);
+////            String partyId = electionData.getOrDefault(AFFILIATION_IDENTIFIER_ID, "");
+//            System.out.println("Municipality raw data: " + electionData);
+//            MunicipalityCandidateVotes municipalityCandidateVotes = new MunicipalityCandidateVotes(registeredName ,votes ,municipality, candidateId);
+//            election.getMunicipalityCandidateVotes().add(municipalityCandidateVotes);
+//
+//        }
 
 
         }

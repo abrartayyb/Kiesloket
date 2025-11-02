@@ -26,16 +26,16 @@ public class DutchElectionService {
     private final ConstituencyVotesRepository constituencyVotesRepository;
     private final MunicipalityPartyVotesRepository municipalityPartyVotesRepository;
     private final MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository;
-    private final MunicipalityRepository municipalityRepository;
     private final NationalRepository nationalRepository;
+    private final PartyRepository partyRepository;
 
-    public DutchElectionService(ResultRepository resultRepository, MunicipalityRepository municipalityRepository, ConstituencyVotesRepository constituencyVotesRepository, MunicipalityPartyVotesRepository municipalityPartyVotesRepository, MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository, NationalRepository nationalRepository) {
+    public DutchElectionService(ResultRepository resultRepository, MunicipalityRepository municipalityRepository, ConstituencyVotesRepository constituencyVotesRepository, MunicipalityPartyVotesRepository municipalityPartyVotesRepository, MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository, NationalRepository nationalRepository, PartyRepository partyRepository) {
         this.resultRepository = resultRepository;
         this.constituencyVotesRepository = constituencyVotesRepository;
         this.municipalityPartyVotesRepository = municipalityPartyVotesRepository;
-        this.municipalityRepository =  municipalityRepository;
         this.municipalityCandidateVotesRepository = municipalityCandidateVotesRepository;
         this.nationalRepository = nationalRepository;
+        this.partyRepository = partyRepository;
     }
 
     public Election readResults(String electionId, String folderName) {
@@ -75,14 +75,15 @@ public class DutchElectionService {
 //                            && isBlank(r.getLocalityName())))
 //                    .toList();
             nationalRepository.save(election.getNational());
+            partyRepository.saveAll(election.getParty());
             resultRepository.saveAll(election.getResult());
+
 
             // only skip the fields that are empty
 
             constituencyVotesRepository.saveAll(election.getConstituencyVotes());
             municipalityPartyVotesRepository.saveAll(election.getMunicipalityPartyVotes());
     municipalityCandidateVotesRepository.saveAll(election.getMunicipalityCandidateVotes());
-//municipalityRepository.saveAll(election.addMunicipality());
 
 
 

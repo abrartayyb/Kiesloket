@@ -17,6 +17,8 @@ public class Election {
     private List<MunicipalityCandidateVotes>  municipalityCandidateVotes = new ArrayList<>();
     private List<Municipality> municipality = new ArrayList<>();
     private National national;
+    private List<Party> party = new ArrayList<>();
+
 
 
     public Election(String id) {
@@ -37,6 +39,10 @@ public class Election {
     }
     public National getNational() {
         return national;
+    }
+
+    public List<Party> getParty() {
+        return party;
     }
     //test
     @Override

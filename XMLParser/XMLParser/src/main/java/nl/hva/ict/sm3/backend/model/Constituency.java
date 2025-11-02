@@ -7,13 +7,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "constituency")
+@Table(name = "constituency",
+        uniqueConstraints = @UniqueConstraint(columnNames = {"name"}))
 public class Constituency {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
+    @Transient
     private long regionNumber;
     private String name;
 
@@ -32,6 +34,7 @@ public class Constituency {
         this.name = name;
         this.regionNumber = regionNumber;
     }
+
 
     // Getters and setters
     public long getId() { return id; }
