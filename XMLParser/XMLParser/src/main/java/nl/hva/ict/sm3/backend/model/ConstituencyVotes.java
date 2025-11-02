@@ -6,18 +6,25 @@ import jakarta.persistence.*;
 @Table(name= "constituency_votes")
 public class ConstituencyVotes {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private String registeredName;
     private long votes;
 
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Election election;
+
     public ConstituencyVotes( String registeredName, long votes) {
         this.registeredName = registeredName;
         this.votes = votes;
+        
     }
 
     public ConstituencyVotes() {
     }
+
+
 
     public long getId() {
         return id;
@@ -31,9 +38,6 @@ public class ConstituencyVotes {
         return votes;
     }
 
-    public void setId(long id) {
-        this.id = id;
-    }
 
     public void setRegisteredName(String registeredName) {
         this.registeredName = registeredName;
@@ -41,5 +45,12 @@ public class ConstituencyVotes {
 
     public void setVotes(long votes) {
         this.votes = votes;
+    }
+
+    public Election getElection() {
+        return election;
+    }
+    public void setElection(Election election) {
+        this.election = election;
     }
 }
