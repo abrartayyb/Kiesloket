@@ -3,5 +3,5 @@ export interface ExistingCommentDto {
   commentContent: string;
   publishingDate: Date;
   commentId: number;
-  isAdminComment: number;
+  isAdminComment: boolean;
 }
