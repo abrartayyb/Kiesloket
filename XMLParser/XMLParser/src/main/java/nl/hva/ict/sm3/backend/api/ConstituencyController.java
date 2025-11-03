@@ -1,13 +1,12 @@
 package nl.hva.ict.sm3.backend.api;
 
-import nl.hva.ict.sm3.backend.Dto.request.ConstituencyRequestDto;
+import nl.hva.ict.sm3.backend.Dto.record.ConstituencyRecord;
 import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
-import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
 import nl.hva.ict.sm3.backend.service.ConstituencyService;
-import nl.hva.ict.sm3.backend.service.DutchElectionService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -34,16 +33,27 @@ public class ConstituencyController {
     // api/constituencies either for TK2023 or TK2021
     // @PathVariable reads the year from the URL
     @GetMapping("/{electionId}")
-    public ResponseEntity<List<ConstituencyRequestDto>> getByElectionId(@PathVariable String electionId) {
-        var entities = constituencyService.getByElection(electionId);
+    public ResponseEntity<List<ConstituencyRecord>> getByElectionId(@PathVariable String electionId) {
+        try {
+            // data from the service
+            List<ConstituencyVotes> entities = constituencyService.getByElection(electionId);
+            // empty list for the records
+            List<ConstituencyRecord> list = new ArrayList<>();
+           for(ConstituencyVotes  entity : entities){
+               ConstituencyRecord constituencyRecord = new ConstituencyRecord(
+               entity.getId(),
+               entity.getRegisteredName(),
+               entity.getVotes()
+               );
+               // add record to the list
+           list.add(constituencyRecord);
 
-        System.out.println("API returns size=" + entities.size());
-
-        var dtoList = entities.stream()
-                .map(cv -> new ConstituencyRequestDto(cv.getId(), cv.getRegisteredName(), cv.getVotes()))
-                .toList();
-
-        return ResponseEntity.ok(dtoList);
+           }
+           // return the list back as json
+           return ResponseEntity.ok(list);
+        } catch (Exception e){
+            return ResponseEntity.notFound().build();
+        }
     }
 
 
