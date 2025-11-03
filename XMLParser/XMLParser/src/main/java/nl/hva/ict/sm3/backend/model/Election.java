@@ -14,17 +14,23 @@ import java.util.List;
 @Table(name="election")
 public class Election {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private String id;
 
     @OneToMany
     private List<Result> result = new ArrayList<>();
     @OneToMany
     private List<ConstituencyVotes> constituencyVotes = new ArrayList<>();
+    @OneToMany
     private List<MunicipalityPartyVotes>  municipalityPartyVotes = new ArrayList<>();
+    @OneToMany
     private List<MunicipalityCandidateVotes>  municipalityCandidateVotes = new ArrayList<>();
+
+    @OneToMany
     private List<Municipality> municipality = new ArrayList<>();
+    @ManyToOne
+    @JoinColumn(name = "national_id")
     private National national;
+    @OneToMany
     private List<Party> party = new ArrayList<>();
 
 

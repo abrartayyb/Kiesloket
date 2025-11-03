@@ -13,6 +13,7 @@ public class ConstituencyVotes {
 
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "election_id")
     private Election election;
 
     public ConstituencyVotes( String registeredName, long votes) {
