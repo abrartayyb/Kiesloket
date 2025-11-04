@@ -43,7 +43,6 @@ export class CommentService {
       },
       body: JSON.stringify(comment)
     })
-
     return response.ok
   }
 }
