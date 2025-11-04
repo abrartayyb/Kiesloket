@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { CommentService } from '@/service/commentService'
-import { SessionService } from '@/service/sessionService'
+import {ref} from 'vue'
+import {CommentService} from '@/service/commentService'
+import {SessionService} from '@/service/sessionService'
 
 const props = defineProps<{
   postId: number
@@ -36,8 +36,7 @@ const submitComment = async () => {
 
     const success = await commentService.createComment(
       props.postId,
-      { commentContent: commentContent.value.trim() },
-      token
+      {commentContent: commentContent.value.trim()},
     )
 
     if (success) {
@@ -76,7 +75,10 @@ const submitComment = async () => {
       </button>
     </div>
     <div v-else class="login-prompt">
-      <p>Please <router-link to="/login">log in</router-link> to comment.</p>
+      <p>Please
+        <router-link to="/login">log in</router-link>
+        to comment.
+      </p>
     </div>
   </div>
 </template>
