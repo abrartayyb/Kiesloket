@@ -17,13 +17,11 @@ public class MunicipalityPartyVotes {
     private Municipality municipality;
 
     private long votes;
-    private String pollingStation;
 
-    public MunicipalityPartyVotes(Party party, Municipality municipality, long votes, String pollingStation) {
+    public MunicipalityPartyVotes(Party party, Municipality municipality, long votes) {
         this.party = party;
         this.municipality = municipality;
         this.votes = votes;
-        this.pollingStation = pollingStation;
     }
 
     public MunicipalityPartyVotes() {}
@@ -52,13 +50,6 @@ public class MunicipalityPartyVotes {
         this.municipality = municipality;
     }
 
-    public String getPollingStation() {
-        return pollingStation;
-    }
-
-    public void setPollingStation(String pollingStation) {
-        this.pollingStation = pollingStation;
-    }
 
     public long getVotes() {
         return votes;

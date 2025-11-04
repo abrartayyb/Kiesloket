@@ -28,14 +28,18 @@ public class DutchElectionService {
     private final MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository;
     private final NationalRepository nationalRepository;
     private final PartyRepository partyRepository;
+    private final PollingStationPartyVotesRepository pollingStationPartyVotesRepository;
+    private final PollingStationCandidateVotesRepository pollingStationCandidateVotesRepository;
 
-    public DutchElectionService(ResultRepository resultRepository, MunicipalityRepository municipalityRepository, ConstituencyVotesRepository constituencyVotesRepository, MunicipalityPartyVotesRepository municipalityPartyVotesRepository, MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository, NationalRepository nationalRepository, PartyRepository partyRepository) {
+    public DutchElectionService(ResultRepository resultRepository, MunicipalityRepository municipalityRepository, ConstituencyVotesRepository constituencyVotesRepository, MunicipalityPartyVotesRepository municipalityPartyVotesRepository, MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository, NationalRepository nationalRepository, PartyRepository partyRepository, PollingStationPartyVotesRepository pollingStationPartyVotesRepository, PollingStationCandidateVotesRepository pollingStationCandidateVotesRepository) {
         this.resultRepository = resultRepository;
         this.constituencyVotesRepository = constituencyVotesRepository;
         this.municipalityPartyVotesRepository = municipalityPartyVotesRepository;
         this.municipalityCandidateVotesRepository = municipalityCandidateVotesRepository;
         this.nationalRepository = nationalRepository;
         this.partyRepository = partyRepository;
+        this.pollingStationCandidateVotesRepository = pollingStationCandidateVotesRepository;
+        this.pollingStationPartyVotesRepository = pollingStationPartyVotesRepository;
     }
 
     public Election readResults(String electionId, String folderName) {
@@ -84,7 +88,8 @@ public class DutchElectionService {
             constituencyVotesRepository.saveAll(election.getConstituencyVotes());
             municipalityPartyVotesRepository.saveAll(election.getMunicipalityPartyVotes());
     municipalityCandidateVotesRepository.saveAll(election.getMunicipalityCandidateVotes());
-
+pollingStationCandidateVotesRepository.saveAll(election.getPollingStationCandidateVotes());
+pollingStationPartyVotesRepository.saveAll(election.getPollingStationPartyVotes());
 
 
 

@@ -7,6 +7,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * Just prints to content of electionData to the standard output.>br/>
@@ -29,11 +30,13 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
     public void registerPartyVotes(boolean aggregated, Map<String, String> electionData) {
 
         String authorityId = electionData.get(AUTHORITY_IDENTIFIER + "-Id");
-        if(aggregated) {
-            log.debug("do not show this={}",
-                    electionData.get(AFFILIATION_IDENTIFIER_ID));
-            return;
-        }
+        var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
+        long votes = Long.parseLong(votesStr);
+//        if(aggregated) {
+//            log.debug("do not show this={}",
+//                    electionData.get(AFFILIATION_IDENTIFIER_ID));
+//            return;
+//        }
 
         long unitId = Long.parseLong(authorityId);
         String RegisteredName = electionData.get(REGISTERED_NAME);
@@ -53,14 +56,25 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
                     return newM;
                 });
 
-        var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
-    long votes = Long.parseLong(votesStr);
+        if (aggregated) {
+            Optional<MunicipalityPartyVotes> existingEntry = election.getMunicipalityPartyVotes().stream()
+                    .filter(v -> v.getParty().equals(partyObj) && v.getMunicipality().equals(municipalityObj))
+                    .findFirst();
 
-    String pollingStation = electionData.get(TagAndAttributeNames.REPORTING_UNIT_IDENTIFIER + "-Id");
+            if (existingEntry.isPresent()) {
+                MunicipalityPartyVotes entry = existingEntry.get();
+                entry.setVotes(entry.getVotes() + votes);
+            } else {
+                MunicipalityPartyVotes newEntry = new MunicipalityPartyVotes(partyObj, municipalityObj, votes);
+                election.getMunicipalityPartyVotes().add(newEntry);
+            }
 
-        MunicipalityPartyVotes votesEntry = new MunicipalityPartyVotes(partyObj, municipalityObj, votes, pollingStation);
-        election.getMunicipalityPartyVotes().add(votesEntry);
+        } else {
+            String pollingStation = electionData.get(TagAndAttributeNames.REPORTING_UNIT_IDENTIFIER + "-Id");
 
+            PollingStationPartyVotes votesEntry = new PollingStationPartyVotes(partyObj, municipalityObj, votes, pollingStation);
+            election.getPollingStationPartyVotes().add(votesEntry);
+        }
 }
 
     @Override
@@ -69,6 +83,8 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
 
 
             String authorityId = electionData.get(AUTHORITY_IDENTIFIER + "-Id");
+            var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
+            long votes = Long.parseLong(votesStr);
             if(aggregated) {
                 log.debug("do not show this ={}",
                         electionData.get(CANDIDATE_IDENTIFIER_ID));
@@ -94,13 +110,11 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
                     });
 
             String candidate = electionData.get(CANDIDATE_IDENTIFIER_ID);
-            var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
-            long votes = Long.parseLong(votesStr);
 
             String pollingStation = electionData.get(TagAndAttributeNames.REPORTING_UNIT_IDENTIFIER + "-Id");
 
-            MunicipalityCandidateVotes votesEntry = new MunicipalityCandidateVotes(votes, municipalityObj, candidate, pollingStation);
-            election.getMunicipalityCandidateVotes().add(votesEntry);
+            PollingStationCandidateVotes votesEntry = new PollingStationCandidateVotes(votes, municipalityObj, candidate, pollingStation);
+            election.getPollingStationCandidateVotes().add(votesEntry);
 
         }
     }

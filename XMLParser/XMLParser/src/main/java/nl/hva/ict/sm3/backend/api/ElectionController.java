@@ -1,6 +1,7 @@
 package nl.hva.ict.sm3.backend.api;
 
 import nl.hva.ict.sm3.backend.model.*;
+import nl.hva.ict.sm3.backend.service.DefinitionService;
 import nl.hva.ict.sm3.backend.service.DutchElectionService;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,10 +11,12 @@ import java.util.List;
 @RequestMapping("elections")
 public class ElectionController {
     private final DutchElectionService electionService;
+//    private final DefinitionService definitionService;
 
     public ElectionController(DutchElectionService electionService) {
         this.electionService = electionService;
     }
+//    public DefinitionController(DefinitionService definitionService) { this.definitionService = definitionService; }
 
     /**
      * Unified method to load election data
@@ -33,6 +36,18 @@ public class ElectionController {
         return election.getNational();
     }
 
+    @GetMapping("{electionId}/pollingStationPartyResult")
+    public List<PollingStationPartyVotes> getPollingStationPartyResults(@PathVariable String electionId,
+                                                                    @RequestParam(required = false) String folderName) {
+        return loadElection(electionId, folderName).getPollingStationPartyVotes();
+    }
+
+    @GetMapping("{electionId}/pollingStationCandidateResult")
+    public List<PollingStationCandidateVotes> getPollingStationCandidateResults(@PathVariable String electionId,
+                                                                            @RequestParam(required = false) String folderName) {
+        return loadElection(electionId, folderName).getPollingStationCandidateVotes();
+    }
+
     @GetMapping("{electionId}/municipalityPartyResult")
     public List<MunicipalityPartyVotes> getMunicipalityPartyResults(@PathVariable String electionId,
                                                                     @RequestParam(required = false) String folderName) {
@@ -44,6 +59,7 @@ public class ElectionController {
                                                                             @RequestParam(required = false) String folderName) {
         return loadElection(electionId, folderName).getMunicipalityCandidateVotes();
     }
+
 
     @GetMapping("{electionId}/partyResult")
     public List<Result> getPartyVotes(@PathVariable String electionId,

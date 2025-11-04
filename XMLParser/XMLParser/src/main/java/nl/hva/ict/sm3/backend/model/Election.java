@@ -24,6 +24,10 @@ public class Election {
     private List<MunicipalityPartyVotes>  municipalityPartyVotes = new ArrayList<>();
     @OneToMany
     private List<MunicipalityCandidateVotes>  municipalityCandidateVotes = new ArrayList<>();
+    @OneToMany
+    private List<PollingStationPartyVotes>  PollingStationPartyVotes = new ArrayList<>();
+    @OneToMany
+    private List<PollingStationCandidateVotes>  PollingStationCandidateVotes = new ArrayList<>();
 
     @OneToMany
     private List<Municipality> municipality = new ArrayList<>();
@@ -55,6 +59,9 @@ public class Election {
     public List<MunicipalityCandidateVotes> getMunicipalityCandidateVotes(){
         return  municipalityCandidateVotes;
     }
+    public List<PollingStationCandidateVotes> getPollingStationCandidateVotes(){ return PollingStationCandidateVotes;}
+    public List<PollingStationPartyVotes> getPollingStationPartyVotes(){ return PollingStationPartyVotes; }
+
     public National getNational() {
         return national;
     }
