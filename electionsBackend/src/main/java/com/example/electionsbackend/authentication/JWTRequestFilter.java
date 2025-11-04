@@ -25,11 +25,20 @@ public class JWTRequestFilter extends OncePerRequestFilter {
     @Override
     public void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
                                  FilterChain chain) throws IOException, ServletException {
+        // Skip JWT validation for preflight requests
+        if (request.getMethod().equals("OPTIONS")) {
+            chain.doFilter(request, response);
+            return;
+        }
         // Exception for JWT validation for the authentication endpoints (login, signup, logout)
         String requestPath = request.getRequestURI();
         if (requestPath.contains("/authentication/logIn") ||
                 requestPath.contains("/authentication/signUp") ||
-                requestPath.contains("/authentication/logout")) {
+                requestPath.contains("/authentication/logout") ||
+                requestPath.contains("/api/GetAllPost") ||
+                requestPath.contains("/api/comments") ||
+                requestPath.contains("/api/showPostPage")
+        ) {
             chain.doFilter(request, response);
             return;
         }

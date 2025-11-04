@@ -1,13 +1,28 @@
 <script setup lang="ts">
-import {useRoute} from 'vue-router'
+import PostDetail from '@/components/PostDetail.vue'
+import AddCommentComponent from "@/components/AddCommentComponent.vue";
+import {useRoute} from "vue-router";
+import CommentList from "@/components/CommentComponent.vue";
+import {CommentService} from "@/service/commentService.ts";
+import {ref} from "vue";
+
 
 const route = useRoute()
-const postId = route.params.id
+const postId = Number(route.params.id)
+const commentListKey = ref(0)
+
+const refreshComments = () => {
+  commentListKey.value++
+}
 </script>
 
 <template>
-  <div class="container">
-    <h1>Post #{{ postId }}</h1>
-    <p>This is the detail page for post {{ postId }}.</p>
-  </div>
+  <post-detail/>
+  <AddCommentComponent
+    :post-id="postId"
+    @comment-added="refreshComments"
+  />
+  <CommentList
+    :post-id="postId"
+    :key="commentListKey"/>
 </template>
