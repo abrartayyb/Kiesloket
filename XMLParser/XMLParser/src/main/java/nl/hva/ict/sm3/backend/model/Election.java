@@ -19,6 +19,14 @@ public class Election {
     private List<Result> result = new ArrayList<>();
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ConstituencyVotes> constituencyVotes = new ArrayList<>();
+    public void addResult(Result r) {
+        r.setElection(this);
+        this.result.add(r);
+    }
+    public void addConstituencyVote(ConstituencyVotes cv) {
+        cv.setElection(this);
+        this.constituencyVotes.add(cv);
+    }
 
     public Election(String id) {
         this.id = id;

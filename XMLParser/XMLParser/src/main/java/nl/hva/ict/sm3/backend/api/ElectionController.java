@@ -42,16 +42,6 @@ public class ElectionController {
     }
 
 
-    @GetMapping("{electionId}/partyResult")
-    public List<Result> readPartyVotes(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
-        Election election = readResults(electionId, folderName);
-        return election.getResult();
-    }
-
-    @GetMapping("/results")
-    public List<Result> getResultsFromDb() {
-        return electionService.getAllResults();
-    }
 
     // test
     @GetMapping("/ping")

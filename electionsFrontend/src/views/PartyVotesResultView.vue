@@ -4,13 +4,23 @@ import type {partyVotesResultResponseDto} from "@/dto/response/partyVotesResultR
 import {getPartyVotesResult} from "@/service/partyVotesResultService.ts";
 
 const partyVotes= ref<partyVotesResultResponseDto[]>([])
+const data2021 = ref<partyVotesResultResponseDto[]>([])
+const data2023 = ref<partyVotesResultResponseDto[]>([])
 
 
 // get data from db
 // to fetch data
 // Registers a callback to be called after the component has been mounted.
+// when the component are on the page...get the data
 onMounted(async() => {
-    partyVotes.value = await getPartyVotesResult()
+    [data2021.value, data2023.value] = await Promise.all([
+      getPartyVotesResult("TK2021"),
+      getPartyVotesResult("TK2023"),
+    ])
+  console.log('2021:', data2021.value.length, 'items');
+  console.log('2023:', data2023.value.length, 'items');
+  console.log('2023 items:', data2023.value.length, data2023.value.slice(0,5));
+
 })
 
 </script>
@@ -19,18 +29,31 @@ onMounted(async() => {
 // v-for used to loop over data (array or sum)
 <template>
   <div class="page">
-    <h2>Results 2023</h2>
+    <section class="container21">
+    <h2>Resultaten 2021</h2>
 
     <!-- empty state -->
-    <p v-if="!partyVotes?.length" class="empty">No data found…</p>
+    <p v-if="!data2021?.length" class="empty">No data found…</p>
 
     <!-- simple list -->
     <ul v-else class="list">
-      <li v-for="item in partyVotes" :key="item.registeredName" class="row">
+      <li v-for="item in data2021" :key="item.id ?? `${item.registeredName}`" class="row">
         <span class="name">{{ item.registeredName }}</span>
         <span class="votes">{{ item.votes }} votes</span>
       </li>
     </ul>
+    </section>
+
+    <section class="container23">
+      <h2>Resultaten 2023</h2>
+      <p v-if="!data2023?.length" class="empty" >no data</p>
+      <ul v-else class="list">
+        <li v-for="item in data2023" :key="item.id ?? `${item.registeredName}`" class="row">
+          <span class="name">{{ item.registeredName }}</span>
+          <span class="votes">{{ item.votes }} votes</span>
+        </li>
+      </ul>
+    </section>
   </div>
 </template>
 
@@ -39,10 +62,21 @@ onMounted(async() => {
 
   /* page container */
 .page{
-  max-width: 800px;
+  display: flex;
+  max-width: 1300px;
+  gap:10px;
   margin: 0 auto;
   padding: 16px;
 }
+
+  .container21{
+    flex: 1;
+
+  }
+
+  .container23{
+ flex:1;
+  }
 
 /* spacing for title */
 h2 {

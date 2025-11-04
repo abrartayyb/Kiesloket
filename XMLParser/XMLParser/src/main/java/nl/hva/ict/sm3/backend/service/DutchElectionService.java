@@ -2,11 +2,13 @@ package nl.hva.ict.sm3.backend.service;
 
 import nl.hva.ict.sm3.backend.model.*;
 import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
+import nl.hva.ict.sm3.backend.repository.ElectionRepository;
 import nl.hva.ict.sm3.backend.repository.ResultRepository;
 import nl.hva.ict.sm3.backend.utils.PathUtils;
 import nl.hva.ict.sm3.backend.utils.xml.DutchElectionParser;
 import nl.hva.ict.sm3.backend.utils.xml.transformers.*;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.xml.sax.SAXException;
 
 import javax.xml.parsers.ParserConfigurationException;
@@ -24,12 +26,13 @@ public class DutchElectionService {
 
     private final ResultRepository resultRepository; // instance
     private final ConstituencyVotesRepository constituencyVotesRepository;
+    private final ElectionRepository electionRepository;
 
-    public DutchElectionService(ResultRepository resultRepository, ConstituencyVotesRepository constituencyVotesRepository) {
+    public DutchElectionService(ResultRepository resultRepository, ConstituencyVotesRepository constituencyVotesRepository, ElectionRepository electionRepository) {
         this.resultRepository = resultRepository;
         this.constituencyVotesRepository = constituencyVotesRepository;
+        this.electionRepository = electionRepository;
     }
-
     public Election readResults(String electionId, String folderName) {
         System.out.println("Processing files...");
 
@@ -56,9 +59,7 @@ public class DutchElectionService {
 
             // Then save them all to the database in one go (saveAll)
 
-            resultRepository.saveAll(election.getResult());
-
-            constituencyVotesRepository.saveAll(election.getConstituencyVotes());
+            electionRepository.save(election);
 
 
 
