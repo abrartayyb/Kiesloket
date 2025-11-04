@@ -1,9 +1,0 @@
-{
-  // All words the user is not allowed to use will be placed in here, so they can be intercepted and returned with a warning to change the language used.
-  // The exception for this will be the password fields, as that will not be openly displayed and thus cannot be offensive to other users.
-
-  "bannedWords" : [
-    "Fuck",
-    "Shit"
-  ]
-}
