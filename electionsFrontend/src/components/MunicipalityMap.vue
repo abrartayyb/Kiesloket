@@ -35,17 +35,17 @@ export default defineComponent({
       const backendData: MunicipalityMap[] | null = await getMunicipalityMapDetails()
       if (!backendData) return
 
-      const partyList = ['VVD','NSC','GL/PvdA','PVV','SGP'];
+      const partyList = ['VVD','NSC','GL/PvdA','PVV (Partij voor de Vrijheid)','SGP'];
       const partyColors: Record<string, string> = {
-        'VVD': '#1f77b4',
+        'VVD': '#e8c825',
         'NSC': '#ff7f0e',
         'GL/PvdA': '#2ca02c',
-        'PVV': '#d62728',
+        'PVV (Partij voor de Vrijheid)': '#d62728',
         'SGP': '#931aa8',
       }
 
       const partyIndex: Record<string, number> = {};
-      partyList.forEach((p, i) => partyIndex[p] = i + 1); // numeric index for colorAxis
+      partyList.forEach((p, i) => partyIndex[p] = i + 1);
 
       const allData = mapData.features.map(feature => {
         const municipality = backendData.find(m => m.code === feature.properties.code)
@@ -74,7 +74,7 @@ export default defineComponent({
         },
         series: [
           {
-            name: 'Gemeenten',
+            name: 'Gemeente',
             mapData,
             joinBy: ['code', 'code'],
             allAreas: true,

@@ -4,7 +4,6 @@ import MunicipalityMap from '@/components/MunicipalityMap.vue'
 
 <template>
 <municipality-map/>
-  <div>hello test</div>
 </template>
 
 <style scoped></style>
