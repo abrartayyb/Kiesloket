@@ -8,23 +8,6 @@ import {onMounted, ref} from "vue";
  */
 
 
-interface Party {
-  name: string
-  seats: number
-}
-
-const parties = ref<Party[]>([]);
-// const chosenParties = ref<Party | null>(null)
-
-onMounted(async () => {
-  try {
-    const res = await fetch("/partijen.json")
-    if (!res.ok) throw new Error(" could't find parties")
-    parties.value = await res.json()
-  } catch (error) {
-    console.error(error)
-  }
-})
 </script>
 
 <template>
@@ -43,18 +26,6 @@ onMounted(async () => {
         <RouterLink to="/partyVotesResult" class="btn">Totale Verkiezingsuitslagen</RouterLink>
       </div>
     </div>
-
-    <aside class="news">
-      <div>
-        <h2>De partijen met de meeste zetels</h2>
-        <option v-for="partij in parties.slice(0,5)" :key="partij.name" :value="partij">
-          {{ partij.name }} - {{ partij.seats }}
-        </option>
-
-      </div>
-
-
-    </aside>
   </section>
 </template>
 
@@ -62,33 +33,33 @@ onMounted(async () => {
 .grid {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
-  gap: 2rem;
-  align-items: center;
-}
-
-@media (max-width: 900px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
+  justify-content: center;
+  padding: 2rem;
 }
 
 .hero {
   background: dodgerblue;
   color: white;
-  border-radius: 16px;
-  padding: 2rem;
+  border-radius: 20px;
+  padding: 3rem 2rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: left;
 }
 
 .hero h1 {
   line-height: 1.2;
-  margin: 0 0 .5rem;
+  margin-bottom: 1rem;
   font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
 }
 
 .sub {
   opacity: .95;
-  margin: 0 0 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
 }
 
 .links {
@@ -105,25 +76,16 @@ onMounted(async () => {
   font-weight: 600;
   padding: .5rem .9rem;
   border-radius: 999px;
-  border: 1px solid rgba(0, 0, 0, .06);
+  border: none;
+  transition: 0.3s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
 }
 
 .btn:hover {
   transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, .08);
+
 }
 
-.news {
-  text-align: left;
-}
-
-.news h2 {
-  margin: 0 0 .5rem;
-  font-size: clamp(22px, 3vw, 32px);
-}
-
-.news p {
-  opacity: .85;
-  line-height: 1.6;
-}
 </style>
 
