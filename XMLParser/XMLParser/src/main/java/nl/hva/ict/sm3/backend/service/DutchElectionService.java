@@ -1,8 +1,8 @@
 package nl.hva.ict.sm3.backend.service;
 
 import nl.hva.ict.sm3.backend.model.*;
-import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
-import nl.hva.ict.sm3.backend.repository.ResultRepository;
+import nl.hva.ict.sm3.backend.repository.*;
+
 import nl.hva.ict.sm3.backend.utils.PathUtils;
 import nl.hva.ict.sm3.backend.utils.xml.DutchElectionParser;
 import nl.hva.ict.sm3.backend.utils.xml.transformers.*;
@@ -24,10 +24,22 @@ public class DutchElectionService {
 
     private final ResultRepository resultRepository; // instance
     private final ConstituencyVotesRepository constituencyVotesRepository;
+    private final MunicipalityPartyVotesRepository municipalityPartyVotesRepository;
+    private final MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository;
+    private final NationalRepository nationalRepository;
+    private final PartyRepository partyRepository;
+    private final PollingStationPartyVotesRepository pollingStationPartyVotesRepository;
+    private final PollingStationCandidateVotesRepository pollingStationCandidateVotesRepository;
 
-    public DutchElectionService(ResultRepository resultRepository, ConstituencyVotesRepository constituencyVotesRepository) {
+    public DutchElectionService(ResultRepository resultRepository, MunicipalityRepository municipalityRepository, ConstituencyVotesRepository constituencyVotesRepository, MunicipalityPartyVotesRepository municipalityPartyVotesRepository, MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository, NationalRepository nationalRepository, PartyRepository partyRepository, PollingStationPartyVotesRepository pollingStationPartyVotesRepository, PollingStationCandidateVotesRepository pollingStationCandidateVotesRepository) {
         this.resultRepository = resultRepository;
         this.constituencyVotesRepository = constituencyVotesRepository;
+        this.municipalityPartyVotesRepository = municipalityPartyVotesRepository;
+        this.municipalityCandidateVotesRepository = municipalityCandidateVotesRepository;
+        this.nationalRepository = nationalRepository;
+        this.partyRepository = partyRepository;
+        this.pollingStationCandidateVotesRepository = pollingStationCandidateVotesRepository;
+        this.pollingStationPartyVotesRepository = pollingStationPartyVotesRepository;
     }
 
     public Election readResults(String electionId, String folderName) {
@@ -55,13 +67,27 @@ public class DutchElectionService {
 
 
             // Then save them all to the database in one go (saveAll)
+            //ref: https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html
+            // ref: https://www.baeldung.com/spring-data-save-saveall
+//            var toInsert = election.getResult().stream()
+//                    .filter(r -> !(isBlank(r.getPartyName())
+//                            && isBlank(r.getFirstName())
+//                            && isBlank(r.getLastName())
+//                            && isBlank(r.getLocalityName())))
+//                    .toList();
+            nationalRepository.save(election.getNational());
+            partyRepository.saveAll(election.getParty());
 
             resultRepository.saveAll(election.getResult());
 
+
+            // only skip the fields that are empty
+
             constituencyVotesRepository.saveAll(election.getConstituencyVotes());
-
-
-
+            municipalityPartyVotesRepository.saveAll(election.getMunicipalityPartyVotes());
+    municipalityCandidateVotesRepository.saveAll(election.getMunicipalityCandidateVotes());
+pollingStationCandidateVotesRepository.saveAll(election.getPollingStationCandidateVotes());
+pollingStationPartyVotesRepository.saveAll(election.getPollingStationPartyVotes());
 
 
 
