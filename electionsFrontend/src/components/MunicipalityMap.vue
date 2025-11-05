@@ -35,63 +35,64 @@ export default defineComponent({
       const backendData: MunicipalityMap[] | null = await getMunicipalityMapDetails()
       if (!backendData) return
 
-// Define colors for parties
+      const partyList = ['VVD','NSC','GL/PvdA','PVV','SGP'];
       const partyColors: Record<string, string> = {
         'VVD': '#1f77b4',
-        'CDA': '#ff7f0e',
-        'PvdA': '#2ca02c',
-        'D66': '#d62728',
-        // add more parties as needed
+        'NSC': '#ff7f0e',
+        'GL/PvdA': '#2ca02c',
+        'PVV': '#d62728',
+        'SGP': '#931aa8',
       }
 
-// Map backend data to Highcharts format
+      const partyIndex: Record<string, number> = {};
+      partyList.forEach((p, i) => partyIndex[p] = i + 1); // numeric index for colorAxis
+
       const allData = mapData.features.map(feature => {
         const municipality = backendData.find(m => m.code === feature.properties.code)
         const biggestParty = municipality?.biggestParty || 'Unknown'
         const votes = municipality?.votes || 0
-
         return {
           code: feature.properties.code,
           name: feature.properties.name,
           biggestParty,
-          value: votes,
-          color: partyColors[biggestParty] || '#ccc'
+          value: partyIndex[biggestParty] || 0,
+          votes,
         }
       })
 
-
       Highcharts.mapChart(chartContainer.value, {
         chart: { map: mapData },
-        title: { text: 'Municipalities of the Netherlands' },
+        title: { text: 'Gemeenten van Nederland' },
         mapNavigation: { enabled: true },
-        legend: {
-          title: {text: 'Biggest Party'},
-          layout: 'vertical',
-          align: 'right',
-          verticalAlign: 'middle'
+        colorAxis: {
+          dataClasses: partyList.map(p => ({
+            from: partyIndex[p],
+            to: partyIndex[p],
+            color: partyColors[p],
+            name: p
+          }))
         },
         series: [
           {
-            name: 'Municipalities',
+            name: 'Gemeenten',
             mapData,
             joinBy: ['code', 'code'],
             allAreas: true,
             data: allData,
-            borderColor: '#333',
-            states: {
-              hover: { brightness: 0.1, borderColor: 'gray' },
-            },
+            borderColor: '#233',
+            states: { hover: { brightness: 0.1 } },
             dataLabels: { enabled: false },
             tooltip: {
               pointFormatter: function () {
                 return `<b>${this.name}</b><br>` +
-                  `Biggest party: ${this.biggestParty}<br>` +
-                  `Votes: ${this.value}`
+                  `Grootste partij: ${this.biggestParty}<br>` +
+                  `Stemmen: ${this.votes}`
               }
             }
           }
         ]
       })
+
     })
 
     return { chartContainer }
