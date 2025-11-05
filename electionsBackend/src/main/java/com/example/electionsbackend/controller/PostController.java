@@ -5,7 +5,9 @@ package com.example.electionsbackend.controller;
 import com.example.electionsbackend.dto.request.PostDto;
 import com.example.electionsbackend.repository.PostRepository;
 import com.example.electionsbackend.service.serviceImplementation.PostServiceImpl;
+import com.example.electionsbackend.service.serviceInterface.SessionServiceInterface;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.ui.Model;
 
@@ -19,13 +21,14 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 /**
-* Creates a REST controller under /api.
-* POST /api/createPost reads a PostDto, builds a Post, and saves it with PostRepository.
+ * Creates a REST controller under /api.
+ * POST /api/createPost reads a PostDto, builds a Post, and saves it with PostRepository.
  * GET /api/GetAllPost returns a list of all the posts.
  * GET /api/{postId} returns all the contents of the posts.
-* Returns the saved Post with HTTP 201 -> Created.
-* @author: Abrar & Michel Bos
-*/
+ * Returns the saved Post with HTTP 201 -> Created.
+ *
+ * @author: Abrar & Michel Bos
+ */
 @RestController
 @RequestMapping("/api")
 public class PostController {
@@ -39,17 +42,30 @@ public class PostController {
     @Autowired
     private IPostService iPostService;
 
-    public PostController(IPostService service) {
+    private final SessionServiceInterface sessionServiceInterface;
+
+    public PostController(IPostService service, SessionServiceInterface sessionServiceInterface) {
 //    this.service =service;
+        this.sessionServiceInterface = sessionServiceInterface;
     }
 
 
     @PostMapping("/createPost")
-    public ResponseEntity<Post> create(@RequestBody PostDto dto) {
+    public ResponseEntity<?> create(@RequestBody PostDto dto, @RequestHeader("Authorization") String token) {
+        // Remove "Bearer " from token
+        String jwtToken = token.replace("Bearer ", "");
+
+        // Get username from session using session service
+        String username = sessionServiceInterface.getUsernameFromSession(jwtToken);
+        if (username == null) {
+            return ResponseEntity.status(HttpStatusCode.valueOf(401))
+                    .body("User not authenticated");
+        }
+
         Post post = new Post();
         post.setTitle(dto.getTitle());
         post.setContent(dto.getContent());
-        post.setPublishedBy(dto.getPublishedBy());
+        post.setPublishedBy(username);
         Post saved = postRepository.save(post);
         return ResponseEntity.status(201).body(saved);
     }
@@ -59,15 +75,15 @@ public class PostController {
         return postServiceImpl.getAllPosts();
     }
 
-@GetMapping("/showPostPage/{postId}")
-public ResponseEntity<PostDto> showPostPage(@PathVariable String postId) {
-    PostDto post = iPostService.getPostById(Integer.parseInt(postId));
-    if (post != null) {
-        return ResponseEntity.ok(post);
-    } else {
-        return ResponseEntity.notFound().build();
+    @GetMapping("/showPostPage/{postId}")
+    public ResponseEntity<PostDto> showPostPage(@PathVariable String postId) {
+        PostDto post = iPostService.getPostById(Integer.parseInt(postId));
+        if (post != null) {
+            return ResponseEntity.ok(post);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
-}
 
 //@PostMapping("/save")
 //    public Post savePost(
