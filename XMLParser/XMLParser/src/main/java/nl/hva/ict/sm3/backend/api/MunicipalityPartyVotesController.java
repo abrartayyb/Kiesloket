@@ -17,16 +17,16 @@
 //    /**
 //     * Unified method to load election data
 //     */
-//
-//
-////    @GetMapping("{electionId}/structure")
-////    public National getNationalStructure(@PathVariable String electionId,
-////                                         @RequestParam(required = false) String folderName) {
-////        Election election = loadElection(electionId, folderName);
-////        if (election == null) {
-////            throw new IllegalStateException("Election data could not be loaded for electionId: " + electionId);
-////        }
-////        return election.getNational();
-////    }
+
+
+//    @GetMapping("{electionId}/structure")
+//    public National getNationalStructure(@PathVariable String electionId,
+//                                         @RequestParam(required = false) String folderName) {
+//        Election election = loadElection(electionId, folderName);
+//        if (election == null) {
+//            throw new IllegalStateException("Election data could not be loaded for electionId: " + electionId);
+//        }
+//        return election.getNational();
+//    }
 //}
-//
+
