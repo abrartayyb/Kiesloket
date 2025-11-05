@@ -36,43 +36,6 @@ public class ElectionController {
         return election.getNational();
     }
 
-    @GetMapping("{electionId}/pollingStationPartyResult")
-    public List<PollingStationPartyVotes> getPollingStationPartyResults(@PathVariable String electionId,
-                                                                    @RequestParam(required = false) String folderName) {
-        return loadElection(electionId, folderName).getPollingStationPartyVotes();
-    }
-
-    @GetMapping("{electionId}/pollingStationCandidateResult")
-    public List<PollingStationCandidateVotes> getPollingStationCandidateResults(@PathVariable String electionId,
-                                                                            @RequestParam(required = false) String folderName) {
-        return loadElection(electionId, folderName).getPollingStationCandidateVotes();
-    }
-
-    @GetMapping("{electionId}/municipalityPartyResult")
-    public List<MunicipalityPartyVotes> getMunicipalityPartyResults(@PathVariable String electionId,
-                                                                    @RequestParam(required = false) String folderName) {
-        return loadElection(electionId, folderName).getMunicipalityPartyVotes();
-    }
-
-    @GetMapping("{electionId}/municipalityCandidateResult")
-    public List<MunicipalityCandidateVotes> getMunicipalityCandidateResults(@PathVariable String electionId,
-                                                                            @RequestParam(required = false) String folderName) {
-        return loadElection(electionId, folderName).getMunicipalityCandidateVotes();
-    }
-
-
-    @GetMapping("{electionId}/partyResult")
-    public List<Result> getPartyVotes(@PathVariable String electionId,
-                                      @RequestParam(required = false) String folderName) {
-        return loadElection(electionId, folderName).getResult();
-    }
-
-    @GetMapping("{electionId}/party")
-    public List<Party> getParties(@PathVariable String electionId,
-                                  @RequestParam(required = false) String folderName) {
-        return loadElection(electionId, folderName).getParty();
-    }
-
     @GetMapping("/results")
     public List<Result> getResultsFromDb() {
         return electionService.getAllResults();
