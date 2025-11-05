@@ -21,13 +21,18 @@ public class APIConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOrigins("http://localhost:5173")
+                .allowedOrigins(frontendURL)
                 .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
-                .allowedHeaders(HttpHeaders.AUTHORIZATION,
-                        HttpHeaders.CONTENT_TYPE)
-                .exposedHeaders(HttpHeaders.AUTHORIZATION,
-                        HttpHeaders.CONTENT_TYPE)
-                .allowCredentials(true);
+                .allowedHeaders(
+                        HttpHeaders.AUTHORIZATION,
+                        HttpHeaders.CONTENT_TYPE
+                )
+                .exposedHeaders(
+                        HttpHeaders.AUTHORIZATION,
+                        HttpHeaders.CONTENT_TYPE
+                )
+                .allowCredentials(true)
+                .maxAge(3600); // Cache preflight requests for 1 hour
     }
 
     @Override
