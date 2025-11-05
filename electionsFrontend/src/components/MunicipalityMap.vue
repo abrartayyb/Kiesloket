@@ -8,6 +8,8 @@
 import { defineComponent, onMounted, ref } from 'vue'
 import * as Highcharts from 'highcharts'
 import MapModule from 'highcharts/modules/map'
+import { getMunicipalityMapDetails } from '@/service/municipalityMapService'
+
 
 // MapModule(Highcharts) // initialize map module
 Highcharts.setOptions({
@@ -30,28 +32,33 @@ export default defineComponent({
       const response = await fetch(new URL('../assets/townships.geojson', import.meta.url))
       const mapData = await response.json()
       mapData.features.forEach(f => f.id = f.properties.code)
+      const backendData: MunicipalityMap[] | null = await getMunicipalityMapDetails()
+      if (!backendData) return
 
-      // Dummy parties
-      const parties = ['Party A', 'Party B', 'Party C', 'Party D']
+// Define colors for parties
       const partyColors: Record<string, string> = {
-        'Party A': '#1f77b4',
-        'Party B': '#ff7f0e',
-        'Party C': '#2ca02c',
-        'Party D': '#d62728',
+        'VVD': '#1f77b4',
+        'CDA': '#ff7f0e',
+        'PvdA': '#2ca02c',
+        'D66': '#d62728',
+        // add more parties as needed
       }
 
-      // Generate dummy dataset
+// Map backend data to Highcharts format
       const allData = mapData.features.map(feature => {
-        const biggestParty = parties[Math.floor(Math.random() * parties.length)]
-        const votes = Math.floor(Math.random() * 50000) + 1000
+        const municipality = backendData.find(m => m.code === feature.properties.code)
+        const biggestParty = municipality?.biggestParty || 'Unknown'
+        const votes = municipality?.votes || 0
+
         return {
           code: feature.properties.code,
           name: feature.properties.name,
           biggestParty,
           value: votes,
-          color: partyColors[biggestParty]
+          color: partyColors[biggestParty] || '#ccc'
         }
       })
+
 
       Highcharts.mapChart(chartContainer.value, {
         chart: { map: mapData },
