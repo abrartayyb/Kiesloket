@@ -74,8 +74,7 @@ async function send() {
   flex-direction: column;
   gap: 1rem;
   margin-left: 220px;
-
-
+  margin-right: 220px;
 }
 
 label {

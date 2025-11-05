@@ -3,10 +3,14 @@ package nl.hva.ict.sm3.backend.service;
 import nl.hva.ict.sm3.backend.model.*;
 import nl.hva.ict.sm3.backend.repository.*;
 
+import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
+import nl.hva.ict.sm3.backend.repository.ElectionRepository;
+import nl.hva.ict.sm3.backend.repository.ResultRepository;
 import nl.hva.ict.sm3.backend.utils.PathUtils;
 import nl.hva.ict.sm3.backend.utils.xml.DutchElectionParser;
 import nl.hva.ict.sm3.backend.utils.xml.transformers.*;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.xml.sax.SAXException;
 
 import javax.xml.parsers.ParserConfigurationException;
@@ -30,8 +34,10 @@ public class DutchElectionService {
     private final PartyRepository partyRepository;
     private final PollingStationPartyVotesRepository pollingStationPartyVotesRepository;
     private final PollingStationCandidateVotesRepository pollingStationCandidateVotesRepository;
+    private final ElectionRepository electionRepository;
 
     public DutchElectionService(ResultRepository resultRepository, MunicipalityRepository municipalityRepository, ConstituencyVotesRepository constituencyVotesRepository, MunicipalityPartyVotesRepository municipalityPartyVotesRepository, MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository, NationalRepository nationalRepository, PartyRepository partyRepository, PollingStationPartyVotesRepository pollingStationPartyVotesRepository, PollingStationCandidateVotesRepository pollingStationCandidateVotesRepository) {
+    public DutchElectionService(ResultRepository resultRepository, ConstituencyVotesRepository constituencyVotesRepository, ElectionRepository electionRepository) {
         this.resultRepository = resultRepository;
         this.constituencyVotesRepository = constituencyVotesRepository;
         this.municipalityPartyVotesRepository = municipalityPartyVotesRepository;
@@ -40,8 +46,8 @@ public class DutchElectionService {
         this.partyRepository = partyRepository;
         this.pollingStationCandidateVotesRepository = pollingStationCandidateVotesRepository;
         this.pollingStationPartyVotesRepository = pollingStationPartyVotesRepository;
+        this.electionRepository = electionRepository;
     }
-
     public Election readResults(String electionId, String folderName) {
         System.out.println("Processing files...");
 
@@ -88,6 +94,10 @@ public class DutchElectionService {
     municipalityCandidateVotesRepository.saveAll(election.getMunicipalityCandidateVotes());
 pollingStationCandidateVotesRepository.saveAll(election.getPollingStationCandidateVotes());
 pollingStationPartyVotesRepository.saveAll(election.getPollingStationPartyVotes());
+            electionRepository.save(election);
+
+
+
 
 
 

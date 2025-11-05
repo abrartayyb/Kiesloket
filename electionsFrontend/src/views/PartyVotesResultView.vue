@@ -4,14 +4,26 @@ import type {partyVotesResultResponseDto} from "@/dto/response/partyVotesResultR
 import {getPartyVotesResult} from "@/service/partyVotesResultService.ts";
 
 const partyVotes= ref<partyVotesResultResponseDto[]>([])
+const data2021 = ref<partyVotesResultResponseDto[]>([])
+const data2023 = ref<partyVotesResultResponseDto[]>([])
 
 
 // get data from db
 // to fetch data
 // Registers a callback to be called after the component has been mounted.
+// when the component are on the page...get the data
 onMounted(async() => {
-    partyVotes.value = await getPartyVotesResult()
+    [data2021.value, data2023.value] = await Promise.all([
+      getPartyVotesResult("TK2021"),
+      getPartyVotesResult("TK2023"),
+    ])
+  console.log('2021:', data2021.value.length, 'items');
+  console.log('2023:', data2023.value.length, 'items');
+  console.log('2023 items:', data2023.value.length, data2023.value.slice(0,5));
+
 })
+
+// method so that the party's with the same name will be next to eachother
 
 </script>
 //ref:https://www.geeksforgeeks.org/javascript/v-for-directive-in-vue-js/
@@ -19,18 +31,25 @@ onMounted(async() => {
 // v-for used to loop over data (array or sum)
 <template>
   <div class="page">
-    <h2>Results 2023</h2>
-
-    <!-- empty state -->
-    <p v-if="!partyVotes?.length" class="empty">No data found…</p>
-
-    <!-- simple list -->
-    <ul v-else class="list">
-      <li v-for="item in partyVotes" :key="item.registeredName" class="row">
-        <span class="name">{{ item.registeredName }}</span>
-        <span class="votes">{{ item.votes }} votes</span>
-      </li>
-    </ul>
+    <section class="container">
+    <h2>Resultaten 2021 en 2023</h2>
+      <table>
+        <thead>
+        <tr>
+          <th>Partij</th>
+          <th>2021</th>
+          <th>2023</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr v-for="partij in data2021" :key="partij.registeredName">
+          <td>{{ partij.registeredName}}</td>
+          <td>{{partij.votes}}</td>
+          <td>{{data2023.find(p => p.registeredName === partij.registeredName)?.votes?? 0}}</td>
+        </tr>
+        </tbody>
+      </table>
+    </section>
   </div>
 </template>
 
@@ -39,49 +58,19 @@ onMounted(async() => {
 
   /* page container */
 .page{
-  max-width: 800px;
+  display: flex;
+  max-width: 1300px;
+  gap:10px;
   margin: 0 auto;
   padding: 16px;
 }
+
 
 /* spacing for title */
 h2 {
   margin: 0 0 12px;
 }
 
-/* muted text for empty state */
-  .empty{
-    color: #666;
-  }
 
-
-/* reset list */
-.list{
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-/* each row, name on the left, votes on the right */
-.row{
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 12px;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  margin-bottom: 8px;
-  background: #fff;
-}
-
-/* emphasize party name slightly */
-.name{
-  font-weight: 600;
-}
-
-/* numeric spacing for votes */
-.votes{
-  font-variant-numeric: tabular-nums;
-}
 </style>
 

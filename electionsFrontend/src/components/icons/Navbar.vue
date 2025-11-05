@@ -26,9 +26,7 @@ const handleLogout = async () => {
         <img src="@/assets/Kiesloket.logo.png" alt="logo" class="logo">
       </RouterLink>
 
-      <!--  the navbar and the searchbar  -->
       <div class="navbar">
-        <input class="search" type="text" placeholder="zoeken..">
         <!-- Only show if the user has an active session-->
         <div class="auth-links">
           <template v-if="isAuthenticated">
@@ -105,12 +103,6 @@ const handleLogout = async () => {
 .navbar-link {
   text-decoration: none;
   margin-top: 20px;
-}
-
-.search {
-  padding: .5rem .75rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
 }
 
 </style>

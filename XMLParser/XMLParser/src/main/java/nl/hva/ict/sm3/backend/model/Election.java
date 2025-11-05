@@ -5,7 +5,6 @@ import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
-
 /**
  * This will hold the information for one specific election.<br/>
  * <b>This class is by no means production ready! You need to alter it extensively!</b>
@@ -38,6 +37,14 @@ public class Election {
     private List<Party> party = new ArrayList<>();
 
 
+    public void addResult(Result r) {
+        r.setElection(this);
+        this.result.add(r);
+    }
+    public void addConstituencyVote(ConstituencyVotes cv) {
+        cv.setElection(this);
+        this.constituencyVotes.add(cv);
+    }
 
     public Election(String id) {
 
