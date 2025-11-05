@@ -7,21 +7,15 @@
 <script lang="ts">
 import { defineComponent, onMounted, ref } from 'vue'
 import * as Highcharts from 'highcharts'
-import  "highcharts/modules/map"
+import MapModule from 'highcharts/modules/map'
 
-// Initialize the map module
-// MapModule(Highcharts)/
-
-
-
+// MapModule(Highcharts) // initialize map module
 Highcharts.setOptions({
   lang: {
-    // Ensure valid number formatting
-    numericSymbols: null,  // optional: disables "k", "M", etc.
+    numericSymbols: null,
     decimalPoint: '.',
     thousandsSep: ',',
-    // Optional: force a specific locale for formatting numbers
-    // Highcharts will fall back to the browser locale if not provided
+    locale: 'nl-NL'
   }
 })
 
@@ -32,54 +26,67 @@ export default defineComponent({
     onMounted(async () => {
       if (!chartContainer.value) return
 
-      // fetch the GeoJSON dynamically
+      // fetch GeoJSON
       const response = await fetch(new URL('../assets/townships.geojson', import.meta.url))
       const mapData = await response.json()
       mapData.features.forEach(f => f.id = f.properties.code)
-      const allData = mapData.features.map(feature => ({
-        code: feature.properties.code,        // must match your joinBy key
-        value: Math.floor(Math.random() * 100) // or real data for each municipality
-      }))
+
+      // Dummy parties
+      const parties = ['Party A', 'Party B', 'Party C', 'Party D']
+      const partyColors: Record<string, string> = {
+        'Party A': '#1f77b4',
+        'Party B': '#ff7f0e',
+        'Party C': '#2ca02c',
+        'Party D': '#d62728',
+      }
+
+      // Generate dummy dataset
+      const allData = mapData.features.map(feature => {
+        const biggestParty = parties[Math.floor(Math.random() * parties.length)]
+        const votes = Math.floor(Math.random() * 50000) + 1000
+        return {
+          code: feature.properties.code,
+          name: feature.properties.name,
+          biggestParty,
+          value: votes,
+          color: partyColors[biggestParty]
+        }
+      })
 
       Highcharts.mapChart(chartContainer.value, {
         chart: { map: mapData },
         title: { text: 'Municipalities of the Netherlands' },
         mapNavigation: { enabled: true },
-        // colorAxis: { min: 0 },
+        legend: {
+          title: {text: 'Biggest Party'},
+          layout: 'vertical',
+          align: 'right',
+          verticalAlign: 'middle'
+        },
         series: [
           {
             name: 'Municipalities',
             mapData,
-
-            // joinBy: 'id',
-            // allAreas: true,
-            // data: [
-            //   { code: '0106', value: '1' }  // your “Assen” feature code
-            // ],
             joinBy: ['code', 'code'],
             allAreas: true,
             data: allData,
             borderColor: '#333',
-            color: '#e0e0e0',
             states: {
-              hover: {
-                color: '#a4edba',
-                borderColor: 'gray',
-                brightness: 0.1,
-              },
+              hover: { brightness: 0.1, borderColor: 'gray' },
             },
-            dataLabels: {
-              enabled: false,
-              format: '{point.properties.name}',
-},
-              tooltip: {
-                pointFormat: '{point.properties.name}: test'
+            dataLabels: { enabled: false },
+            tooltip: {
+              pointFormatter: function () {
+                return `<b>${this.name}</b><br>` +
+                  `Biggest party: ${this.biggestParty}<br>` +
+                  `Votes: ${this.value}`
               }
+            }
           }
         ]
       })
     })
-  // console.log(module:"../highcharts")
+
     return { chartContainer }
   }
 })
