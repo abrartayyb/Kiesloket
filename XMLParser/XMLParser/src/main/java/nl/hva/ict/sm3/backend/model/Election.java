@@ -37,14 +37,6 @@ public class Election {
     private List<Party> party = new ArrayList<>();
 
 
-    public void addResult(Result r) {
-        r.setElection(this);
-        this.result.add(r);
-    }
-    public void addConstituencyVote(ConstituencyVotes cv) {
-        cv.setElection(this);
-        this.constituencyVotes.add(cv);
-    }
 
     public Election(String id) {
 

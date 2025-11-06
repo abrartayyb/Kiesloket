@@ -34,10 +34,8 @@ public class DutchElectionService {
     private final PartyRepository partyRepository;
     private final PollingStationPartyVotesRepository pollingStationPartyVotesRepository;
     private final PollingStationCandidateVotesRepository pollingStationCandidateVotesRepository;
-    private final ElectionRepository electionRepository;
 
     public DutchElectionService(ResultRepository resultRepository, MunicipalityRepository municipalityRepository, ConstituencyVotesRepository constituencyVotesRepository, MunicipalityPartyVotesRepository municipalityPartyVotesRepository, MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository, NationalRepository nationalRepository, PartyRepository partyRepository, PollingStationPartyVotesRepository pollingStationPartyVotesRepository, PollingStationCandidateVotesRepository pollingStationCandidateVotesRepository) {
-    public DutchElectionService(ResultRepository resultRepository, ConstituencyVotesRepository constituencyVotesRepository, ElectionRepository electionRepository) {
         this.resultRepository = resultRepository;
         this.constituencyVotesRepository = constituencyVotesRepository;
         this.municipalityPartyVotesRepository = municipalityPartyVotesRepository;
@@ -46,8 +44,8 @@ public class DutchElectionService {
         this.partyRepository = partyRepository;
         this.pollingStationCandidateVotesRepository = pollingStationCandidateVotesRepository;
         this.pollingStationPartyVotesRepository = pollingStationPartyVotesRepository;
-        this.electionRepository = electionRepository;
     }
+
     public Election readResults(String electionId, String folderName) {
         System.out.println("Processing files...");
 
@@ -94,10 +92,6 @@ public class DutchElectionService {
     municipalityCandidateVotesRepository.saveAll(election.getMunicipalityCandidateVotes());
 pollingStationCandidateVotesRepository.saveAll(election.getPollingStationCandidateVotes());
 pollingStationPartyVotesRepository.saveAll(election.getPollingStationPartyVotes());
-            electionRepository.save(election);
-
-
-
 
 
 
