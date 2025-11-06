@@ -37,7 +37,8 @@ public class DutchConstituencyVotesTransformer implements VotesTransformer, TagA
             System.out.println("Constituency data: " + electionData);
             // Convert vote count to number.
             long votes = Long.parseLong(votesStr);
-            ConstituencyVotes constituencyVotes = new ConstituencyVotes(registeredName, votes);
+            String contestName = electionData.get(CONTEST_NAME);
+            ConstituencyVotes constituencyVotes = new ConstituencyVotes(registeredName, votes, contestName);
             constituencyVotes.setElection(election); // back reference
             System.out.println("Constituency votes: " + election);
             election.addConstituencyVote(constituencyVotes);
@@ -45,7 +46,7 @@ public class DutchConstituencyVotesTransformer implements VotesTransformer, TagA
             //votes should never be negative.
             if (votes < 0) {
 
-                log.error("there are no votes", votes);
+                log.error(votes);
             }
 
 

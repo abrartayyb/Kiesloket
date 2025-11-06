@@ -17,6 +17,7 @@ import {authenticatedFetch} from "@/service/sessionService.ts";
 const product = ref<PostResponseDto | null>(null)
 const title = ref('')
 const content = ref('')
+const success = ref<boolean | null>(null)
 ref('');
 
 async function send() {
@@ -28,9 +29,16 @@ async function send() {
     body: JSON.stringify(payload)
   }
 
-  const res = await authenticatedFetch("http://localhost:8080/api/createPost", requestOptions)
-  if (res.ok) {
-    product.value = await res.json()
+  try {
+    const res = await authenticatedFetch("http://localhost:8080/api/createPost", requestOptions)
+    if (res.ok) {
+      product.value = await res.json()
+      success.value = true
+    } else {
+      success.value = false
+    }
+  } catch {
+    success.value = false
   }
 }
 
@@ -55,21 +63,17 @@ async function send() {
 
     <button @click="send">Verstuur</button>
 
-    <p v-if="product"> opgeslagen ID: {{ product.idPost }}</p>
+    <p v-if="success === true" class="success">Post opgeslagen!</p>
+    <p v-else-if="success === false" class="error">Post niet opgeslagen.</p>
 
-    <div v-if="product">
-      <h3>{{ product.title }}</h3>
-      <p>{{ product.content }}</p>
-    </div>
   </div>
 </template>
 
 
 <style scoped>
-
 .form-container {
   background: dodgerblue;
-  padding: 9rem;
+  padding: 6rem;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -81,17 +85,27 @@ async function send() {
 label {
   color: black;
   font-size: 1.4rem;
-
 }
 
 input {
-  width: 400px;
-  font-family: Arial;
-
+  width: 100%;
+  max-width: 900px;
+  padding: 0.6rem;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
 }
 
 textarea {
-  font-family: Arial;
+  width: 100%;
+  max-width: 900px;
+  height: 120px;
+  font-family: Arial, sans-serif;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  padding: 0.6rem;
+  font-size: 1rem;
 }
 
 button {
@@ -102,6 +116,8 @@ button {
   border-radius: 8px;
   cursor: pointer;
   font-weight: bold;
+  width: 200px;
+  align-self: center;
 }
 
 button:hover {
@@ -112,3 +128,4 @@ button:hover {
   padding-left: 220px;
 }
 </style>
+

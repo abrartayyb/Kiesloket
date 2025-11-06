@@ -63,7 +63,9 @@ const handleLogout = async () => {
 .logo {
   height: 44px;
   display: block;
-  margin-right: 80px
+  margin-right: 80px;
+  padding-top: 10px;
+
 }
 
 .navbar {

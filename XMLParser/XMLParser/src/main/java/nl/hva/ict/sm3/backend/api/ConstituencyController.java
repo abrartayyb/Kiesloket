@@ -43,7 +43,8 @@ public class ConstituencyController {
                ConstituencyRecord constituencyRecord = new ConstituencyRecord(
                entity.getId(),
                entity.getRegisteredName(),
-               entity.getVotes()
+               entity.getVotes(),
+                       entity.getContestName()
                );
                // add record to the list
            list.add(constituencyRecord);

@@ -13,15 +13,19 @@ const data2023 = ref<partyVotesResultResponseDto[]>([])
 // Registers a callback to be called after the component has been mounted.
 // when the component are on the page...get the data
 onMounted(async() => {
-    [data2021.value, data2023.value] = await Promise.all([
-      getPartyVotesResult("TK2021"),
-      getPartyVotesResult("TK2023"),
-    ])
+  [data2021.value, data2023.value] = await Promise.all([
+    getPartyVotesResult("TK2021"),
+    getPartyVotesResult("TK2023"),
+  ])
   console.log('2021:', data2021.value.length, 'items');
   console.log('2023:', data2023.value.length, 'items');
   console.log('2023 items:', data2023.value.length, data2023.value.slice(0,5));
+  console.log(data2023.value.map(p => p.contestName))
+
 
 })
+
+
 
 // method so that the party's with the same name will be next to eachother
 
@@ -32,20 +36,22 @@ onMounted(async() => {
 <template>
   <div class="page">
     <section class="container">
-    <h2>Resultaten 2021 en 2023</h2>
+      <h2>Resultaten 2021 en 2023</h2>
       <table>
         <thead>
         <tr>
           <th>Partij</th>
           <th>2021</th>
           <th>2023</th>
+          <th>Kieskring</th>
         </tr>
         </thead>
         <tbody>
-        <tr v-for="partij in data2021" :key="partij.registeredName">
+        <tr v-for="partij in data2021" :key="partij.id">
           <td>{{ partij.registeredName}}</td>
           <td>{{partij.votes}}</td>
           <td>{{data2023.find(p => p.registeredName === partij.registeredName)?.votes?? 0}}</td>
+          <td>{{partij.contestName}}</td>
         </tr>
         </tbody>
       </table>
@@ -55,22 +61,38 @@ onMounted(async() => {
 
 
 <style scoped>
-
-  /* page container */
-.page{
+.page {
   display: flex;
-  max-width: 1300px;
-  gap:10px;
-  margin: 0 auto;
-  padding: 16px;
+  justify-content: center;
+  padding: 20px;
 }
 
-
-/* spacing for title */
-h2 {
-  margin: 0 0 12px;
+.container {
+  width: 90%;
+  max-width: 900px;
 }
 
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
 
+th, td {
+  border: 1px solid #eee;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+th {
+  background: #f3f6ff;
+  font-weight: 700;
+}
+
+td {
+  font-weight: 500;
+}
 </style>
 
