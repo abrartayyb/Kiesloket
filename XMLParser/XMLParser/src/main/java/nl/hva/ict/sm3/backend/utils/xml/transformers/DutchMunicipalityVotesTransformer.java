@@ -49,12 +49,10 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
         Municipality municipalityObj = election.getMunicipality().stream()
                 .filter(m -> m.getRegionNumber() == unitId)
                 .findFirst()
-                .orElseGet(() -> {
-                    Municipality newM = new Municipality();
-                    newM.setRegionNumber(unitId);
-                    election.getMunicipality().add(newM);
-                    return newM;
-                });
+                .orElseThrow(() -> new RuntimeException(
+                        "Municipality with regionNumber " + unitId + " not found in election " + election.getId()
+                ));
+
 
         if (aggregated) {
             Optional<MunicipalityPartyVotes> existingEntry = election.getMunicipalityPartyVotes().stream()
@@ -67,6 +65,7 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
             } else {
                 MunicipalityPartyVotes newEntry = new MunicipalityPartyVotes(partyObj, municipalityObj, votes);
                 election.getMunicipalityPartyVotes().add(newEntry);
+                election.addMunicipalityPartyVotes(newEntry);
             }
 
         } else {
@@ -74,6 +73,7 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
 
             PollingStationPartyVotes votesEntry = new PollingStationPartyVotes(partyObj, municipalityObj, votes, pollingStation);
             election.getPollingStationPartyVotes().add(votesEntry);
+
         }
 }
 
@@ -102,12 +102,10 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
             Municipality municipalityObj = election.getMunicipality().stream()
                     .filter(m -> m.getRegionNumber() == unitId)
                     .findFirst()
-                    .orElseGet(() -> {
-                        Municipality newM = new Municipality();
-                        newM.setRegionNumber(unitId);
-                        election.getMunicipality().add(newM);
-                        return newM;
-                    });
+                    .orElseThrow(() -> new RuntimeException(
+                            "Municipality with regionNumber " + unitId + " not found in election " + election.getId()
+                    ));
+
 
             String candidate = electionData.get(CANDIDATE_IDENTIFIER_ID);
 
@@ -115,6 +113,7 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
 
             PollingStationCandidateVotes votesEntry = new PollingStationCandidateVotes(votes, municipalityObj, candidate, pollingStation);
             election.getPollingStationCandidateVotes().add(votesEntry);
+
 
         }
     }

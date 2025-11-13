@@ -26,12 +26,12 @@ public class DutchDefinitionTransformer implements DefinitionTransformer, TagAnd
 
     @Override
     public void registerRegion(Map<String, String> electionData) {
+
         String category = electionData.get("Region-" + TagAndAttributeNames.REGION_CATEGORY);
         String name = electionData.get(REGION_NAME);
         String regionNumberStr = electionData.get("Region-" + TagAndAttributeNames.REGION_NUMBER);
         String superiorRegionNumberStr = electionData.get("Region-" + TagAndAttributeNames.SUPERIOR_REGION_NUMBER);
 
-        // Handle state, constituency, and municipality as before
         switch (category) {
             case "STAAT" -> {
                 if (election.getNational() == null) {
@@ -40,7 +40,13 @@ public class DutchDefinitionTransformer implements DefinitionTransformer, TagAnd
             }
 
             case "KIESKRING" -> {
+                if (regionNumberStr == null || name == null) {
+                    System.err.println("Skipping invalid KIESKRING: missing name or region number -> " + electionData);
+                    return;
+                }
+
                 long kieskringNumber = Long.parseLong(regionNumberStr);
+
                 National national = election.getNational();
                 if (national == null) {
                     national = new National("Nederland");
@@ -51,13 +57,17 @@ public class DutchDefinitionTransformer implements DefinitionTransformer, TagAnd
                         .anyMatch(c -> c.getRegionNumber() == kieskringNumber);
                 if (!exists) {
                     Constituency constituency = new Constituency(name, kieskringNumber);
+                    constituency.setElection(election);
                     national.addConstituency(constituency);
+                    election.addConstituency(constituency);
                 }
             }
+
 
             case "GEMEENTE" -> {
                 long municipalityNumber = Long.parseLong(regionNumberStr);
                 long parentNumber = Long.parseLong(superiorRegionNumberStr);
+
 
                 National national = election.getNational();
                 if (national == null) {
@@ -73,9 +83,12 @@ public class DutchDefinitionTransformer implements DefinitionTransformer, TagAnd
                         .anyMatch(m -> m.getName().equals(name));
                 if (!exists) {
                     Municipality municipality = new Municipality(name, parent, municipalityNumber);
+                    municipality.setElection(election);
                     parent.addMunicipality(municipality);
+                    election.addMunicipality(municipality);
                 }
             }
+
         }
     }
 
@@ -83,10 +96,21 @@ public class DutchDefinitionTransformer implements DefinitionTransformer, TagAnd
     @Override
     public void registerParty(Map<String, String> electionData) {
         String appellation = electionData.get(TagAndAttributeNames.REGISTERED_APPELLATION);
-        Party party = new Party(appellation);
-        election.getParty().add(party);
 
-        System.out.println("Party: " + electionData);
+        boolean exists = election.getParty().stream()
+                .anyMatch(p -> p.getName().equals(appellation));
+
+        if (!exists) {
+            Party party = new Party(appellation);
+            election.addParty(party);  // ✅ Use addParty() to set both sides
+        } else {
+            System.out.println("Party " + appellation + " already exists in election " + election.getId());
+        }
     }
-}
+
+
+    }
+
+
+
 

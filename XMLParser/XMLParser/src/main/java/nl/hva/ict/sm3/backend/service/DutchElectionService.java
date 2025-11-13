@@ -38,7 +38,7 @@ public class DutchElectionService {
     private final ConstituencyRepository constituencyRepository;
     private final MunicipalityRepository municipalityRepository;
 
-    public DutchElectionService(ResultRepository resultRepository,MunicipalityRepository municipalityRepository,ConstituencyRepository constituencyRepository, ElectionRepository electionRepository, ConstituencyVotesRepository constituencyVotesRepository, MunicipalityPartyVotesRepository municipalityPartyVotesRepository, MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository, NationalRepository nationalRepository, PartyRepository partyRepository, PollingStationPartyVotesRepository pollingStationPartyVotesRepository, PollingStationCandidateVotesRepository pollingStationCandidateVotesRepository) {
+    public DutchElectionService(ResultRepository resultRepository, MunicipalityRepository municipalityRepository, ConstituencyRepository constituencyRepository, ElectionRepository electionRepository, ConstituencyVotesRepository constituencyVotesRepository, MunicipalityPartyVotesRepository municipalityPartyVotesRepository, MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository, NationalRepository nationalRepository, PartyRepository partyRepository, PollingStationPartyVotesRepository pollingStationPartyVotesRepository, PollingStationCandidateVotesRepository pollingStationCandidateVotesRepository) {
         this.resultRepository = resultRepository;
         this.constituencyVotesRepository = constituencyVotesRepository;
         this.municipalityPartyVotesRepository = municipalityPartyVotesRepository;
@@ -51,6 +51,7 @@ public class DutchElectionService {
         this.constituencyRepository = constituencyRepository;
         this.municipalityRepository = municipalityRepository;
     }
+    @Transactional
     public Election readResults(String electionId, String folderName) {
         System.out.println("Processing files...");
 
@@ -92,25 +93,22 @@ public class DutchElectionService {
 
 //            partyRepository.saveAll(election.getParty());
 
-            resultRepository.saveAll(election.getResult());
+//            resultRepository.saveAll(election.getResult());
 
 
             // only skip the fields that are empty
 
-            constituencyVotesRepository.saveAll(election.getConstituencyVotes());
-            municipalityPartyVotesRepository.saveAll(election.getMunicipalityPartyVotes());
-    municipalityCandidateVotesRepository.saveAll(election.getMunicipalityCandidateVotes());
-pollingStationCandidateVotesRepository.saveAll(election.getPollingStationCandidateVotes());
-pollingStationPartyVotesRepository.saveAll(election.getPollingStationPartyVotes());
+//            constituencyVotesRepository.saveAll(election.getConstituencyVotes());
+//            municipalityPartyVotesRepository.saveAll(election.getMunicipalityPartyVotes());
+//            municipalityCandidateVotesRepository.saveAll(election.getMunicipalityCandidateVotes());
+//            pollingStationCandidateVotesRepository.saveAll(election.getPollingStationCandidateVotes());
+//            pollingStationPartyVotesRepository.saveAll(election.getPollingStationPartyVotes());
 //            electionRepository.save(election);
 
 
-
-
-
-
             return election;
-        } catch (IOException | XMLStreamException | NullPointerException | ParserConfigurationException | SAXException e) {
+        } catch (IOException | XMLStreamException | NullPointerException | ParserConfigurationException |
+                 SAXException e) {
             // FIXME You should do here some proper error handling! The code below is NOT how you handle errors properly!
             System.err.println("Failed to process the election results!");
             e.printStackTrace();
@@ -118,11 +116,15 @@ pollingStationPartyVotesRepository.saveAll(election.getPollingStationPartyVotes(
         }
 
     }
+
     // get everything from the database.
     public List<Result> getAllResults() {
         return resultRepository.findAll();
     }
-    public List<ConstituencyVotes> getAllConstituencies() {return constituencyVotesRepository.findAll();}
+
+    public List<ConstituencyVotes> getAllConstituencies() {
+        return constituencyVotesRepository.findAll();
+    }
 
 
 }
