@@ -1,5 +1,6 @@
 package nl.hva.ict.sm3.backend.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import java.util.ArrayList;
@@ -17,6 +18,7 @@ public class National {
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "election_id")
+    @JsonBackReference
     private Election election;
 
 
