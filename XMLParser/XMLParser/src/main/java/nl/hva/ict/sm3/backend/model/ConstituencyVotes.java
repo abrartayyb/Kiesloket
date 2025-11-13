@@ -10,16 +10,17 @@ public class ConstituencyVotes {
     private long id;
     private String registeredName;
     private long votes;
-
+    private String contestName;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "election_id")
     private Election election;
 
-    public ConstituencyVotes( String registeredName, long votes) {
+    public ConstituencyVotes( String registeredName, long votes, String contestName) {
         this.registeredName = registeredName;
         this.votes = votes;
-        
+        this.contestName = contestName;
+
     }
 
     public ConstituencyVotes() {
@@ -39,6 +40,9 @@ public class ConstituencyVotes {
         return votes;
     }
 
+    public String getContestName() { return contestName;}
+
+    public void setContestName(String contestName) {this.contestName = contestName;}
 
     public void setRegisteredName(String registeredName) {
         this.registeredName = registeredName;
