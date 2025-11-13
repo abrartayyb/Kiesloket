@@ -7,10 +7,8 @@ import org.springframework.stereotype.Service;
 
 import com.example.electionsbackend.dto.request.SignUpRequestDto;
 import com.example.electionsbackend.dto.response.SignUpResponseDto;
-import com.example.electionsbackend.model.Password;
 import com.example.electionsbackend.model.User;
 import com.example.electionsbackend.model.UserType;
-import com.example.electionsbackend.repository.PasswordRepository;
 import com.example.electionsbackend.repository.UserRepository;
 import com.example.electionsbackend.service.serviceInterface.SignUpServiceInterface;
 
@@ -25,11 +23,9 @@ import com.example.electionsbackend.service.serviceInterface.SignUpServiceInterf
 public class SignUpServiceImplementation implements SignUpServiceInterface {
 
     private final UserRepository userRepository;
-    private final PasswordRepository passwordRepository;
 
-    public SignUpServiceImplementation(UserRepository userRepository, PasswordRepository passwordRepository) {
+    public SignUpServiceImplementation(UserRepository userRepository) {
         this.userRepository = userRepository;
-        this.passwordRepository = passwordRepository;
     }
 
     /**
@@ -75,7 +71,7 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
 
         // Check email requirements
         if (!checkEmailRegex(signUpRequestDto.getEmail())) {
-            signUpResponseDto.setReturnMessage("Please ensure email follows the correct format.");
+            signUpResponseDto.setReturnMessage("Please ensure email follows the correct format. It should contain ...");
             signUpResponseDto.setSuccess(false);
             return false;
         }
@@ -122,38 +118,17 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
             user.setUserName(signUpRequestDto.getUsername());
             user.setUserType(assignUserType());
             user.setDateOfBirth(signUpRequestDto.getDateOfBirth());
+            user.setPassword(hashPassword(signUpRequestDto.getPlainTextPassword()));
+            user.setPasswordExpiresAt(generateExpiryDate());
 
             // Save user
             User savedUser = userRepository.save(user);
 
-            // Create password for the user
-            // If password creation fails, the created user should be deleted
-            return createPassword(savedUser, signUpRequestDto.getPlainTextPassword(), signUpResponseDto);
+            return true;
 
         } catch (Exception e) {
             signUpResponseDto.setReturnMessage("Something went wrong during user creation. Please try again.");
             signUpResponseDto.setSuccess(false);
-            return false;
-        }
-    }
-
-    private boolean createPassword(User user, String plainTextPassword, SignUpResponseDto signUpResponseDto) {
-        try {
-            // Create and populate password
-            Password password = new Password();
-            password.setUserEmail(user.getEmail());
-            password.setUserName(user.getUserName());
-            password.setPassword(hashPassword(plainTextPassword));
-            password.setExpiresAt(generateExpiryDate());
-
-            // Save password
-            passwordRepository.save(password);
-            return true;
-
-        } catch (Exception e) {
-            signUpResponseDto.setReturnMessage("Something went wrong during password creation. Please try again.");
-            signUpResponseDto.setSuccess(false);
-            userRepository.delete(user);
             return false;
         }
     }
@@ -200,6 +175,7 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
     /**
      * Check if password is up to required standards
      * -- if double input for password/password check, check if passwords match
+     * Returns the password requirements if the password is not up to standard.
      */
     private boolean checkPassword(SignUpRequestDto signUpRequestDto, SignUpResponseDto signUpResponseDto) {
         String plainTextPassword = signUpRequestDto.getPlainTextPassword();

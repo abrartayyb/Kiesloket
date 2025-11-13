@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import com.example.electionsbackend.dto.request.NewCommentDto;
 import com.example.electionsbackend.dto.response.ExistingCommentDto;
 import com.example.electionsbackend.model.Comment;
+import com.example.electionsbackend.model.User;
 import com.example.electionsbackend.model.dataModel.PaginationRequest;
 import com.example.electionsbackend.model.dataModel.PagingResult;
 import com.example.electionsbackend.repository.CommentRepository;
@@ -35,12 +36,14 @@ public class CommentServiceImplementation implements CommentServiceInterface {
      */
     @Override
     public boolean createComment(Integer postId, NewCommentDto newCommentDto) {
+        User user = new User();
         if (meetsRequirements(postId, newCommentDto)) {
             try {
                 Comment comment = new Comment();
                 comment.setPostId(postId);
                 comment.setCommentContent(newCommentDto.getCommentContent());
-                comment.setUser(newCommentDto.getUsername());
+                user.setUserName(newCommentDto.getUsername());
+                comment.setUser(user);
                 commentRepository.save(comment);
                 return true;
             } catch (Exception E) {

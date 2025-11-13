@@ -9,29 +9,37 @@ import java.sql.Date;
 public class User {
 
     @Id
-    @Column(name = "username", nullable = false, unique = true, length = 45)
+    @Column(nullable = false, unique = true, length = 45)
     private String userName;
 
-    @Column(name = "email", nullable = false, unique = true, length = 45)
+    @Column(nullable = false, unique = true, length = 45)
     private String email;
 
-    @Column(name = "date_of_birth", nullable = false)
+    @Column(nullable = false)
     private Date dateOfBirth;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "user_type", nullable = false)
+    @Column(nullable = false)
     private UserType userType;
+
+    @Column(nullable = false, unique = false)
+    private String password;
+
+    @Column(nullable = false)
+    private Date passwordExpiresAt;
 
     // Empty constructor required by Spring Boot
     public User() {
     }
 
     // Getters and setters for the User entity
-    public User(String email, String userName, Date dateOfBirth, UserType userType) {
+    public User(String email, String userName, Date dateOfBirth, UserType userType, String password, Date passwordExpiresAt) {
         this.email = email;
         this.userName = userName;
         this.dateOfBirth = dateOfBirth;
         this.userType = userType;
+        this.password = password;
+        this.passwordExpiresAt = passwordExpiresAt;
     }
 
     public String getEmail() {
@@ -64,5 +72,21 @@ public class User {
 
     public void setUserType(UserType userType) {
         this.userType = userType;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public Date getPasswordExpiresAt() {
+        return passwordExpiresAt;
+    }
+
+    public void setPasswordExpiresAt(Date passwordExpiresAt) {
+        this.passwordExpiresAt = passwordExpiresAt;
     }
 }

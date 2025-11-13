@@ -1,5 +1,7 @@
 package com.example.electionsbackend.dto.request;
 
+import com.example.electionsbackend.model.User;
+
 public class NewCommentDto {
     private String commentContent;
     private String username;
@@ -23,5 +25,9 @@ public class NewCommentDto {
 
     public void setUsername(String username) {
         this.username = username;
+    }
+
+    public void setCommentContent(String commentContent) {
+        this.commentContent = commentContent;
     }
 }

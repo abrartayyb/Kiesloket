@@ -3,8 +3,6 @@ package com.example.electionsbackend.model;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
-import java.sql.Date;
-import java.sql.Time;
 import java.sql.Timestamp;
 
 @Entity
@@ -12,41 +10,45 @@ import java.sql.Timestamp;
 public class Comment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "commentId")
+    @Column
     private Integer commentId;
-    // FIX
-//    @ManyToOne
-//    @JoinColumn(referencedColumnName = "idPost")
-    @Column(name = "postId")
-    private Integer postId;
-    @Column(name = "user")
-    private String user;
-    @Column(name = "commentContent", length = 300)
+
+    // Use entity references for relationships and specify the join column and referenced column name
+    @ManyToOne
+    @JoinColumn(name = "post_id", referencedColumnName = "idPost")
+    private Post post;
+
+    @ManyToOne
+    @JoinColumn(name = "username", referencedColumnName = "username")
+    private User user;
+
+    @Column(length = 300)
     private String commentContent;
+
     @CreationTimestamp
-    @Column(name = "publishingDate")
+    @Column
     private Timestamp publishingDate;
 
     public Comment() {
     }
 
-    public Comment(Integer commentId, Integer postId, String user, String commentContent, Timestamp publishingDate) {
+    public Comment(Integer commentId, Post post, User user, String commentContent, Timestamp publishingDate) {
         this.commentId = commentId;
-        this.postId = postId;
+        this.post = post;
         this.user = user;
         this.commentContent = commentContent;
         this.publishingDate = publishingDate;
     }
 
-    public void setPostId(int postId) {
-        this.postId = postId;
+    public void setPost(Post post) {
+        this.post = post;
     }
 
     public void setCommentContent(String commentContent) {
         this.commentContent = commentContent;
     }
 
-    public void setUser(String user) {
+    public void setUser(User user) {
         this.user = user;
     }
 
@@ -62,11 +64,14 @@ public class Comment {
         return commentContent;
     }
 
-    public Integer getPostId() {
-        return postId;
+    public Post getPost() {
+        return post;
     }
 
     public String getUser() {
-        return user;
+        return user.getUserName();
+    }
+
+    public void setPostId(Integer postId) {
     }
 }
