@@ -1,5 +1,6 @@
 package nl.hva.ict.sm3.backend.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -33,9 +34,10 @@ public class Election {
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Constituency> constituency = new ArrayList<>();
 
-    @ManyToOne(cascade = CascadeType.PERSIST)
-    @JoinColumn(name = "national_id")
+    @OneToOne(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
     private National national;
+
 
 
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -127,4 +129,13 @@ public class Election {
 
     }
 
+    public void addPollingStationPartyVotes(PollingStationPartyVotes pvpv){
+        pvpv.setElection(this);
+        this.PollingStationPartyVotes.add(pvpv);
+    }
+
+    public void addPollingStationCandidateVotes(PollingStationCandidateVotes pvcv){
+        pvcv.setElection(this);
+        this.PollingStationCandidateVotes.add(pvcv);
+    }
     }

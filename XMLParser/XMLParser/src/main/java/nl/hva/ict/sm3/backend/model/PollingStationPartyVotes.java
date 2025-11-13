@@ -71,5 +71,8 @@ public class PollingStationPartyVotes {
     public void setVotes(long votes) {
         this.votes = votes;
     }
+
+    public Election getElection() { return election; }
+    public void setElection(Election election) { this.election = election; }
 }
 

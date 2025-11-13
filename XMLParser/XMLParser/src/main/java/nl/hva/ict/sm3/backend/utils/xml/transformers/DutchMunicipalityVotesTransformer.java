@@ -64,7 +64,6 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
                 entry.setVotes(entry.getVotes() + votes);
             } else {
                 MunicipalityPartyVotes newEntry = new MunicipalityPartyVotes(partyObj, municipalityObj, votes);
-                election.getMunicipalityPartyVotes().add(newEntry);
                 election.addMunicipalityPartyVotes(newEntry);
             }
 
@@ -72,7 +71,7 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
             String pollingStation = electionData.get(TagAndAttributeNames.REPORTING_UNIT_IDENTIFIER + "-Id");
 
             PollingStationPartyVotes votesEntry = new PollingStationPartyVotes(partyObj, municipalityObj, votes, pollingStation);
-            election.getPollingStationPartyVotes().add(votesEntry);
+            election.addPollingStationPartyVotes(votesEntry);
 
         }
 }
@@ -109,11 +108,11 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
 
             String candidate = electionData.get(CANDIDATE_IDENTIFIER_ID);
 
+
             String pollingStation = electionData.get(TagAndAttributeNames.REPORTING_UNIT_IDENTIFIER + "-Id");
 
             PollingStationCandidateVotes votesEntry = new PollingStationCandidateVotes(votes, municipalityObj, candidate, pollingStation);
-            election.getPollingStationCandidateVotes().add(votesEntry);
-
+            election.addPollingStationCandidateVotes(votesEntry);
 
         }
     }

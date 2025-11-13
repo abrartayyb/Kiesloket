@@ -31,13 +31,16 @@ public class DutchDefinitionTransformer implements DefinitionTransformer, TagAnd
         String name = electionData.get(REGION_NAME);
         String regionNumberStr = electionData.get("Region-" + TagAndAttributeNames.REGION_NUMBER);
         String superiorRegionNumberStr = electionData.get("Region-" + TagAndAttributeNames.SUPERIOR_REGION_NUMBER);
-
         switch (category) {
             case "STAAT" -> {
                 if (election.getNational() == null) {
-                    election.setNational(new National(name));
+                    National national = new National(name);
+                    national.setElection(election);
+                    election.setNational(national);
                 }
             }
+
+
 
             case "KIESKRING" -> {
                 if (regionNumberStr == null || name == null) {
@@ -51,6 +54,7 @@ public class DutchDefinitionTransformer implements DefinitionTransformer, TagAnd
                 if (national == null) {
                     national = new National("Nederland");
                     election.setNational(national);
+//                    election.addNational(national);
                 }
 
                 boolean exists = national.getConstituencies().stream()

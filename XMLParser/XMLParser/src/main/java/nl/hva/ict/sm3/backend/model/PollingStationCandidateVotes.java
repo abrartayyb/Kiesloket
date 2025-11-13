@@ -69,6 +69,9 @@ public class PollingStationCandidateVotes {
         this.votes = votes;
     }
 
+
+    public Election getElection() { return election; }
+    public void setElection(Election election) { this.election = election; }
 }
 
 
