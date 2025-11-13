@@ -1,12 +1,7 @@
 package nl.hva.ict.sm3.backend.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
 
 @Entity
 @Table(name = "municipality",
@@ -14,16 +9,20 @@ import java.util.List;
 public class Municipality {
 
     @Id
-    private long regionNumber;
-    private String name;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;  // Changed from regionNumber
 
+    private long regionNumber;  // Now just a field
+    private String name;
 
     @ManyToOne
     @JoinColumn(name = "constituency_id") // FK to Constituency
     @JsonBackReference
     private Constituency constituency;
 
-
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "election_id")
+    private Election election;
 
     public Municipality() {}
 
@@ -31,20 +30,13 @@ public class Municipality {
         this.name = name;
         this.constituency = constituency;
         this.regionNumber = regionNumber;
-
     }
-
 
     // Getters and setters
+    public Long getId() { return id; }
 
-    public long getRegionNumber() {
-        return regionNumber;
-    }
-
-    public void setRegionNumber(long regionNumber) {
-        this.regionNumber = regionNumber;
-    }
-
+    public long getRegionNumber() { return regionNumber; }
+    public void setRegionNumber(long regionNumber) { this.regionNumber = regionNumber; }
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
@@ -52,8 +44,6 @@ public class Municipality {
     public Constituency getConstituency() { return constituency; }
     public void setConstituency(Constituency constituency) { this.constituency = constituency; }
 
-    public Long getConstituencyId() {
-        return constituency != null ? constituency.getId() : null;
-    }
-
+    public Election getElection() { return election; }
+    public void setElection(Election election) { this.election = election; }
 }

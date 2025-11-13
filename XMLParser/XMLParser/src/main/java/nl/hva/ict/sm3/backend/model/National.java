@@ -15,6 +15,11 @@ public class National {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "election_id")
+    private Election election;
+
+
     private String name;
     @OneToMany(mappedBy = "national", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
@@ -56,5 +61,12 @@ public class National {
     public void removeConstituency(Constituency constituency) {
         constituencies.remove(constituency);
         constituency.setNational(null);
+    }
+    public Election getElection() {
+        return election;
+    }
+
+    public void setElection(Election election) {
+        this.election = election;
     }
 }

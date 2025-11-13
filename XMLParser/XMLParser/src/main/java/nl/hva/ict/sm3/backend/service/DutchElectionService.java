@@ -34,8 +34,11 @@ public class DutchElectionService {
     private final PartyRepository partyRepository;
     private final PollingStationPartyVotesRepository pollingStationPartyVotesRepository;
     private final PollingStationCandidateVotesRepository pollingStationCandidateVotesRepository;
+    private final ElectionRepository electionRepository;
+    private final ConstituencyRepository constituencyRepository;
+    private final MunicipalityRepository municipalityRepository;
 
-    public DutchElectionService(ResultRepository resultRepository, MunicipalityRepository municipalityRepository, ConstituencyVotesRepository constituencyVotesRepository, MunicipalityPartyVotesRepository municipalityPartyVotesRepository, MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository, NationalRepository nationalRepository, PartyRepository partyRepository, PollingStationPartyVotesRepository pollingStationPartyVotesRepository, PollingStationCandidateVotesRepository pollingStationCandidateVotesRepository) {
+    public DutchElectionService(ResultRepository resultRepository,MunicipalityRepository municipalityRepository,ConstituencyRepository constituencyRepository, ElectionRepository electionRepository, ConstituencyVotesRepository constituencyVotesRepository, MunicipalityPartyVotesRepository municipalityPartyVotesRepository, MunicipalityCandidateVotesRepository municipalityCandidateVotesRepository, NationalRepository nationalRepository, PartyRepository partyRepository, PollingStationPartyVotesRepository pollingStationPartyVotesRepository, PollingStationCandidateVotesRepository pollingStationCandidateVotesRepository) {
         this.resultRepository = resultRepository;
         this.constituencyVotesRepository = constituencyVotesRepository;
         this.municipalityPartyVotesRepository = municipalityPartyVotesRepository;
@@ -44,8 +47,10 @@ public class DutchElectionService {
         this.partyRepository = partyRepository;
         this.pollingStationCandidateVotesRepository = pollingStationCandidateVotesRepository;
         this.pollingStationPartyVotesRepository = pollingStationPartyVotesRepository;
+        this.electionRepository = electionRepository;
+        this.constituencyRepository = constituencyRepository;
+        this.municipalityRepository = municipalityRepository;
     }
-
     public Election readResults(String electionId, String folderName) {
         System.out.println("Processing files...");
 
@@ -65,6 +70,7 @@ public class DutchElectionService {
             // Assuming the election data is somewhere on the class-path it should be found.
             // Please note that you can also specify an absolute path to the folder!
             electionParser.parseResults(electionId, PathUtils.getResourcePath("/%s".formatted(folderName)));
+
             // Do what ever you like to do
             System.out.println("Dutch Election results: " + election);
             // Now is also the time to send the election information to a database for example.
@@ -79,8 +85,12 @@ public class DutchElectionService {
 //                            && isBlank(r.getLastName())
 //                            && isBlank(r.getLocalityName())))
 //                    .toList();
-            nationalRepository.save(election.getNational());
-            partyRepository.saveAll(election.getParty());
+            electionRepository.save(election);
+//            nationalRepository.save(election.getNational());
+//            constituencyRepository.saveAll(election.getConstituency());
+//            municipalityRepository.saveAll(election.getMunicipality());
+
+//            partyRepository.saveAll(election.getParty());
 
             resultRepository.saveAll(election.getResult());
 
@@ -92,6 +102,10 @@ public class DutchElectionService {
     municipalityCandidateVotesRepository.saveAll(election.getMunicipalityCandidateVotes());
 pollingStationCandidateVotesRepository.saveAll(election.getPollingStationCandidateVotes());
 pollingStationPartyVotesRepository.saveAll(election.getPollingStationPartyVotes());
+//            electionRepository.save(election);
+
+
+
 
 
 

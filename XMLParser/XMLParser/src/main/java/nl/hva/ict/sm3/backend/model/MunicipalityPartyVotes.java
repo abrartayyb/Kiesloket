@@ -16,6 +16,9 @@ public class MunicipalityPartyVotes {
     @JoinColumn(name = "municipality_id")
     private Municipality municipality;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn (name = "election_id")
+    private  Election election;
     private long votes;
 
     public MunicipalityPartyVotes(Party party, Municipality municipality, long votes) {
@@ -58,4 +61,7 @@ public class MunicipalityPartyVotes {
     public void setVotes(long votes) {
         this.votes = votes;
     }
+
+    public Election getElection() { return election; }
+    public void setElection(Election election) { this.election = election; }
 }

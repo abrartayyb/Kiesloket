@@ -24,6 +24,10 @@ public class Constituency {
     @JsonBackReference
     private National national;
 
+    @ManyToOne (fetch = FetchType.LAZY)
+    @JoinColumn (name = "election_id")
+    private  Election election;
+
     @OneToMany(mappedBy = "constituency", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
     private List<Municipality> municipalities = new ArrayList<>();
@@ -60,5 +64,12 @@ public class Constituency {
     public void removeMunicipality(Municipality municipality) {
         municipalities.remove(municipality);
         municipality.setConstituency(null);
+    }
+    public Election getElection() {
+        return election;
+    }
+
+    public void setElection(Election election) {
+        this.election = election;
     }
 }

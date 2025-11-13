@@ -1,7 +1,8 @@
 package nl.hva.ict.sm3.backend.api;
 
-import nl.hva.ict.sm3.backend.model.*;
-import nl.hva.ict.sm3.backend.service.DefinitionService;
+import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
+import nl.hva.ict.sm3.backend.model.Election;
+import nl.hva.ict.sm3.backend.model.Result;
 import nl.hva.ict.sm3.backend.service.DutchElectionService;
 import org.springframework.context.annotation.Primary;
 import org.springframework.web.bind.annotation.*;
@@ -28,28 +29,20 @@ public class ElectionController {
      * @param folderName the name of the folder that contains the XML result files. If none is provided the value from
      *                   the electionId is used.
      * @return Election if the results have been processed successfully. Please be sure yoy don't output all the data!
-     * Just the general data about the election should be sent back to the front-end!<br/>
+     * Just the general data about the election should be sent back to the front-end!
+
      * <i>If you want to return something else please feel free to do so!</i>
      */
-    private Election loadElection(String electionId, String folderName) {
-        if (folderName == null) folderName = electionId;
-        return electionService.readResults(electionId, folderName);
-    }
-
-    @GetMapping("{electionId}/structure")
-    public National getNationalStructure(@PathVariable String electionId,
-                                         @RequestParam(required = false) String folderName) {
-        Election election = loadElection(electionId, folderName);
-        if (election == null) {
-            throw new IllegalStateException("Election data could not be loaded for electionId: " + electionId);
+    @PostMapping("{electionId}")
+    public Election readResults(@PathVariable String electionId, @RequestParam(required = false) String folderName) {
+        if (folderName == null) {
+            return electionService.readResults(electionId, electionId);
+        } else {
+            return electionService.readResults(electionId, folderName);
         }
-        return election.getNational();
     }
 
-    @GetMapping("/results")
-    public List<Result> getResultsFromDb() {
-        return electionService.getAllResults();
-    }
+
 
     // test
     @GetMapping("/ping")

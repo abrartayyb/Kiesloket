@@ -19,23 +19,27 @@ public class Election {
     private List<Result> result = new ArrayList<>();
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ConstituencyVotes> constituencyVotes = new ArrayList<>();
-    @OneToMany
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MunicipalityPartyVotes>  municipalityPartyVotes = new ArrayList<>();
-    @OneToMany
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MunicipalityCandidateVotes>  municipalityCandidateVotes = new ArrayList<>();
-    @OneToMany
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<PollingStationPartyVotes>  PollingStationPartyVotes = new ArrayList<>();
-    @OneToMany
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<PollingStationCandidateVotes>  PollingStationCandidateVotes = new ArrayList<>();
 
-    @OneToMany
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Municipality> municipality = new ArrayList<>();
-    @ManyToOne
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Constituency> constituency = new ArrayList<>();
+
+    @ManyToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "national_id")
     private National national;
-    @OneToMany
-    private List<Party> party = new ArrayList<>();
 
+
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Party> party = new ArrayList<>();
 
 
     public Election(String id) {
@@ -52,6 +56,7 @@ public class Election {
     public List<Result> getResult(){return result;}
     public List<ConstituencyVotes> getConstituencyVotes(){return constituencyVotes;}
     public List<Municipality> getMunicipality(){return municipality;}
+    public List<Constituency>getConstituency(){return constituency;}
     public List<MunicipalityPartyVotes> getMunicipalityPartyVotes() {
         return municipalityPartyVotes;
     }
@@ -69,6 +74,20 @@ public class Election {
         return party;
     }
 
+    public void addResult(Result r){
+        r.setElection(this);
+       this.result.add(r);
+    }
+
+    public void addMunicipalityPartyVotes (MunicipalityPartyVotes mpv){
+        mpv.setElection(this);
+        this.municipalityPartyVotes.add(mpv);
+    }
+
+    public void addMunicipalityCandidateVotes (MunicipalityCandidateVotes mcv){
+        mcv.setElection(this);
+        this.municipalityCandidateVotes.add(mcv);
+    }
 //    public List<Candidate> getCandidate() {
 //        return candidate;
 //    }
@@ -82,4 +101,30 @@ public class Election {
     public void setNational(National national) {
         this.national = national;
     }
-}
+
+
+    public void addConstituencyVote(ConstituencyVotes cv) {
+        cv.setElection(this);
+        this.constituencyVotes.add(cv);
+
+
+    }
+
+    public void addConstituency(Constituency c) {
+        c.setElection(this);
+        this.constituency.add(c);
+
+    }
+
+    public void addMunicipality(Municipality m) {
+        m.setElection(this);
+        this.municipality.add(m);
+
+    }
+    public void addParty(Party p) {
+        p.setElection(this);
+        this.party.add(p);
+
+    }
+
+    }

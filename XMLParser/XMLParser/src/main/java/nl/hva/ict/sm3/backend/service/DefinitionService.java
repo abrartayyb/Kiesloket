@@ -1,81 +1,80 @@
-package nl.hva.ict.sm3.backend.service;
-
-import nl.hva.ict.sm3.backend.model.*;
-import nl.hva.ict.sm3.backend.repository.*;
-
-import nl.hva.ict.sm3.backend.utils.PathUtils;
-import nl.hva.ict.sm3.backend.utils.xml.*;
-import nl.hva.ict.sm3.backend.utils.xml.transformers.*;
-import org.springframework.stereotype.Service;
-import org.xml.sax.SAXException;
-
-import javax.xml.parsers.ParserConfigurationException;
-import javax.xml.stream.XMLStreamException;
-import java.io.IOException;
-
-
-/**
- * A demo service for demonstrating how an EML-XML parser can be used inside a backend application.<br/>
- * <br/>
- * <i><b>NOTE: </b>There are some TODO's and FIXME's present that need fixing!</i>
- */
-@Service
-public class DefinitionService {
-
-    private final NationalRepository nationalRepository;
-
-    public DefinitionService(  NationalRepository nationalRepository) {
-        this.nationalRepository = nationalRepository;
-    }
-
-    public Election readResults(String electionId, String folderName) {
-        System.out.println("Processing files...");
-
-        Election election = new Election(electionId);
-        // TODO This lengthy construction of the parser should be replaced with a fitting design pattern!
-        //  And refactoring the constructor while your at it is also a good idea.
-        DefinitionParser definitionParser = new DefinitionParser(
-                new DutchDefinitionTransformer(election)
-        );
-
-        try {
-            // Assuming the election data is somewhere on the class-path it should be found.
-            // Please note that you can also specify an absolute path to the folder!
-            definitionParser.parseResults(electionId, PathUtils.getResourcePath("/%s".formatted(folderName)));
-            // Do what ever you like to do
-            System.out.println("Dutch Election results: " + election);
-            // Now is also the time to send the election information to a database for example.
-
-            // list of rows to insert
-            // stream: goes through the list per item
-            // filter: keep the rows that are not completely empty
-            // toList:collect the kept rows into a new list called toInsert
-            // Then save them all to the database in one go (saveAll)
-            //ref: https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html
-            // ref: https://www.baeldung.com/spring-data-save-saveall
-//            var toInsert = election.getResult().stream()
-//                    .filter(r -> !(isBlank(r.getPartyName())
-//                            && isBlank(r.getFirstName())
-//                            && isBlank(r.getLastName())
-//                            && isBlank(r.getLocalityName())))
-//                    .toList();
-            nationalRepository.save(election.getNational());
-
-            // only skip the fields that are empty
-
-
-
-
-
-            return election;
-        } catch (IOException | XMLStreamException | NullPointerException | ParserConfigurationException | SAXException e) {
-            // FIXME You should do here some proper error handling! The code below is NOT how you handle errors properly!
-            System.err.println("Failed to process the election results!");
-            e.printStackTrace();
-            return null;
-        }
-
-    }
-
-
-}
+//package nl.hva.ict.sm3.backend.service;
+//
+//import nl.hva.ict.sm3.backend.model.*;
+//import nl.hva.ict.sm3.backend.repository.*;
+//
+//import nl.hva.ict.sm3.backend.utils.PathUtils;
+//import nl.hva.ict.sm3.backend.utils.xml.*;
+//import nl.hva.ict.sm3.backend.utils.xml.transformers.*;
+//import org.springframework.stereotype.Service;
+//import org.xml.sax.SAXException;
+//
+//import javax.xml.parsers.ParserConfigurationException;
+//import javax.xml.stream.XMLStreamException;
+//import java.io.IOException;
+//
+//
+///**
+// * A demo service for demonstrating how an EML-XML parser can be used inside a backend application.<br/>
+// * <br/>
+// * <i><b>NOTE: </b>There are some TODO's and FIXME's present that need fixing!</i>
+// */
+//@Service
+//public class DefinitionService {
+//
+//    private final NationalRepository nationalRepository;
+//
+//    public DefinitionService(  NationalRepository nationalRepository) {
+//        this.nationalRepository = nationalRepository;
+//    }
+//
+//    public Election readResults(String electionId, String folderName) {
+//        System.out.println("Processing files...");
+//
+//        Election election = new Election(electionId);
+//        // TODO This lengthy construction of the parser should be replaced with a fitting design pattern!
+//        //  And refactoring the constructor while your at it is also a good idea.
+//        DefinitionParser definitionParser = new DefinitionParser(
+//                new DutchDefinitionTransformer(election)
+//        );
+//
+//        try {
+//            // Assuming the election data is somewhere on the class-path it should be found.
+//            // Please note that you can also specify an absolute path to the folder!
+//            definitionParser.parseResults(electionId, PathUtils.getResourcePath("/%s".formatted(folderName)));
+//            // Do what ever you like to do
+//            System.out.println("Dutch Election results: " + election);
+//            // Now is also the time to send the election information to a database for example.
+//
+//            // list of rows to insert
+//            // stream: goes through the list per item
+//            // filter: keep the rows that are not completely empty
+//            // toList:collect the kept rows into a new list called toInsert
+//            // Then save them all to the database in one go (saveAll)
+//            //ref: https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html
+//            // ref: https://www.baeldung.com/spring-data-save-saveall
+////            var toInsert = election.getResult().stream()
+////                    .filter(r -> !(isBlank(r.getPartyName())
+////                            && isBlank(r.getFirstName())
+////                            && isBlank(r.getLastName())
+////                            && isBlank(r.getLocalityName())))
+////                    .toList();
+//
+//            // only skip the fields that are empty
+//
+//
+//
+//
+//
+//            return election;
+//        } catch (IOException | XMLStreamException | NullPointerException | ParserConfigurationException | SAXException e) {
+//            // FIXME You should do here some proper error handling! The code below is NOT how you handle errors properly!
+//            System.err.println("Failed to process the election results!");
+//            e.printStackTrace();
+//            return null;
+//        }
+//
+//    }
+//
+//
+//}

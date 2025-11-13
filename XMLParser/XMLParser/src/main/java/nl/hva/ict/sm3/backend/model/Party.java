@@ -7,8 +7,8 @@ import java.util.List;
 
 
 @Entity
-@Table (name = "party",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"name"}))
+@Table(name = "party",
+        uniqueConstraints = @UniqueConstraint(columnNames = {"election_id", "name"}))
 public class Party {
 
     @Id
@@ -16,6 +16,9 @@ public class Party {
     private long id;
     private String name;
 
+    @ManyToOne (fetch = FetchType.LAZY)
+    @JoinColumn (name = "election_id")
+    private  Election election;
     //implement when candidate is made
 //@OneToMany(mappedBy = "party", cascade = CascadeType.ALL, orphanRemoval = true)
 //@JsonManagedReference
@@ -37,6 +40,9 @@ public class Party {
     public String getName() {
         return name;
     }
-
-
+    public Election getElection() { return election; }
+    public void setElection(Election election) { this.election = election; }
 }
+
+
+

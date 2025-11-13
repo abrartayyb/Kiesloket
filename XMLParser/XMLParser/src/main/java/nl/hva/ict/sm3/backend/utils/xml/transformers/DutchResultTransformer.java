@@ -55,7 +55,7 @@ public class DutchResultTransformer implements VotesTransformer, TagAndAttribute
         }
 
         Result result = new Result(partyName, firstName, lastName, localityName);
-//        election.addResult(result);
+        election.getResult().add(result);
 
         log.debug("Add Candidate: {} {} ({}) - Party: {}",
                 firstName, lastName, localityName, partyName);

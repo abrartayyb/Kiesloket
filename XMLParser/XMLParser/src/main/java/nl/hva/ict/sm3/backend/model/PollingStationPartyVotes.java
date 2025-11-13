@@ -16,6 +16,10 @@ public class PollingStationPartyVotes {
         @JoinColumn(name = "municipality_id")
         private Municipality municipality;
 
+    @ManyToOne (fetch = FetchType.LAZY)
+    @JoinColumn (name = "election_id")
+    private  Election election;
+
         private long votes;
         private String pollingStation;
 
