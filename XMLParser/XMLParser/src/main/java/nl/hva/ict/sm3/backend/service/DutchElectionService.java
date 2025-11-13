@@ -80,30 +80,8 @@ public class DutchElectionService {
             // Then save them all to the database in one go (saveAll)
             //ref: https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/Stream.html
             // ref: https://www.baeldung.com/spring-data-save-saveall
-//            var toInsert = election.getResult().stream()
-//                    .filter(r -> !(isBlank(r.getPartyName())
-//                            && isBlank(r.getFirstName())
-//                            && isBlank(r.getLastName())
-//                            && isBlank(r.getLocalityName())))
-//                    .toList();
             electionRepository.save(election);
-//            nationalRepository.save(election.getNational());
-//            constituencyRepository.saveAll(election.getConstituency());
-//            municipalityRepository.saveAll(election.getMunicipality());
 
-//            partyRepository.saveAll(election.getParty());
-
-//            resultRepository.saveAll(election.getResult());
-
-
-            // only skip the fields that are empty
-
-//            constituencyVotesRepository.saveAll(election.getConstituencyVotes());
-//            municipalityPartyVotesRepository.saveAll(election.getMunicipalityPartyVotes());
-//            municipalityCandidateVotesRepository.saveAll(election.getMunicipalityCandidateVotes());
-//            pollingStationCandidateVotesRepository.saveAll(election.getPollingStationCandidateVotes());
-//            pollingStationPartyVotesRepository.saveAll(election.getPollingStationPartyVotes());
-//            electionRepository.save(election);
 
 
             return election;
