@@ -7,10 +7,9 @@ import java.sql.Date;
 @Entity
 @Table(name = "users")
 public class User {
-
     @Id
     @Column(nullable = false, unique = true, length = 45)
-    private String userName;
+    private String username;
 
     @Column(nullable = false, unique = true, length = 45)
     private String email;
@@ -25,7 +24,7 @@ public class User {
     @Column(nullable = false, unique = false)
     private String password;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private Date passwordExpiresAt;
 
     // Empty constructor required by Spring Boot
@@ -33,9 +32,9 @@ public class User {
     }
 
     // Getters and setters for the User entity
-    public User(String email, String userName, Date dateOfBirth, UserType userType, String password, Date passwordExpiresAt) {
+    public User(String email, String username, Date dateOfBirth, UserType userType, String password, Date passwordExpiresAt) {
         this.email = email;
-        this.userName = userName;
+        this.username = username;
         this.dateOfBirth = dateOfBirth;
         this.userType = userType;
         this.password = password;
@@ -50,12 +49,12 @@ public class User {
         this.email = email;
     }
 
-    public String getUserName() {
-        return userName;
+    public String getUsername() {
+        return username;
     }
 
-    public void setUserName(String userName) {
-        this.userName = userName;
+    public void setUsername(String userName) {
+        this.username = userName;
     }
 
     public Date getDateOfBirth() {

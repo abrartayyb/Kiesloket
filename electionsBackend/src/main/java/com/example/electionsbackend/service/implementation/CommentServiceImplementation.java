@@ -36,14 +36,21 @@ public class CommentServiceImplementation implements CommentServiceInterface {
      */
     @Override
     public boolean createComment(Integer postId, NewCommentDto newCommentDto) {
-        User user = new User();
         if (meetsRequirements(postId, newCommentDto)) {
             try {
                 Comment comment = new Comment();
-                comment.setPostId(postId);
+
+                // Set the post by fetching it from repository
+                var existingPost = postRepository.getPostByPostId(postId);
+                comment.setPost(existingPost);
+
                 comment.setCommentContent(newCommentDto.getCommentContent());
-                user.setUserName(newCommentDto.getUsername());
+
+                // Create and set user
+                User user = new User();
+                user.setUsername(newCommentDto.getUsername());
                 comment.setUser(user);
+
                 commentRepository.save(comment);
                 return true;
             } catch (Exception E) {
@@ -60,16 +67,17 @@ public class CommentServiceImplementation implements CommentServiceInterface {
     public PagingResult<ExistingCommentDto> getCommentsByPostId(Integer postId, PaginationRequest paginationRequest) {
         if (postExists(postId)) {
             final Pageable pageable = PaginationUtils.getPageable(paginationRequest);
-            final Page<Comment> comments = commentRepository.getCommentByPostId(postId, pageable);
+            final Page<Comment> comments = commentRepository.getCommentByPost_PostId(postId, pageable);
             // Map comment entities returned to the expected ExistingCommentDto
             final List<ExistingCommentDto> commentDtos = comments.stream()
                     .map(comment -> {
+                        String username = comment.getUsername();
                         ExistingCommentDto dto = new ExistingCommentDto(
-                                comment.getUser(),
+                                username,
                                 comment.getCommentContent(),
                                 new java.util.Date(comment.getPublishingDate().getTime()),
                                 comment.getCommentId(),
-                                isAdmin(comment.getUser())
+                                username != null ? isAdmin(username) : false
                         );
                         return dto;
                     }).toList();

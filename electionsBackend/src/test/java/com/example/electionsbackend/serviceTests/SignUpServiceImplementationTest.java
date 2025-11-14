@@ -151,7 +151,7 @@ class SignUpServiceImplementationTest {
         void shouldRejectExistingUsername() {
             when(userRepository.getUsersByEmail(validRequest.getEmail()))
                     .thenReturn(Collections.emptyList());
-            when(userRepository.getUsersByUserName(validRequest.getUsername()))
+            when(userRepository.getUsersByUsername(validRequest.getUsername()))
                     .thenReturn(List.of(new User()));
 
             SignUpResponseDto response = signUpService.signUp(validRequest);
@@ -170,7 +170,7 @@ class SignUpServiceImplementationTest {
         void shouldRegisterValidUser() {
             // Setup repository mocks
             when(userRepository.getUsersByEmail(any())).thenReturn(Collections.emptyList());
-            when(userRepository.getUsersByUserName(any())).thenReturn(Collections.emptyList());
+            when(userRepository.getUsersByUsername(any())).thenReturn(Collections.emptyList());
             when(userRepository.save(any())).thenAnswer(i -> i.getArguments()[0]);
 
             // Perform signup
@@ -194,7 +194,7 @@ class SignUpServiceImplementationTest {
         void shouldHandleDatabaseError() {
             // Setup repository mocks for failure scenario
             when(userRepository.getUsersByEmail(any())).thenReturn(Collections.emptyList());
-            when(userRepository.getUsersByUserName(any())).thenReturn(Collections.emptyList());
+            when(userRepository.getUsersByUsername(any())).thenReturn(Collections.emptyList());
             when(userRepository.save(any())).thenThrow(new RuntimeException("Database error"));
 
             // Perform signup

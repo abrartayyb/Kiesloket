@@ -35,7 +35,7 @@ public class CommentController {
         // Add all valid field names from Comment entity
         return field != null && (
                 field.equals("commentId") ||
-                        field.equals("postId") ||
+                        field.equals("post") ||
                         field.equals("user") ||
                         field.equals("commentContent") ||
                         field.equals("publishingDate")
@@ -47,7 +47,7 @@ public class CommentController {
      * with the id from the request url (and status code 200)
      * Else it should return the propper exception message. (500 if something went
      * wrong server side, 400 if bad request)
-     *
+     * <p>
      * Structuring of this has mostly been based on these sources:
      * - https://www.baeldung.com/spring-data-jpa-pagination-sorting
      * - https://ardijorganxhi.medium.com/implement-pagination-at-your-spring-boot-application-a540270b5f60

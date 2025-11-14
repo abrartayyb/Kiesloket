@@ -68,7 +68,7 @@ class LogInServiceImplementationTest {
         // Set up a valid user with password
         validUser = new User();
         validUser.setEmail("test@example.com");
-        validUser.setUserName("testUser");
+        validUser.setUsername("testUser");
         validUser.setDateOfBirth(Date.valueOf(LocalDate.of(2000, 1, 1)));
         validUser.setUserType(UserType.user);
         validUser.setPassword(hashedPassword);

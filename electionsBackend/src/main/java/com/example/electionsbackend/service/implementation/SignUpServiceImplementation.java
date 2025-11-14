@@ -115,7 +115,7 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
             // Assign the user values that the user has provided in the signup request
             User user = new User();
             user.setEmail(signUpRequestDto.getEmail());
-            user.setUserName(signUpRequestDto.getUsername());
+            user.setUsername(signUpRequestDto.getUsername());
             user.setUserType(assignUserType());
             user.setDateOfBirth(signUpRequestDto.getDateOfBirth());
             user.setPassword(hashPassword(signUpRequestDto.getPlainTextPassword()));
@@ -169,7 +169,7 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
      * Check if username exists in database already
      */
     private boolean checkUsernameExistence(String username) {
-        return !userRepository.getUsersByUserName(username).isEmpty();
+        return !userRepository.getUsersByUsername(username).isEmpty();
     }
 
     /**

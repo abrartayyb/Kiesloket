@@ -1,7 +1,7 @@
 import type {NewCommentDto} from '@/dto/request/newCommentDto'
 import type {PaginationRequest, CommentPaginationResponse} from '@/dto/paginationDto.ts'
 import {authenticatedFetch} from "@/service/sessionService.ts";
-import { API_CONFIG } from '@/config/api'
+import {API_CONFIG} from '@/config/api'
 
 export class CommentService {
 
@@ -16,19 +16,25 @@ export class CommentService {
     sortField = 'publishingDate',
     direction: 'ASC' | 'DESC' = 'DESC',
   ): Promise<CommentPaginationResponse> {
-    const params = new URLSearchParams({
-      page: page.toString(),
-      size: size.toString(),
-      sortField,
-      direction
-    })
+    try {
+      const params = new URLSearchParams({
+        page: page.toString(),
+        size: size.toString(),
+        sortField,
+        direction
+      })
 
-    const response = await fetch(`${API_CONFIG.BACKEND_URL}/api/comments/${postId}?${params}`)
-    if (!response.ok) {
-      throw new Error('Failed to fetch comments')
+      const response = await fetch(`${API_CONFIG.BACKEND_URL}/api/comments/${postId}?${params}`)
+      if (!response.ok) {
+        const errorText = await response.text()
+        throw new Error(`Failed to fetch comments: ${response.status} - ${errorText}`)
+      }
+
+      return response.json()
+    } catch (error) {
+      console.error('Error fetching comments:', error)
+      throw error
     }
-
-    return response.json()
   }
 
   /**
@@ -36,7 +42,7 @@ export class CommentService {
    * Should also call on the get comments function after comment has been submitted to show the new comment
    */
   async createComment(postId: number, comment: NewCommentDto): Promise<boolean> {
-    const response = await authenticatedFetch(`BACKEND_URL/api/addComment/${postId}`, {
+    const response = await authenticatedFetch(`${API_CONFIG.BACKEND_URL}/api/addComment/${postId}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
