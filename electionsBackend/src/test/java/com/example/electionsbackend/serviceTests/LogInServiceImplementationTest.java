@@ -21,14 +21,12 @@ import static org.mockito.Mockito.when;
 
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import com.example.electionsbackend.service.implementation.LogInServiceImplementation;
 import com.example.electionsbackend.dto.request.LogInRequestDto;
 import com.example.electionsbackend.dto.response.LogInResponseDto;
-import com.example.electionsbackend.model.Password;
 import com.example.electionsbackend.model.User;
 import com.example.electionsbackend.model.UserType;
-import com.example.electionsbackend.repository.PasswordRepository;
 import com.example.electionsbackend.repository.UserRepository;
+import com.example.electionsbackend.service.implementation.LogInServiceImplementation;
 
 @ExtendWith(MockitoExtension.class)
 class LogInServiceImplementationTest {
@@ -36,19 +34,16 @@ class LogInServiceImplementationTest {
     @Mock
     private UserRepository userRepository;
 
-    @Mock
-    private PasswordRepository passwordRepository;
-
     @InjectMocks
     private LogInServiceImplementation logInService;
 
     private LogInRequestDto validRequest;
     private User validUser;
-    private Password validPassword;
     private final String plainPassword = "Password123!";
 
     /**
      * Hash plain password for test
+     *
      * @param password
      * @return
      */
@@ -70,19 +65,14 @@ class LogInServiceImplementationTest {
         // Generate hash
         hashedPassword = hashPassword(plainPassword);
 
-        // Set up a valid user
+        // Set up a valid user with password
         validUser = new User();
         validUser.setEmail("test@example.com");
         validUser.setUserName("testUser");
         validUser.setDateOfBirth(Date.valueOf(LocalDate.of(2000, 1, 1)));
         validUser.setUserType(UserType.user);
-
-        // Set up a valid password record
-        validPassword = new Password();
-        validPassword.setUserEmail(validUser.getEmail());
-        validPassword.setUserName(validUser.getUserName());
-        validPassword.setPassword(hashedPassword);
-        validPassword.setExpiresAt(Date.valueOf(LocalDate.now().plusDays(90)));
+        validUser.setPassword(hashedPassword);
+        validUser.setPasswordExpiresAt(Date.valueOf(LocalDate.now().plusDays(90)));
 
         // Set up a valid login request
         validRequest = new LogInRequestDto();
@@ -145,8 +135,8 @@ class LogInServiceImplementationTest {
             // Setup repository responses
             when(userRepository.getUsersByEmail(validRequest.getEmail()))
                     .thenReturn(List.of(validUser));
-            when(passwordRepository.findByUserEmail(validRequest.getEmail()))
-                    .thenReturn(validPassword);
+            when(userRepository.getUserByEmail(validRequest.getEmail()))
+                    .thenReturn(validUser);
 
             // Perform login
             LogInResponseDto response = logInService.logInUser(validRequest);
@@ -177,8 +167,8 @@ class LogInServiceImplementationTest {
             // Setup repository responses
             when(userRepository.getUsersByEmail(validRequest.getEmail()))
                     .thenReturn(List.of(validUser));
-            when(passwordRepository.findByUserEmail(validRequest.getEmail()))
-                    .thenReturn(validPassword);
+            when(userRepository.getUserByEmail(validRequest.getEmail()))
+                    .thenReturn(validUser);
 
             // Modify request to have wrong password
             validRequest.setPassword("WrongPassword123!");
@@ -212,12 +202,12 @@ class LogInServiceImplementationTest {
         }
 
         @Test
-        @DisplayName("Should handle missing password record")
-        void shouldHandleMissingPasswordRecord() {
+        @DisplayName("Should handle missing user record")
+        void shouldHandleMissingUserRecord() {
             // Setup repository responses
             when(userRepository.getUsersByEmail(validRequest.getEmail()))
                     .thenReturn(List.of(validUser));
-            when(passwordRepository.findByUserEmail(validRequest.getEmail()))
+            when(userRepository.getUserByEmail(validRequest.getEmail()))
                     .thenReturn(null);
 
             // Perform login

@@ -71,7 +71,7 @@ public class SignUpServiceImplementation implements SignUpServiceInterface {
 
         // Check email requirements
         if (!checkEmailRegex(signUpRequestDto.getEmail())) {
-            signUpResponseDto.setReturnMessage("Please ensure email follows the correct format. It should contain ...");
+            signUpResponseDto.setReturnMessage("Please ensure email follows the correct format. It should contain an @ symbol and a domain name.");
             signUpResponseDto.setSuccess(false);
             return false;
         }
