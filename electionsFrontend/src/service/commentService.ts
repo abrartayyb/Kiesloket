@@ -1,9 +1,9 @@
 import type {NewCommentDto} from '@/dto/request/newCommentDto'
 import type {PaginationRequest, CommentPaginationResponse} from '@/dto/paginationDto.ts'
 import {authenticatedFetch} from "@/service/sessionService.ts";
+import { API_CONFIG } from '@/config/api'
 
 export class CommentService {
-  private baseUrl = 'http://localhost:8080'
 
   /**
    * Get comments and assign each comment to the component values
@@ -23,7 +23,7 @@ export class CommentService {
       direction
     })
 
-    const response = await fetch(`${this.baseUrl}/api/comments/${postId}?${params}`)
+    const response = await fetch(`${API_CONFIG.BACKEND_URL}/api/comments/${postId}?${params}`)
     if (!response.ok) {
       throw new Error('Failed to fetch comments')
     }
@@ -36,7 +36,7 @@ export class CommentService {
    * Should also call on the get comments function after comment has been submitted to show the new comment
    */
   async createComment(postId: number, comment: NewCommentDto): Promise<boolean> {
-    const response = await authenticatedFetch(`${this.baseUrl}/api/addComment/${postId}`, {
+    const response = await authenticatedFetch(`BACKEND_URL/api/addComment/${postId}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
