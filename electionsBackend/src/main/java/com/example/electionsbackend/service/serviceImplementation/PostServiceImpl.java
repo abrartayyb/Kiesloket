@@ -1,19 +1,22 @@
 package com.example.electionsbackend.service.serviceImplementation;
 
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.electionsbackend.dto.request.PostDto;
 import com.example.electionsbackend.model.Post;
 import com.example.electionsbackend.repository.PostRepository;
 import com.example.electionsbackend.service.serviceInterface.IPostService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import com.example.electionsbackend.dto.request.PostDto;
-
-import java.util.List;
 
 @Service
 public class PostServiceImpl implements IPostService {
 
     @Autowired
     private PostRepository repo;
+
     @Override
     public boolean savePost(PostDto postDto) {
         try {
@@ -38,25 +41,26 @@ public class PostServiceImpl implements IPostService {
         return repo.findAll();
     }
 
-
     /**
      * Gets details of post based on the ID
+     *
      * @param postId
      * @return post details
      * @Author Michel Bos
      */
     @Override
     public PostDto getPostById(int postId) {
-        PostDto postDto = new PostDto();
-        Post post = repo.findById(postId).get();
-        if(repo.findById(postId).isPresent()){
+        Optional<Post> optionalPost = repo.findById(postId);
+        if (optionalPost.isPresent()) {
+            Post post = optionalPost.get();
+            PostDto postDto = new PostDto();
             postDto.setTitle(post.getTitle());
             postDto.setContent(post.getContent());
             postDto.setPublishedBy(post.getPublishedBy());
             postDto.setPublishedAt(post.getPublishingDate());
-        } else return null;
-        return postDto;
+            return postDto;
+        } else {
+            return null;
+        }
     }
-
-
 }
