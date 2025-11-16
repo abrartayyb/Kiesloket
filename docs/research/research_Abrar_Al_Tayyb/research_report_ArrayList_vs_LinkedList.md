@@ -33,6 +33,7 @@ ArrayList uses a resizable array to store elements. While LinkedList stores data
 ArrayList is slower when inserting elements at the beginning or in the middle, because it must shift part of the underlying array to make space. This shifting takes O(n) time.
 
 ![alt text](image.png)
+(Somers, 2021)
 
 LinkedList is fast at the beginning of the list O(1), because it only updates a few node references. However, inserting in the middle is also slow O(n) in practice, because Java must first walk through the list to reach the correct position. Accessing elements in an ArrayList is faster O(1), while LinkedList must move node by node to reach an index O(n).
 
@@ -47,7 +48,6 @@ Theoretically, inserting at the end of both lists is O(1), but Oracle shows in t
 
 (Ellison, 2025)
 
-(Ellison, 2025)
 
 ---
 
@@ -80,3 +80,13 @@ When repeating the test with 100000 elements, the results confirmed Oracle. Link
 ## Conclusion
 
 ArrayList and LinkedList perform differently because of how they store data internally. ArrayList stores data in continuous memory, this makes random access and most operations faster due to better memory locality. LinkedList uses separate nodes, causing pointer chasing and cache misses, which slows many operations in practice. ArrayList outperforms LinkedList in most situations, except for adding or removing elements at the beginning and end. Therefore, ArrayList is generally the best choice, unless a program requires frequent updates at the list’s edges.
+
+
+## Bibliography
+Class ArrayList<E>. (2025). Opgehaald van Oracle-Java™ Platform, Standard Edition 8: https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html
+Class LinkedList<E>. (2025). Opgehaald van Oracle: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedList.html
+Ellison, L. (2025, March 3). Choosing the Right Implementation Between ArrayList and LinkedList. Opgehaald van Oracle: https://dev.java/learn/api/collections-framework/arraylist-vs-linkedlist/
+Somers, J. (2021, 09 13). Algorithms and Data Structures. Opgehaald van Dlo: https://dlo.mijnhva.nl/d2l/le/lessons/691624/topics/2705414
+
+
+
