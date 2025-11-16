@@ -84,8 +84,8 @@ ArrayList and LinkedList perform differently because of how they store data inte
 ---
 
 ## Bibliography
-Class ArrayList<E>. (2025). Opgehaald van Oracle-Java™ Platform, Standard Edition 8: https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html
-Class LinkedList<E>. (2025). Opgehaald van Oracle: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedList.html
+Class ArrayList<E>. (2025). Got from Oracle-Java™ Platform, Standard Edition 8: https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html
+Class LinkedList<E>. (2025). Got from Oracle: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedList.html
 Ellison, L. (2025, March 3). Choosing the Right Implementation Between ArrayList and LinkedList. Opgehaald van Oracle: https://dev.java/learn/api/collections-framework/arraylist-vs-linkedlist/
 Somers, J. (2021, 09 13). Algorithms and Data Structures. Opgehaald van Dlo: https://dlo.mijnhva.nl/d2l/le/lessons/691624/topics/2705414
 
