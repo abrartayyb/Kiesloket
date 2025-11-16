@@ -19,17 +19,22 @@ Even though ArrayList and LinkedList look similar when you use them in code, the
 This part describes which factors affect the efficiency of ArrayList and LinkedList. Visuals examples are used to show how both lists work internally and how their structure influences performance.
  ArrayList uses a resizable array to store elements. While LinkedList stores data in a doubly LinkedList. Both can store any type of object. 
 ArrayList is slower when inserting elements at the beginning or in the middle, because it must shift part of the underlying array to make space. This shifting takes O(n) time.
+
+![alt text](image.png)
  
 LinkedList is fast at the beginning of the list O(1), because it only updates a few node references. However, inserting in the middle is also slow O(n) in practice, because Java must first walk through the list to reach the correct position. Accessing elements in an ArrayList is faster O(1), while LinkedList must move node by node to reach an index O(n).
 
+
 Theoretically, inserting at the end of both lists is O(1), but Oracle shows in this article that in practice ArrayList often performs better due to memory locality, while LinkedList suffers from pointer chasing and cache misses.
 (Pointer chasing is that the computer has to jump from one node to another. The CPU has a small memory, if the data is not in the cache, then it has to get it from the slow RAM memory.) (Ellison, 2025)
+
+![alt text](image-1.png)
  
 (Ellison, 2025)
 
 
 
-
+![alt text](image-2.png)
  
 (Ellison, 2025)
 
@@ -39,10 +44,11 @@ Theoretically, inserting at the end of both lists is O(1), but Oracle shows in t
 This part describes when and which list to use, depending on the program. 
 ArrayList works better when the program needs fast access to elements, because it can reach any index by constant time. LinkedList works well when the program adds or removes elements at the beginning or the end of the list, since these operations take constant time without shifting elements. However, LinkedList uses more memory because each node stores extra reference to the next and previous element. 
     
- 
+ ![alt text](image-3.png)  ![alt text](image-4.png)
+ ![alt text](image-5.png)
 The insert test with 10000 elements showed that ArrayList was faster when inserting at the beginning, middle and end. This supports the following findings of Oracle: although LinkedList has theoretical O(1) performance for inserting at the beginning, it becomes slower in practice because the nodes are stored separately in memory, causing pointer chasing and CPU cache misses. ArrayList, on the other hand, stores data in contiguous memory, which improves cache locality and reduces access time. As a result, ArrayList frequently outperforms LinkedList, even in operations where Big-O notation suggests LinkedList should be faster.
 
- 
+ ![alt text](image-6.png)
 
 
 
@@ -54,7 +60,7 @@ The insert test with 10000 elements showed that ArrayList was faster when insert
 ## 1.3
 This part describes how each list performs during different types of operations.
 Efficiency depends on what kind of operation your program does. However, ArrayList outperforms LinkedList in most operations, including inserting in the middle, due to better memory locality and fewer cache misses. Therefore, the most efficient list depends on whether the program requires fast random access or frequent updates at the beginning or end of the list. (Ellison, 2025)
-
+![alt text](image-7.png)
  
 
 When repeating the test with 100000 elements, the results confirmed Oracle. LinkedList was faster when inserting at the beginning and at the end of the list, matching its O(1) theoretical performance. However, inserting in the middle shows a slowdown, while ArrayList completed the same operation in about 1,69 sec. Like said earlier, this is caused by pointer chasing and cache misses in LinkedList. As list size increases, ArrayList becomes more efficient for more operations.
