@@ -1,15 +1,41 @@
-## Introduction
-This research report was written to understand the performance differences between the Java ArrayList and LinkedList classes, since each performs better for different types of operations. To understand more about these two lists, the following main question is posed: what are the performance differences between java ArrayList and LinkedList. 
-To answer this question, three sub-questions were developed
-1.1: What affects the efficiency of the two lists?
-1.2: When is it better to use a LinkedList or an ArrayList?
-1.3: Which list is more efficient for different types of operations?
-This study used both literature research and data analysis. Theoretical sources were collected to explain how ArrayList and LinkedList work internally, while simple code tests were written to measure and compare their performance. This research is divided into two parts, a written report and a test dataset that shows the result of the code tests.
-Data storage in Java
-In Java we can store data in many ways, but two of the most common list types are ArrayList and LinkedList. Both belong to the java collections framework and allow us to store and manage groups of elements easily. ArrayList in Java is a resizable array (an array is a data structure that stores a collection of similar data elements at contiguous memory locations) from the java.util package (java.util Package is a java standard Library, it provides a wide range of utility classes and interfaces) that can grow or shrink automatically as elements are added or removed, unlike a regular array with a fixed size. (Class ArrayList<E>, 2025)
-So instead of having an array, LinkedList on the other hand has a group of elements called nodes. Each element is called a node and each node in the list has a reference to the next node. There are two types of linked lists: singly and doubly LinkedList. In a singly LinkedList, there is only a reference from one node to the next, starting from the head of the list. This means you can only move in one direction through the elements.
-In this research, only the doubly LinkedList will be discussed because this is the structure that the Java LinkedList class uses. In a doubly LinkedList, each node has a reference to both the next and previous element in the list, which makes it possible to move forward and backward through the list. The list starts with a reference to the first element (the head) and ends with reference to the last element (the tail). (Class LinkedList<E>, 2025)
-Even though ArrayList and LinkedList look similar when you use them in code, they work differently behind scenes. 
+# Introduction
+
+This research report was written to understand the performance differences between the Java **ArrayList** and **LinkedList** classes, since each performs better for different types of operations. The main research question is:
+
+**What are the performance differences between Java ArrayList and LinkedList?**
+
+To answer this question, three sub-questions were developed:
+
+- **1.1:** What affects the efficiency of the two lists?  
+- **1.2:** When is it better to use a LinkedList or an ArrayList?  
+- **1.3:** Which list is more efficient for different types of operations?
+
+This study used both literature research and data analysis. Theoretical sources were collected to explain how ArrayList and LinkedList work internally, while code tests were written to measure and compare their performance.  
+This research consists of two parts: a written report and a test dataset showing the results of the code experiments.
+
+---
+
+# Data storage in Java
+
+In Java we can store data in many ways, but two of the most common list types are **ArrayList** and **LinkedList**. Both belong to the *Java Collections Framework* and allow us to store and manage groups of elements easily.
+
+An **ArrayList** in Java is a *resizable array* from the `java.util` package.  
+It stores data in **contiguous memory** and can grow or shrink automatically as elements are added or removed.  
+(Source: *Class ArrayList<E>, 2025*)
+
+A **LinkedList**, on the other hand, stores elements in **nodes**.  
+Each node contains:
+
+- a value  
+- a reference to the next node  
+- a reference to the previous node (because Java uses a doubly linked list)
+
+The list starts at the **head** and ends at the **tail**.  
+(Source: *Class LinkedList<E>, 2025*)
+
+Even though ArrayList and LinkedList look similar in code, they work very differently behind the scenes.
+
+---
 
 
 
