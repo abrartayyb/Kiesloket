@@ -81,6 +81,7 @@ When repeating the test with 100000 elements, the results confirmed Oracle. Link
 
 ArrayList and LinkedList perform differently because of how they store data internally. ArrayList stores data in continuous memory, this makes random access and most operations faster due to better memory locality. LinkedList uses separate nodes, causing pointer chasing and cache misses, which slows many operations in practice. ArrayList outperforms LinkedList in most situations, except for adding or removing elements at the beginning and end. Therefore, ArrayList is generally the best choice, unless a program requires frequent updates at the list’s edges.
 
+---
 
 ## Bibliography
 Class ArrayList<E>. (2025). Opgehaald van Oracle-Java™ Platform, Standard Edition 8: https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html
