@@ -2,10 +2,9 @@ import type {SignUpRequestDto} from '@/dto/request/signUpRequestDto'
 import type {SignUpResponseDto} from '@/dto/response/signUpResponseDto'
 import {SessionService} from './sessionService'
 import router from '@/router'
+import {API_CONFIG} from '@/config/api'
 
 export class SignupService {
-  private static readonly API_URL = 'http://localhost:8080/authentication/signUp'
-
   static async signUp(request: SignUpRequestDto): Promise<{
     data: SignUpResponseDto | string | null;
     status: number
@@ -16,7 +15,7 @@ export class SignupService {
     }
 
     try {
-      const response = await fetch(this.API_URL, {
+      const response = await fetch(`${API_CONFIG.BACKEND_URL}/authentication/signUp`, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify(formattedRequest)

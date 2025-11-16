@@ -46,7 +46,7 @@ class SessionServiceImplementationTest {
 
         // Set up a valid user
         validUser = new User();
-        validUser.setUserName("testUser");
+        validUser.setUsername("testUser");
         validUser.setUserType(UserType.user);
     }
 
@@ -65,7 +65,7 @@ class SessionServiceImplementationTest {
 
             // Verify the token contains expected user information
             JWToken decoded = sessionService.validateToken(token);
-            assertEquals(validUser.getUserName(), decoded.getCallName());
+            assertEquals(validUser.getUsername(), decoded.getCallName());
         }
 
         @Test
@@ -89,7 +89,7 @@ class SessionServiceImplementationTest {
             JWToken decoded = sessionService.validateToken(token);
 
             assertNotNull(decoded);
-            assertEquals(validUser.getUserName(), decoded.getCallName());
+            assertEquals(validUser.getUsername(), decoded.getCallName());
         }
 
         @Test
@@ -127,14 +127,14 @@ class SessionServiceImplementationTest {
             String token = sessionService.createSession(validUser);
             String username = sessionService.getUsernameFromSession(token);
 
-            assertEquals(validUser.getUserName(), username);
+            assertEquals(validUser.getUsername(), username);
         }
 
         @Test
         @DisplayName("Should retrieve correct user type from token")
         void shouldRetrieveCorrectUserType() {
             // Setup mock repository response
-            when(userRepository.getUsersByUserName(validUser.getUserName()))
+            when(userRepository.getUsersByUsername(validUser.getUsername()))
                     .thenReturn(List.of(validUser));
 
             String token = sessionService.createSession(validUser);
@@ -147,7 +147,7 @@ class SessionServiceImplementationTest {
         @DisplayName("Should throw exception when user not found for user type")
         void shouldThrowExceptionWhenUserNotFoundForType() {
             // Setup mock repository to return empty list
-            when(userRepository.getUsersByUserName(anyString()))
+            when(userRepository.getUsersByUsername(anyString()))
                     .thenReturn(Collections.emptyList());
 
             String token = sessionService.createSession(validUser);

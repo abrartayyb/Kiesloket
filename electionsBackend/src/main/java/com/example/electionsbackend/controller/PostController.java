@@ -1,24 +1,19 @@
 package com.example.electionsbackend.controller;
 
-//import ch.qos.logback.core.model.Model;
+import java.util.List;
 
-import com.example.electionsbackend.dto.request.PostDto;
-import com.example.electionsbackend.repository.PostRepository;
-import com.example.electionsbackend.service.serviceImplementation.PostServiceImpl;
-import com.example.electionsbackend.service.serviceInterface.SessionServiceInterface;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
-import org.springframework.http.ResponseEntity;
-import org.springframework.ui.Model;
-
-import com.example.electionsbackend.model.Post;
-import com.example.electionsbackend.service.serviceInterface.IPostService;
+import com.example.electionsbackend.util.AuthenticationUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-
-import org.springframework.stereotype.Controller;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import com.example.electionsbackend.dto.request.PostDto;
+import com.example.electionsbackend.model.Post;
+import com.example.electionsbackend.repository.PostRepository;
+import com.example.electionsbackend.service.serviceImplementation.PostServiceImpl;
+import com.example.electionsbackend.service.serviceInterface.IPostService;
+
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * Creates a REST controller under /api.
@@ -32,7 +27,8 @@ import java.util.List;
 @RestController
 @RequestMapping("/api")
 public class PostController {
-
+    @Autowired
+    private AuthenticationUtils authenticationUtils;
 
     @Autowired
     private PostRepository postRepository;
@@ -42,25 +38,20 @@ public class PostController {
     @Autowired
     private IPostService iPostService;
 
-    private final SessionServiceInterface sessionServiceInterface;
 
-    public PostController(IPostService service, SessionServiceInterface sessionServiceInterface) {
-//    this.service =service;
-        this.sessionServiceInterface = sessionServiceInterface;
+    public PostController(IPostService service) {
     }
 
 
     @PostMapping("/createPost")
     public ResponseEntity<?> create(@RequestBody PostDto dto, @RequestHeader("Authorization") String token) {
-        // Remove "Bearer " from token
-        String jwtToken = token.replace("Bearer ", "");
-
-        // Get username from session using session service
-        String username = sessionServiceInterface.getUsernameFromSession(jwtToken);
-        if (username == null) {
-            return ResponseEntity.status(HttpStatusCode.valueOf(401))
-                    .body("User not authenticated");
+        // Authenticate user using utility
+        AuthenticationUtils.AuthenticationResult authResult = authenticationUtils.authenticateUser(token);
+        if (!authResult.isAuthenticated()) {
+            return authResult.getErrorResponse();
         }
+
+        String username = authResult.getUsername();
 
         Post post = new Post();
         post.setTitle(dto.getTitle());
@@ -84,17 +75,4 @@ public class PostController {
             return ResponseEntity.notFound().build();
         }
     }
-
-//@PostMapping("/save")
-//    public Post savePost(
-//            @ModelAttribute Post post,
-//            Model model
-//                         ){
-//    service.savePost(post);
-//    int id = service.savePost(post).getPostId();
-//    String message = "Record with id : '"+id+"' is saved successfully !";
-//    model.addAttribute("message", message);
-//    return post;
-//}
-
 }
