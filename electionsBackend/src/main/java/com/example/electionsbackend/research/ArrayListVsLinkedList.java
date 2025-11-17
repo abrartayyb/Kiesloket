@@ -8,25 +8,28 @@ public class ArrayListVsLinkedList {
 
     public static void main(String[] args) {
        // the amount of elements
-         testSize(10000);
-         testSize(100000);
+         testSizes(10000);
+         testSizes(50000);
+         testSizes(100000);
+
 
     }
 
 
-        public static void testSize (int size){
+
+        public static void testSizes (int size){
 
             // arraylist
             List<Integer> arrayList = new ArrayList<>();
             for (int i = 0; i < size; i++) {
                 arrayList.add(i);
             }
+            System.out.println("There are " + size + "elements in this list");
 
             // Insert first
             long arrayFirstStart = System.nanoTime();
-            arrayList.add(0, 999);
+            arrayList.addFirst( 999);
             long arrayFirstEnd = System.nanoTime();
-            System.out.println("There are " + size + "elements in this list");
             System.out.println("ArrayList insert first: " + (arrayFirstEnd - arrayFirstStart) + "ns");
 
             long arrayTimeFirst = arrayFirstEnd - arrayFirstStart;
@@ -57,7 +60,7 @@ public class ArrayListVsLinkedList {
 
             // Insert first
             long linkedFirstStart = System.nanoTime();
-            linkedList.add(0, 999);
+            linkedList.addFirst(999);
             long linkedFirstEnd = System.nanoTime();
             System.out.println("LinkedList insert first: " + (linkedFirstEnd - linkedFirstStart) + "ns");
 
@@ -80,10 +83,6 @@ public class ArrayListVsLinkedList {
             System.out.println("LinkedList insert last: " + (linkedLastEnd - linkedLastStart) + "ns");
 
             long linkedTimeLast = linkedLastEnd - linkedLastStart;
-
-            // Difference in Insert operations for ArrayList and LinkedList
-            System.out.println("Difference first insert (ArrayList - LinkedList): " +
-                    ((arrayFirstEnd - arrayFirstStart) - (linkedFirstEnd - linkedFirstStart)) + "ns");
 
             long differenceFirst = arrayTimeFirst - linkedTimeStart;
             long differenceMiddle = arrayTimeMiddle - linkedTimeMiddle;
