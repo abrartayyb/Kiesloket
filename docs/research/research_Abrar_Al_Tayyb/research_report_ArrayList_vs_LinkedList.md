@@ -6,9 +6,9 @@ To understand more about these two lists, the following main question is posed: 
 
 Three sub-questions were developed to answer this question: 
 
-**1.1:** Which factors influence the efficiency of the two list? 
-**1.2:** When is it better to use a LinkedList or an ArrayList?  
-**1.3:** Which of the lists is more efficient for a particular type of operations?
+- **1.1:** Which factors influence the efficiency of the two list? 
+- **1.2:** When is it better to use a LinkedList or an ArrayList?  
+- **1.3:** Which of the lists is more efficient for a particular type of operations?
 
 This study used both literature research and data analysis. 
 Theoretical sources were collected to explain how ArrayList and LinkedList work internally, while simple code tests were written to measure and compare their performance. 
