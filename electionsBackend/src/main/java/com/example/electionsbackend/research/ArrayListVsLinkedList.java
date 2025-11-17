@@ -7,28 +7,25 @@ import java.util.List;
 public class ArrayListVsLinkedList {
 
     public static void main(String[] args) {
-       // the amount of elements
-         testSizes(10000);
-         testSizes(50000);
-         testSizes(100000);
+        // the amount of elements
+        int[] sizes = {10000, 50000, 100000};
 
 
-    }
-
-
-
-        public static void testSizes (int size){
-
-            // arraylist
+        for (int size : sizes) {
             List<Integer> arrayList = new ArrayList<>();
+            List<Integer> linkedList = new LinkedList<>();
             for (int i = 0; i < size; i++) {
                 arrayList.add(i);
+                linkedList.add(i);
+
             }
+
+
             System.out.println("There are " + size + "elements in this list");
 
             // Insert first
             long arrayFirstStart = System.nanoTime();
-            arrayList.addFirst( 999);
+            arrayList.addFirst(999);
             long arrayFirstEnd = System.nanoTime();
             System.out.println("ArrayList insert first: " + (arrayFirstEnd - arrayFirstStart) + "ns");
 
@@ -52,11 +49,6 @@ public class ArrayListVsLinkedList {
 
             long arrayTimeLast = arrayLastEnd - arrayLastStart;
 
-            // linkedlist
-            List<Integer> linkedList = new LinkedList<>();
-            for (int i = 0; i < size; i++) {
-                linkedList.add(i);
-            }
 
             // Insert first
             long linkedFirstStart = System.nanoTime();
@@ -96,5 +88,7 @@ public class ArrayListVsLinkedList {
 
         }
     }
+
+}
 
 
