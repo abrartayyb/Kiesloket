@@ -56,7 +56,7 @@ In theory, adding to the end of both lists is O(1), but as Oracle points out in 
 
 ![alt text](image-1.png)
 O(1) takes the same time no matter the size.
-O(n) execution time increases linearly with the input size.
+O(n) execution time increases linearly with the input size.git push
 
 (Ellison, 2025)
 
