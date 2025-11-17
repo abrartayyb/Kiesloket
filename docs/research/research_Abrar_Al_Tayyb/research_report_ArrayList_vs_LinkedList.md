@@ -15,11 +15,11 @@ This study used both literature research and data analysis. Theoretical sources 
 
 In Java we can store data in many ways, but two of the most common list types are ArrayList and LinkedList. Both belong to the java collections framework and allow us to store and manage groups of elements easily.
 
-ArrayList in Java is a resizable array (an array is a data structure that stores a collection of similar data elements at contiguous memory locations) from the `java.util` package (java.util Package is a java standard Library, it provides a wide range of utility classes and interfaces) that can grow or shrink automatically as elements are added or removed, unlike a regular array with a fixed size. (Class ArrayList<E>, 2025)
+ArrayList in Java is a resizable array (an array is a data structure that stores a collection of similar data elements at contiguous memory locations) from the `java.util` package (java.util Package is a java standard Library, it provides a wide range of utility classes and interfaces) that can grow or shrink automatically as elements are added or removed, unlike a regular array with a fixed size. (Ellison, Class ArrayList<E>, 2025)
 
 So instead of having an array, LinkedList on the other hand has a group of elements called nodes. Each element is called a node and each node in the list has a reference to the next node. There are two types of linked lists: singly and doubly LinkedList. In a singly LinkedList, there is only a reference from one node to the next, starting from the head of the list. This means you can only move in one direction through the elements.
 
-In this research, only the doubly LinkedList will be discussed because this is the structure that the Java LinkedList class uses. In a doubly LinkedList, each node has a reference to both the next and previous element in the list, which makes it possible to move forward and backward through the list. The list starts with a reference to the first element (the head) and ends with reference to the last element (the tail). (Class LinkedList<E>, 2025)
+In this research, only the doubly LinkedList will be discussed because this is the structure that the Java LinkedList class uses. In a doubly LinkedList, each node has a reference to both the next and previous element in the list, which makes it possible to move forward and backward through the list. The list starts with a reference to the first element (the head) and ends with reference to the last element (the tail). (Ellison, Class LinkedList<E>, 2025)
 
 Even though ArrayList and LinkedList look similar when you use them in code, they work differently behind scenes.
 
@@ -86,8 +86,8 @@ ArrayList and LinkedList perform differently because of how they store data inte
 ## References
 Class ArrayList<E>. (2025). Got from Oracle-Java™ Platform, Standard Edition 8: https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html
 Class LinkedList<E>. (2025). Got from Oracle: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedList.html
-Ellison, L. (2025, March 3). Choosing the Right Implementation Between ArrayList and LinkedList. Opgehaald van Oracle: https://dev.java/learn/api/collections-framework/arraylist-vs-linkedlist/
-Somers, J. (2021, 09 13). Algorithms and Data Structures. Opgehaald van Dlo: https://dlo.mijnhva.nl/d2l/le/lessons/691624/topics/2705414
+Ellison, L. (2025, March 3). Choosing the Right Implementation Between ArrayList and LinkedList. Got from Oracle: https://dev.java/learn/api/collections-framework/arraylist-vs-linkedlist/
+Somers, J. (2021, 09 13). Algorithms and Data Structures. Got from Dlo: https://dlo.mijnhva.nl/d2l/le/lessons/691624/topics/2705414
 
 
 
