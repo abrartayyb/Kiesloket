@@ -55,6 +55,8 @@ In theory, adding to the end of both lists is O(1), but as Oracle points out in 
 (Pointer chasing is that the computer has to jump from one node to another. The CPU has a small memory, if the data is not in the cache, then it has to get it from the slow RAM memory.) (Ellison, 2025)
 
 ![alt text](image-1.png)
+O(1) takes the same time no matter the size.
+O(n) execution time increases linearly with the input size.
 
 (Ellison, 2025)
 
