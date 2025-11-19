@@ -24,13 +24,14 @@ export async function getPartyVotesResult(
 }
 
 
-async function getPartyVotesByContestName(
+export async function getPartyVotesByContestName(
   electionId: string,
   contestName: string
 ): Promise<partyVotesResultResponseDto[]> {
   try {
-    const res = await fetch(`http://localhost:8081/api/constituencies/${electionId}/?contestName/contestName=${contestName}`);
-    if(!res.ok){
+    const res = await fetch(
+      `http://localhost:8081/api/constituencies/${electionId}/contestName?contestName=${contestName}`
+    );    if(!res.ok){
       throw new Error(`Could not fetch party votes from API`);
     }
     return res.ok ?((await res.json()) as partyVotesResultResponseDto[]) : [];
