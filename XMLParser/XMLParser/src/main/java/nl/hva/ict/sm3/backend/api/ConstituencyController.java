@@ -21,9 +21,9 @@ public class ConstituencyController {
 
     @GetMapping
     public ResponseEntity<List<ConstituencyVotes>> getAll() {
-        try{
+        try {
             return ResponseEntity.ok(constituencyService.getAllConstituencies()); // returns 200 + body.
-        } catch (Exception e){
+        } catch (Exception e) {
             return ResponseEntity.notFound().build(); //fallback to 404 on error.
         }
 
@@ -39,23 +39,48 @@ public class ConstituencyController {
             List<ConstituencyVotes> entities = constituencyService.getByElection(electionId);
             // empty list for the records
             List<ConstituencyRecord> list = new ArrayList<>();
-           for(ConstituencyVotes  entity : entities){
-               ConstituencyRecord constituencyRecord = new ConstituencyRecord(
-               entity.getId(),
-               entity.getRegisteredName(),
-               entity.getVotes(),
-                       entity.getContestName()
-               );
-               // add record to the list
-           list.add(constituencyRecord);
+            for (ConstituencyVotes entity : entities) {
+                ConstituencyRecord constituencyRecord = new ConstituencyRecord(
+                        entity.getId(),
+                        entity.getRegisteredName(),
+                        entity.getVotes(),
+                        entity.getContestName()
+                );
+                // add record to the list
+                list.add(constituencyRecord);
 
-           }
-           // return the list back as json
-           return ResponseEntity.ok(list);
-        } catch (Exception e){
+            }
+            // return the list back as json
+            return ResponseEntity.ok(list);
+        } catch (Exception e) {
             return ResponseEntity.notFound().build();
         }
     }
 
+    @GetMapping("/{electionId}/contestName")
+    public ResponseEntity<List<ConstituencyRecord>> getByContestName(
+            @PathVariable String electionId,
+            @RequestParam String contestName) {
 
+        try {
+            List<ConstituencyVotes> entities = constituencyService.getByContestName(electionId, contestName);
+
+            List<ConstituencyRecord> list = new ArrayList<>();
+            for (ConstituencyVotes entity : entities) {
+                list.add(new ConstituencyRecord(
+                        entity.getId(),
+                        entity.getRegisteredName(),
+                        entity.getVotes(),
+                        entity.getContestName()
+                ));
+
+            }
+
+
+            return ResponseEntity.ok(list);
+        } catch (Exception e) {
+            return ResponseEntity.notFound().build();
+        }
+
+    }
 }

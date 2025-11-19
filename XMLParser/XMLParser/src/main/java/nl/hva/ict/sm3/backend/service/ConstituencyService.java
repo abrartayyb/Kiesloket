@@ -29,9 +29,9 @@ public class ConstituencyService{
     }
 
 
-    public List<ConstituencyVotes> getByContestName(String contestName) {
+    public List<ConstituencyVotes> getByContestName(String contestName, String electionId) {
 
-        return conRepo.findAllByContestName(contestName);
+        return conRepo.findAllByElection_IdAndContestName(contestName,  electionId);
     }
 
 }
