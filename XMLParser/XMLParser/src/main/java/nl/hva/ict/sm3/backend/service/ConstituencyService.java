@@ -87,7 +87,7 @@ public class ConstituencyService{
         return list.stream()
                 .sorted((a, b) -> b.getVotes() - a.getVotes()) // sort by voes DESC
                 .limit(3)  // take top 3
-                .map(v -> new HomePartyRecord(v.getRegisteredName(), v.getVotes()))// convert entity to dto(record)
+                .map(v -> new HomePartyRecord(v.getRegisteredName(), v.getVotes(), v.getContestName()))// convert entity to dto(record)
                 .toList();
     }catch(Exception e){
         e.printStackTrace();
