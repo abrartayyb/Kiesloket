@@ -19,19 +19,55 @@ public class ConstituencyService{
     }
 
     public List<ConstituencyVotes>getAllConstituencies() {
-        // Fetch all data
-       return conRepo.findAll();
+        try {
+            List<ConstituencyVotes> result = conRepo.findAll();
+            // check: if data exist
+            if(result.isEmpty()) {
+                System.out.println("No Constituency votes found in the database");
+                return List.of(); // return an empty list.
+            }
+            return result;
+        } catch (Exception e) {
+            // for diagnosing exceptions, where and what happened.
+            e.printStackTrace();
+            return List.of();
+        }
+
 
     }
 
     public List<ConstituencyVotes> getByElection(String electionId) {
-        return conRepo.findAllByElection_Id(electionId);
+        try{
+            List<ConstituencyVotes> electionResult = conRepo.findAllByElection_Id(electionId);
+
+            if(electionResult.isEmpty()) {
+                System.out.println("No Constituency votes found in the database");
+                return List.of();
+
+            }
+            return electionResult;
+        } catch(Exception e) {
+            e.printStackTrace();
+            return List.of();
+        }
+
     }
 
 
     public List<ConstituencyVotes> getByContestName(String contestName, String electionId) {
+        try{
+            List<ConstituencyVotes> contestResult =conRepo.findAllByElection_IdAndContestName(contestName, electionId);
 
-        return conRepo.findAllByElection_IdAndContestName(contestName,  electionId);
+            if(contestResult.isEmpty()) {
+                System.out.println("No Constituency votes found in the database");
+                return List.of();
+            }
+            return contestResult;
+        } catch(Exception e){
+            e.printStackTrace();
+            return List.of();
+        }
+
     }
 
 }
