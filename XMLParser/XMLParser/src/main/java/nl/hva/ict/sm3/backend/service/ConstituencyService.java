@@ -1,5 +1,6 @@
 package nl.hva.ict.sm3.backend.service;
 
+import nl.hva.ict.sm3.backend.Dto.record.HomePartyRecord;
 import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
 import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
 import nl.hva.ict.sm3.backend.repository.ResultRepository;
@@ -54,9 +55,9 @@ public class ConstituencyService{
     }
 
 
-    public List<ConstituencyVotes> getByContestName(String contestName, String electionId) {
+    public List<ConstituencyVotes> getByContestName(String electionId, String contestName) {
         try{
-            List<ConstituencyVotes> contestResult =conRepo.findAllByElection_IdAndContestName(contestName, electionId);
+            List<ConstituencyVotes> contestResult =conRepo.findAllByElection_IdAndContestName(electionId, contestName);
 
             if(contestResult.isEmpty()) {
                 System.out.println("No Constituency votes found in the database");
@@ -69,5 +70,31 @@ public class ConstituencyService{
         }
 
     }
+
+    public List<HomePartyRecord> getTopParties(String electionId, String contestName) {
+
+        try{
+            // fetch entities from db
+        List<ConstituencyVotes> list =
+                conRepo.findAllByElection_IdAndContestName(electionId, contestName);
+
+        if(list.isEmpty()) {
+            System.out.println("No Constituency votes found in the database");
+            return List.of();
+        }
+
+        // convert, sort and take top 3 votes
+        return list.stream()
+                .sorted((a, b) -> b.getVotes() - a.getVotes()) // sort by voes DESC
+                .limit(3)  // take top 3
+                .map(v -> new HomePartyRecord(v.getRegisteredName(), v.getVotes()))// convert entity to dto(record)
+                .toList();
+    }catch(Exception e){
+        e.printStackTrace();
+        return List.of();
+        }
+    }
+
+
 
 }
