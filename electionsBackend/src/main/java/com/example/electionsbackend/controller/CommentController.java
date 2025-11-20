@@ -1,5 +1,7 @@
 package com.example.electionsbackend.controller;
 
+import com.example.electionsbackend.util.AuthenticationUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -17,25 +19,24 @@ import com.example.electionsbackend.dto.response.ExistingCommentDto;
 import com.example.electionsbackend.model.dataModel.PaginationRequest;
 import com.example.electionsbackend.model.dataModel.PagingResult;
 import com.example.electionsbackend.service.serviceInterface.CommentServiceInterface;
-import com.example.electionsbackend.service.serviceInterface.SessionServiceInterface;
 
 @Controller
 @RequestMapping("/api")
 public class CommentController {
     private final CommentServiceInterface commentServiceInterface;
-    private final SessionServiceInterface sessionServiceInterface;
 
-    public CommentController(CommentServiceInterface commentServiceInterface,
-                             SessionServiceInterface sessionServiceInterface) {
+    @Autowired
+    private AuthenticationUtils authenticationUtils;
+
+    public CommentController(CommentServiceInterface commentServiceInterface) {
         this.commentServiceInterface = commentServiceInterface;
-        this.sessionServiceInterface = sessionServiceInterface;
     }
 
     private boolean isValidSortField(String field) {
         // Add all valid field names from Comment entity
         return field != null && (
                 field.equals("commentId") ||
-                        field.equals("postId") ||
+                        field.equals("post") ||
                         field.equals("user") ||
                         field.equals("commentContent") ||
                         field.equals("publishingDate")
@@ -47,7 +48,7 @@ public class CommentController {
      * with the id from the request url (and status code 200)
      * Else it should return the propper exception message. (500 if something went
      * wrong server side, 400 if bad request)
-     *
+     * <p>
      * Structuring of this has mostly been based on these sources:
      * - https://www.baeldung.com/spring-data-jpa-pagination-sorting
      * - https://ardijorganxhi.medium.com/implement-pagination-at-your-spring-boot-application-a540270b5f60
@@ -110,15 +111,13 @@ public class CommentController {
                                               @RequestBody NewCommentDto newCommentDto,
                                               @RequestHeader("Authorization") String token) {
         try {
-            // Remove "Bearer " from token
-            String jwtToken = token.replace("Bearer ", "");
-
-            // Get username from session using session service
-            String username = sessionServiceInterface.getUsernameFromSession(jwtToken);
-            if (username == null) {
-                return ResponseEntity.status(HttpStatusCode.valueOf(401))
-                        .body("User not authenticated");
+            // Authenticate user using utility
+            AuthenticationUtils.AuthenticationResult authResult = authenticationUtils.authenticateUser(token);
+            if (!authResult.isAuthenticated()) {
+                return authResult.getErrorResponse();
             }
+
+            String username = authResult.getUsername();
 
             // Set username in DTO to use in comment service
             newCommentDto.setUsername(username);
