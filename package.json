@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@highcharts/map-collection": "^2.3.2",
+    "highcharts": "^12.4.0",
+    "highcharts-vue": "^2.0.1"
+  }
+}
