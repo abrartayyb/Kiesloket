@@ -32,7 +32,6 @@ public class National {
 
     public National(String name) {
         this.name = name;
-//        this.regionNumber = regionNumber;
     }
 
     // Getters and setters
@@ -40,9 +39,6 @@ public class National {
 
     public void setId(long id) { this.id = id; }
 
-//    public long getRegionNumber() { return regionNumber; }
-//
-//    public void setRegionNumber(long regionNumber) { this.regionNumber = regionNumber; }
 
     public String getName() { return name; }
 

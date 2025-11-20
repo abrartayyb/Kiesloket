@@ -90,10 +90,7 @@ public class Election {
         mcv.setElection(this);
         this.municipalityCandidateVotes.add(mcv);
     }
-//    public List<Candidate> getCandidate() {
-//        return candidate;
-//    }
-    //test
+
     @Override
     public String toString() {
         return null;
