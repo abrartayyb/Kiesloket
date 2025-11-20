@@ -1,6 +1,7 @@
 package nl.hva.ict.sm3.backend.api;
 
 import nl.hva.ict.sm3.backend.Dto.record.ConstituencyRecord;
+import nl.hva.ict.sm3.backend.Dto.record.HomePartyRecord;
 import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
 import nl.hva.ict.sm3.backend.service.ConstituencyService;
 import org.springframework.http.ResponseEntity;
@@ -83,4 +84,20 @@ public class ConstituencyController {
         }
 
     }
+    @GetMapping("/{electionId}/{contestName}/home")
+    public ResponseEntity<List<HomePartyRecord>> getByTopParties(
+            @PathVariable String electionId,
+            @PathVariable  String contestName ) {
+        try{
+            // call the service to fetch the top 3 paties for the given election and contest.
+            List<HomePartyRecord> result = constituencyService.getTopParties(electionId, contestName);
+            return ResponseEntity.ok(result);
+
+        } catch(Exception e){
+            e.printStackTrace();
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+
 }
