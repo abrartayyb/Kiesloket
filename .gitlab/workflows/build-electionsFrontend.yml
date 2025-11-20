@@ -1,0 +1,51 @@
+image: node:22
+
+.npm-cache:
+  cache:
+    key:
+      files:
+        - frontend/package-lock.json
+      prefix: npm
+    paths:
+      - frontend/node_modules/
+      - frontend/dist/
+
+build-frontend:
+  stage: build
+  extends: .npm-cache
+  script:
+    - cd frontend
+    - npm ci
+    # Build
+    - npm run build
+  artifacts:
+    paths:
+      - frontend/node_modules/
+      - frontend/dist/
+
+test-frontend:
+  stage: test
+  needs: [ build-frontend ]
+  extends: .npm-cache
+  script:
+    - cd frontend
+    - npm run test:unit
+  artifacts:
+    paths:
+      - frontend/coverage
+    reports:
+      junit: frontend/coverage/junit-*.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: frontend/coverage/cobertura-coverage.xml
+
+test-e2e-frontend:
+  stage: test
+  allow_failure: true
+  needs: [ build-frontend ]
+  extends: .npm-cache
+  image: mcr.microsoft.com/playwright:v1.55.0-noble
+  script:
+    - cd frontend
+    - npx playwright install
+    - npm run test:e2e

@@ -1,0 +1,20 @@
+image: maven:latest
+
+cache:
+  paths:
+    - backend/target/
+
+build-backend:
+  stage: build
+  image: maven:latest
+  script:
+    - cd backend
+    - mvn verify
+
+test-backend:
+  stage: test
+  needs: [ build-backend ]
+  image: maven:latest
+  script:
+    - cd backend
+    - mvn test
