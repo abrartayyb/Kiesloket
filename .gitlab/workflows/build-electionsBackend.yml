@@ -2,19 +2,19 @@ image: maven:latest
 
 cache:
   paths:
-    - backend/target/
+    - electionsBackend/target/
 
-build-backend:
+build-electionsBackend:
   stage: build
   image: maven:latest
   script:
-    - cd backend
+    - cd electionsBackend
     - mvn verify
 
-test-backend:
+test-electionsBackend:
   stage: test
-  needs: [ build-backend ]
+  needs: [ build-electionsBackend ]
   image: maven:latest
   script:
-    - cd backend
+    - cd electionsBackend
     - mvn test
