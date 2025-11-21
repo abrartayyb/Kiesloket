@@ -3,7 +3,7 @@ import type {partyVotesResultResponseDto} from "@/dto/response/partyVotesResultR
 export async function loadAllTopThree( electionId: string):
   Promise<Record<string, partyVotesResultResponseDto[]>> {
   try {
-    const response = await fetch(`http://localhost:8080/api/constituencies/${electionId}/home`);
+    const response = await fetch(`http://localhost:8081/api/constituencies/${electionId}/home`);
 
     if (!response.ok) {
       throw new Error(response.statusText);

@@ -12,11 +12,15 @@ import {loadAllTopThree} from "@/service/HomeService.ts";
 
 // object where key = contestName, value= array of 3 parties
 const topThree = ref<Record<string,partyVotesResultResponseDto[]>>({});
-
+const activeIndex = ref(0);
 const electionId = "TK2023";
 
 onMounted(async() =>{
   topThree.value = await loadAllTopThree(electionId);
+
+  setInterval(() => {
+    activeIndex.value++;
+  }, 4000);
 
 });
 
@@ -41,14 +45,17 @@ onMounted(async() =>{
   </section>
   <section class="top-three">
     <h2>Top 3 per kieskring</h2>
-    <div v-for="(parties, contestName) in topThree" :key="contestName" class="contest-block">
-      <h3>{{contestName}}</h3>
-      <ul>
-        <li v-for="party in parties" :key="party.registeredName">
+    <div v-if="Object.keys(topThree).length">
+      <div class="contest-block">
+        <h3>{{ Object.keys(topThree)[activeIndex % Object.keys(topThree).length] }}</h3>
+
+        <ul>
+        <li v-for="party in topThree[Object.keys(topThree)[activeIndex % Object.keys(topThree).length]]" :key="party.registeredName">
           {{party.registeredName}} - {{party.votes}} stemmen
         </li>
       </ul>
 
+    </div>
     </div>
   </section>
 
@@ -111,6 +118,22 @@ onMounted(async() =>{
   box-shadow: 0 4px 6px rgba(0, 0, 0, .08);
 
 }
+
+.top-three {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: #f7f9fc;
+  border-radius: 20px;
+}
+
+.contest-block {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
 
 </style>
 
