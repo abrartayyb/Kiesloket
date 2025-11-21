@@ -6,6 +6,7 @@ import java.util.Date;
 
 import javax.crypto.spec.SecretKeySpec;
 
+import com.example.electionsbackend.model.UserType;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jws;
@@ -25,21 +26,30 @@ public class JWToken {
     private static final String JWT_CALLNAME_CLAIM = "sub";
     private static final String JWT_ISSUER_CLAIM = "iss";
     public static final String JWT_ATTRIBUTE_NAME = "jwtoken";
+    private static final String JWT_ATTRIBUTE_ROLE = "role";
 
     private final String callName;
+private final UserType role;
 
-    public JWToken(String callName) {
+    public JWToken(String callName, UserType role) {
         this.callName = callName;
+        this.role = role;
     }
 
     public String getCallName() {
         return callName;
     }
 
+
+    public UserType getRole() {
+        return role;
+    }
+
     public String encode(String issuer, String passphrase, int expiration) {
         Key key = getKey(passphrase);
         return Jwts.builder()
                 .claim(JWT_CALLNAME_CLAIM, this.callName)
+                .claim(JWT_ATTRIBUTE_ROLE, this.role)
                 .setIssuer(issuer)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + expiration * 1000L))
@@ -65,7 +75,8 @@ public class JWToken {
         }
         // build token from the extracted claims - only using username
         JWToken jwToken = new JWToken(
-                claims.get(JWT_CALLNAME_CLAIM).toString()
+                claims.get(JWT_CALLNAME_CLAIM).toString(),
+                claims.get("role", UserType.class)
         );
         return jwToken;
     }
