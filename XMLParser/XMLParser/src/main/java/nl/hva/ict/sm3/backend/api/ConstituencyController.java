@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/constituencies")
@@ -84,20 +85,23 @@ public class ConstituencyController {
         }
 
     }
-    @GetMapping("/{electionId}/{contestName}/home")
-    public ResponseEntity<List<HomePartyRecord>> getByTopParties(
-            @PathVariable String electionId,
-            @PathVariable  String contestName ) {
-        try{
-            // call the service to fetch the top 3 paties for the given election and contest.
-            List<HomePartyRecord> result = constituencyService.getTopParties(electionId, contestName);
-            return ResponseEntity.ok(result);
 
-        } catch(Exception e){
+
+    @GetMapping("/{electionId}/home")
+    public ResponseEntity<Map<String, List<HomePartyRecord>>> getAllTopThree(
+            @PathVariable String electionId) {
+
+        try {
+            // call the service, get the Map with all top 3
+            return ResponseEntity.ok(
+                    constituencyService.getAllTopThree(electionId)
+            );
+        } catch (Exception e) {
             e.printStackTrace();
-            return ResponseEntity.notFound().build();
+            return ResponseEntity.badRequest().build();
         }
     }
+
 
 
 }
