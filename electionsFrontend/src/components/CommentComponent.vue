@@ -15,6 +15,9 @@ export default defineComponent({
   setup(props) {
     const commentService = new CommentService()
     const comments = ref<ExistingCommentDto[]>([])
+    const handleCommentAction = (comment: ExistingCommentDto) => {
+      console.log("Button clicked for:", comment)
+    }
     const currentPage = ref(0)
     const totalPages = ref(0)
     const pageSize = 10
@@ -64,6 +67,7 @@ export default defineComponent({
 
     return {
       comments,
+      handleCommentAction,
       currentPage,
       totalPages,
       handlePageChange,
@@ -99,6 +103,9 @@ export default defineComponent({
           <span class="date">{{ formatDate(comment.publishingDate.toString()) }}</span>
         </div>
         <div class="comment-content">{{ comment.commentContent }}</div>
+        <div class="comment-actions">
+          <button @click="handleCommentAction(comment)">Delete</button>
+        </div>
       </div>
     </div>
 
