@@ -42,31 +42,37 @@ onMounted(async() =>{
         <RouterLink to="/partyVotesResult" class="btn">Totale Verkiezingsuitslagen</RouterLink>
       </div>
     </div>
-  </section>
-  <section class="top-three">
-    <h2>Top 3 per kieskring</h2>
-    <div v-if="Object.keys(topThree).length">
-      <div class="contest-block">
-        <h3>{{ Object.keys(topThree)[activeIndex % Object.keys(topThree).length] }}</h3>
+    <div class="top-three">
+      <h2>Top 3 per kieskring</h2>
 
-        <ul>
-        <li v-for="party in topThree[Object.keys(topThree)[activeIndex % Object.keys(topThree).length]]" :key="party.registeredName">
-          {{party.registeredName}} - {{party.votes}} stemmen
-        </li>
-      </ul>
+      <div v-if="Object.keys(topThree).length">
+        <div class="contest-block">
+          <h3>{{ Object.keys(topThree)[activeIndex % Object.keys(topThree).length] }}</h3>
 
-    </div>
+          <ul>
+            <li
+              v-for="party in topThree[Object.keys(topThree)[activeIndex % Object.keys(topThree).length]]"
+              :key="party.registeredName"
+            >
+              {{ party.registeredName }} - {{ party.votes }} stemmen
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
 </template>
 
 <style scoped>
+
 .grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  justify-content: center;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2rem;
+  max-width: 1200px;
   padding: 2rem;
+  margin: 0 auto;
 }
 
 .hero {
@@ -75,10 +81,23 @@ onMounted(async() =>{
   border-radius: 20px;
   padding: 3rem 2rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
-  max-width: 900px;
-  margin: 0 auto;
-  text-align: left;
 }
+
+.top-three {
+  background: #f7f9fc;
+  border-radius: 20px;
+  padding: 2rem;
+  height: fit-content;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.contest-block {
+  padding: 1rem;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
 
 .hero h1 {
   line-height: 1.2;
@@ -117,21 +136,6 @@ onMounted(async() =>{
   transform: translateY(-1px);
   box-shadow: 0 4px 6px rgba(0, 0, 0, .08);
 
-}
-
-.top-three {
-  margin-top: 3rem;
-  padding: 2rem;
-  background: #f7f9fc;
-  border-radius: 20px;
-}
-
-.contest-block {
-  margin-bottom: 2rem;
-  padding: 1rem;
-  background: white;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 }
 
 
