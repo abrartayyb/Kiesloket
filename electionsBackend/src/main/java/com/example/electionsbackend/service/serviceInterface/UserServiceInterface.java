@@ -1,5 +1,5 @@
 package com.example.electionsbackend.service.serviceInterface;
 
 public interface UserServiceInterface {
-    String checkUserRole(String userName);
+    String checkUserRole(String username);
 }

@@ -52,7 +52,7 @@ public class SessionServiceImplement implements SessionServiceInterface {
             throw new IllegalStateException("Cannot create session: JWT secret is not configured (app.jwt.secret)");
         }
         // Uses username as the unique identifier - no need for separate account ID
-        JWToken jwToken = new JWToken(user.getUserName());
+        JWToken jwToken = new JWToken(user.getUsername());
         return jwToken.encode(jwtIssuer, jwtSecret, jwtExpiration);
     }
 
@@ -74,7 +74,7 @@ public class SessionServiceImplement implements SessionServiceInterface {
     @Override
     public UserType getUserTypeFromSession(String token) {
         JWToken jwToken = validateToken(token);
-        List<User> users = userRepository.getUsersByUserName(jwToken.getCallName());
+        List<User> users = userRepository.getUsersByUsername(jwToken.getCallName());
         if (!users.isEmpty()) {
             return users.get(0).getUserType();
         }

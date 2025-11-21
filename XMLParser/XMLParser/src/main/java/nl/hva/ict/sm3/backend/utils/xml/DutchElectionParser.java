@@ -65,6 +65,9 @@ public class DutchElectionParser {
         this.constituencyVotesTransformer = constituencyVotesTransformer;
         this.municipalityVotesTransformer = municipalityVotesTransformer;
     }
+//    public DutchDefinitionParser(DefinitionTransformer definitionTransformer){
+//        this.definitionTransformer = definitionTransformer;
+//    }
 
     /**
      * Traverses all the folders within the specified folder and calls the appropriate methods of the transformer.

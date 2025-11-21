@@ -1,16 +1,15 @@
 import type {LogInRequestDto} from '@/dto/request/logInRequestDto'
 import type {LogInResponseDto} from '@/dto/response/logInResponseDto'
 import {SessionService} from './sessionService'
+import {API_CONFIG} from '@/config/api'
 
 export class LogInService {
-  private static readonly API_URL = 'http://localhost:8080/authentication/logIn'
-
   static async logIn(request: LogInRequestDto): Promise<{
     data: LogInResponseDto | null
     status: number
     sessionCreated: boolean
   }> {
-    const response = await fetch(this.API_URL, {
+    const response = await fetch(`${API_CONFIG.BACKEND_URL}/authentication/logIn`, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify(request)

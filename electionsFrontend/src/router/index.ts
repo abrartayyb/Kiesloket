@@ -7,7 +7,7 @@ const AboutView = () => import('../views/AboutView.vue')
 const ForumOverviewView = () => import('../views/ForumOverviewView.vue')
 const PostCard = () => import('../components/PostCard.vue')
 const PostDetailView = () => import('../views/PostDetailView.vue')
-
+const MunicipalityMapView = () => import('../views/MunicipalityMapView.vue')
 // Define routes
 const routes = [
   {
@@ -44,6 +44,11 @@ const routes = [
     path: '/logIn',
     name: 'login',
     component: () => import('../views/LogInView.vue'),
+  },
+  {
+    path: '/municipalityMap',
+    name: 'municipalitymap',
+    component: MunicipalityMapView,
   },
   {
     path: '/signUp',
