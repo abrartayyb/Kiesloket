@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import {onMounted, ref} from "vue";
+import type {partyVotesResultResponseDto} from "@/dto/response/partyVotesResultResponseDto.ts";
+import {loadAllTopThree} from "@/service/HomeService.ts";
+
 
 /**
  *On page load, it fetches "partijen.json" into a reactive list.
@@ -7,6 +10,15 @@ import {onMounted, ref} from "vue";
  *The right side shows the top 5 parties (name and seats) using slice(0, 5).
  */
 
+// object where key = contestName, value= array of 3 parties
+const topThree = ref<Record<string,partyVotesResultResponseDto[]>>({});
+
+const electionId = "TK2023";
+
+onMounted(async() =>{
+  topThree.value = await loadAllTopThree(electionId);
+
+});
 
 </script>
 
@@ -27,6 +39,19 @@ import {onMounted, ref} from "vue";
       </div>
     </div>
   </section>
+  <section class="top-three">
+    <h2>Top 3 per kieskring</h2>
+    <div v-for="(parties, contestName) in topThree" :key="contestName" class="contest-block">
+      <h3>{{contestName}}</h3>
+      <ul>
+        <li v-for="party in parties" :key="party.registeredName">
+          {{party.registeredName}} - {{party.votes}} stemmen
+        </li>
+      </ul>
+
+    </div>
+  </section>
+
 </template>
 
 <style scoped>
