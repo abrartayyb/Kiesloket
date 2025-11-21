@@ -13,5 +13,5 @@ stages:
 
 include:
   - ".gitlab/workflows/build-docs.yml"
-  - ".gitlab/workflows/build-backend.yml"
-  - ".gitlab/workflows/build-frontend.yml"
+  - ".gitlab/workflows/build-electionsBackend.yml"
+  - ".gitlab/workflows/build-electionsFrontend.yml"

@@ -53,13 +53,14 @@ async function register() {
         isPositiveResponse.value = true
       }
     } else {
-      // Handle HTTP error status codes
-      if (data && typeof data === 'object' && 'returnMessage' in data) {
-        responseMessage.value = data.returnMessage
+      if (data && typeof data === 'object' && 'message' in data && typeof data.message === 'string') {
+        responseMessage.value = data.message
+      } else if (data && typeof data === 'object' && 'returnMessage' in data && typeof data.returnMessage === 'string') {
+        responseMessage.value = data.returnMessage;
       } else if (data && typeof data === 'string') {
         responseMessage.value = data
       } else {
-        responseMessage.value = `Server error: ${status}`
+        responseMessage.value = 'An error occurred. Please try again.'
       }
       isPositiveResponse.value = false
     }
