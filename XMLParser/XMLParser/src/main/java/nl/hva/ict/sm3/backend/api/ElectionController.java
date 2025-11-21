@@ -29,7 +29,8 @@ public class ElectionController {
      * @param folderName the name of the folder that contains the XML result files. If none is provided the value from
      *                   the electionId is used.
      * @return Election if the results have been processed successfully. Please be sure yoy don't output all the data!
-     * Just the general data about the election should be sent back to the front-end!<br/>
+     * Just the general data about the election should be sent back to the front-end!
+
      * <i>If you want to return something else please feel free to do so!</i>
      */
     @PostMapping("{electionId}")
