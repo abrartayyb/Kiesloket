@@ -7,6 +7,7 @@ interface JWTPayload {
   iss: string       // issuer
   exp: number       // expiration timestamp
   iat: number       // issued at timestamp
+  role: string
 }
 
 /**
@@ -153,6 +154,14 @@ export class SessionService {
       console.error('Request failed:', error)
       throw error
     }
+  }
+
+  static getUserRole(): string | null {
+    const token = this.getToken()
+    if (!token) return null
+
+    const payload = this.parseToken(token)
+    return payload?.role ?? null
   }
 }
 

@@ -2,6 +2,7 @@
 import {defineComponent, ref, onMounted, watch} from 'vue'
 import {CommentService} from '@/service/commentService'
 import type {ExistingCommentDto} from '@/dto/response/existingCommentDto.ts'
+import { SessionService } from '@/service/sessionService'
 
 export default defineComponent({
   name: 'CommentList',
@@ -15,6 +16,8 @@ export default defineComponent({
   setup(props) {
     const commentService = new CommentService()
     const comments = ref<ExistingCommentDto[]>([])
+    const userRole = ref<string | null> (null)
+
     const handleCommentAction = (comment: ExistingCommentDto) => {
       console.log("Button clicked for:", comment)
     }
@@ -58,6 +61,7 @@ export default defineComponent({
     }
 
     onMounted(() => {
+      userRole.value = SessionService.getUserRole()
       loadComments(0)
     })
 
@@ -67,6 +71,7 @@ export default defineComponent({
 
     return {
       comments,
+      userRole,
       handleCommentAction,
       currentPage,
       totalPages,
@@ -104,7 +109,9 @@ export default defineComponent({
         </div>
         <div class="comment-content">{{ comment.commentContent }}</div>
         <div class="comment-actions">
-          <button @click="handleCommentAction(comment)">Delete</button>
+          <button
+            v-if="userRole === `admin`"
+            @click="handleCommentAction(comment)">Delete</button>
         </div>
       </div>
     </div>
