@@ -40,7 +40,7 @@ public class ConstituencyServiceTest {
         vote2.setVotes(90);
     }
 
-    // HAPPY PATH
+    // HAPPY PATH FOR METHOD:
     @Test
     void getAllConstituencies_shouldReturnList() {
         // Arrange
@@ -55,7 +55,7 @@ public class ConstituencyServiceTest {
         verify(conRepo, times(1)).findAll();
     }
 
-    // EMPTY LIST CASE
+    // EMPTY LIST CASE FOR METHOD:
     @Test
     void getAllConstituency_shouldReturnEmptyList() {
         // Arrange
@@ -70,7 +70,7 @@ public class ConstituencyServiceTest {
         verify(conRepo,times(1)).findAll();
     }
 
-    // HAPPY PATH
+    // HAPPY PATH FOR METHOD:
     @Test
     void getByElection_shouldReturnList() {
 
@@ -88,7 +88,7 @@ public class ConstituencyServiceTest {
 
     }
 
-    // EMPTY LIST CASE
+    // EMPTY LIST CASE FOR METHOD:
     @Test
     void getByElection_shouldReturnEmptyList() {
 
@@ -105,7 +105,7 @@ public class ConstituencyServiceTest {
 
     }
 
-    // EXCEPTION CASE
+    // EXCEPTION CASE FOR METHOD:
     @Test
     void getByElection_shouldReturnEmptyList_whenExceptionThrown() {
         // Arrange
@@ -119,6 +119,54 @@ public class ConstituencyServiceTest {
         verify(conRepo, times(1)).findAllByElection_Id("TK2023");
     }
 
+
+//HAPPY PATH FOR METHOD:
+    @Test
+    void getByContestName_shouldReturnList() {
+        // Arrange
+        when(conRepo.findAllByElection_IdAndContestName("TK2023", "Amsterdam")).thenReturn(List.of(vote1, vote2));
+
+        // Act
+        var result = constituencyService.getByContestName("TK2023","Amsterdam");
+
+        // Assert
+        assertNotNull(result);
+        assertEquals(2, result.size());
+        assertEquals("VVD", result.get(0).getRegisteredName());
+        verify(conRepo, times(1)).findAllByElection_IdAndContestName("TK2023","Amsterdam");
+    }
+
+    // EMPTY LIST CASE FOR METHOD:
+    @Test
+    void getByContestName_shouldReturnEmptyList() {
+        // Arrange
+        when(conRepo.findAllByElection_IdAndContestName("TK2023", "Amsterdam")).thenReturn(List.of());
+
+        // Act
+        var result = constituencyService.getByContestName("TK2023","Amsterdam");
+
+        // Assert
+        assertNotNull(result);
+        assertTrue(result.isEmpty());
+        verify(conRepo, times(1)).findAllByElection_IdAndContestName("TK2023","Amsterdam");
+    }
+
+    // EXCEPTION CASE FOR METHOD:
+    @Test
+    void getByContestName_shouldReturnEmptyList_whenExceptionThrown() {
+
+        // Arrange
+        when(conRepo.findAllByElection_IdAndContestName("TK2023", "Amsterdam")).thenThrow(new RuntimeException("DB Error"));
+
+        // Act
+        var result =  constituencyService.getByContestName("TK2023", "Amsterdam");
+
+        // Assert
+        assertNotNull(result);
+        assertTrue(result.isEmpty());
+        verify(conRepo, times(1)).findAllByElection_IdAndContestName("TK2023","Amsterdam");
+
+    }
 
 
 
