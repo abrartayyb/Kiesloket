@@ -83,7 +83,7 @@ public class ConstituencyServiceTest {
         //Assert
         assertNotNull(result);
         assertEquals(2, result.size());
-        assertEquals("VVD", result.get(0).getRegisteredName());
+        assertEquals("VVD", result.getFirst().getRegisteredName());
         verify(conRepo, times(1)).findAllByElection_Id("TK2023");
 
     }
@@ -132,7 +132,7 @@ public class ConstituencyServiceTest {
         // Assert
         assertNotNull(result);
         assertEquals(2, result.size());
-        assertEquals("VVD", result.get(0).getRegisteredName());
+        assertEquals("VVD", result.getFirst().getRegisteredName());
         verify(conRepo, times(1)).findAllByElection_IdAndContestName("TK2023","Amsterdam");
     }
 
