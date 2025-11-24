@@ -18,7 +18,7 @@ const product = ref<PostResponseDto | null>(null)
 const title = ref('')
 const content = ref('')
 const success = ref<boolean | null>(null)
-ref('');
+const errorMessage = ref('')
 
 async function send() {
   const payload = {title: title.value, content: content.value, publishedBy: 'admin'}
@@ -34,11 +34,26 @@ async function send() {
     if (res.ok) {
       product.value = await res.json()
       success.value = true
+      errorMessage.value = ''
     } else {
       success.value = false
+      // Try to parse error message from backend
+      try {
+        const errorData = await res.json()
+        if (errorData && typeof errorData === 'object' && 'message' in errorData && typeof errorData.message === 'string') {
+          errorMessage.value = errorData.message
+        } else if (typeof errorData === 'string') {
+          errorMessage.value = errorData
+        } else {
+          errorMessage.value = 'Post niet opgeslagen.'
+        }
+      } catch {
+        errorMessage.value = 'Post niet opgeslagen.'
+      }
     }
   } catch {
     success.value = false
+    errorMessage.value = 'Network error. Please check your connection.'
   }
 }
 
@@ -64,7 +79,7 @@ async function send() {
     <button @click="send">Verstuur</button>
 
     <p v-if="success === true" class="success">Post opgeslagen!</p>
-    <p v-else-if="success === false" class="error">Post niet opgeslagen.</p>
+    <p v-else-if="success === false" class="error">{{ errorMessage || 'Post niet opgeslagen.' }}</p>
 
   </div>
 </template>
