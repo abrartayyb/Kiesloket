@@ -61,6 +61,28 @@ public class CommentServiceImplementation implements CommentServiceInterface {
     }
 
     /**
+     *
+     */
+    @Override
+    public boolean deleteComment(Integer commentId, ExistingCommentDto existingCommentDto) {
+        if (commentExists(commentId)) {
+
+            try {
+                Comment comment = commentRepository.findById(commentId).orElse(null);
+                if (comment == null) return false;
+
+                comment.setCommentContent(existingCommentDto.getCommentContent());
+
+                commentRepository.save(comment);
+                return true;
+            } catch (Exception E) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Fetch all comments that have a certain post id -- Should return a list of comment DTOs
      */
     @Override
@@ -117,6 +139,13 @@ public class CommentServiceImplementation implements CommentServiceInterface {
      */
     private boolean postExists(Integer postId) {
         return postRepository.getPostByPostId(postId) != null;
+    }
+
+    /**
+     * Check if comment exists
+     */
+    private boolean commentExists(Integer commentId) {
+        return commentRepository.getCommentByCommentId(commentId) != null;
     }
 
     /**

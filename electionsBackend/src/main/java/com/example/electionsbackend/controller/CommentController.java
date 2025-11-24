@@ -134,4 +134,28 @@ public class CommentController {
                     .body("Error creating comment: " + e.getMessage());
         }
     }
+    @PostMapping("/deleteComment/{commentId}")
+    public ResponseEntity<?> deleteCommentFromPost(@PathVariable Integer commentId,
+                                                   @RequestBody ExistingCommentDto existingCommentDto,
+                                                   @RequestHeader ("Authorization")  String token) {
+        try {
+            // Authenticate user using utility
+            AuthenticationUtils.AuthenticationResult authResult = authenticationUtils.authenticateUser(token);
+            if (!authResult.isAuthenticated()) {
+                return authResult.getErrorResponse();
+
+            }
+
+            if (commentServiceInterface.deleteComment(commentId, existingCommentDto)) {
+                return ResponseEntity.status(HttpStatusCode.valueOf(200))
+                        .body("Comment deleted successfully");
+            } else {
+                return ResponseEntity.status(HttpStatusCode.valueOf(400))
+                        .body("Bad request.");
+            }
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatusCode.valueOf(500))
+                    .body("Error deleting comment: " + e.getMessage());
+        }
+    }
 }

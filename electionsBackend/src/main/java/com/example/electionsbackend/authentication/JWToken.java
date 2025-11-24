@@ -64,20 +64,23 @@ private final UserType role;
 
     public static JWToken decode(String token, String issuer, String passphrase)
             throws ExpiredJwtException, MalformedJwtException {
-        // Validate the token string, extract the claims
+
         Key key = getKey(passphrase);
         Jws<Claims> jws = Jwts.parserBuilder().setSigningKey(key).build()
                 .parseClaimsJws(token);
         Claims claims = jws.getBody();
+
         // check issuer claim
         if (!claims.get(JWT_ISSUER_CLAIM).toString().equals(issuer)) {
             throw new MalformedJwtException("Invalid issuer");
         }
-        // build token from the extracted claims - only using username
-        JWToken jwToken = new JWToken(
+
+        UserType role = UserType.valueOf(claims.get(JWT_ATTRIBUTE_ROLE, String.class));
+
+        return new JWToken(
                 claims.get(JWT_CALLNAME_CLAIM).toString(),
-                claims.get("role", UserType.class)
+                role
         );
-        return jwToken;
     }
+
 }

@@ -1,7 +1,7 @@
 <script lang="ts">
-import {defineComponent, ref, onMounted, watch} from 'vue'
-import {CommentService} from '@/service/commentService'
-import type {ExistingCommentDto} from '@/dto/response/existingCommentDto.ts'
+import { defineComponent, ref, onMounted, watch } from 'vue'
+import { CommentService } from '@/service/commentService'
+import type { ExistingCommentDto } from '@/dto/response/existingCommentDto.ts'
 import { SessionService } from '@/service/sessionService'
 
 export default defineComponent({
@@ -10,33 +10,37 @@ export default defineComponent({
     postId: {
       type: Number,
       required: false,
-      default: undefined
-    }
+      default: undefined,
+    },
+    commentId: {
+      type: Number,
+      required: false,
+      default: undefined,
+    },
   },
   setup(props) {
     const commentService = new CommentService()
     const comments = ref<ExistingCommentDto[]>([])
-    const userRole = ref<string | null> (null)
+    const userRole = ref<string | null>(null)
 
-    const handleCommentAction = (comment: ExistingCommentDto) => {
-      console.log("Button clicked for:", comment)
-    }
+
     const currentPage = ref(0)
     const totalPages = ref(0)
     const pageSize = 10
     const isLoading = ref(false)
+    const errorMessage = ref('')
 
     const loadComments = async (page: number) => {
       if (props.postId == null) return
 
-      isLoading.value = true;
+      isLoading.value = true
       try {
         const response = await commentService.getComments(
           props.postId,
           page,
           pageSize,
           'publishingDate',
-          'DESC'
+          'DESC',
         )
         comments.value = response.content
         totalPages.value = response.totalPages
@@ -47,6 +51,20 @@ export default defineComponent({
         totalPages.value = 0
       } finally {
         isLoading.value = false
+      }
+    }
+    const deleteComment = async (comment: existingCommentDto) => {
+      try {
+        const success = await commentService.deleteComment(comment.commentId, comment)
+
+        if (success) {
+          loadComments(currentPage.value)
+        } else {
+          errorMessage.value = 'Failed to delete comment.'
+        }
+      } catch (error) {
+        errorMessage.value = 'An error occurred while deleting your comment.'
+        console.error('Error deleting comment: ', error)
       }
     }
 
@@ -65,21 +83,25 @@ export default defineComponent({
       loadComments(0)
     })
 
-    watch(() => props.postId, () => {
-      loadComments(0)
-    })
+    watch(
+      () => props.postId,
+      () => {
+        loadComments(0)
+      },
+    )
 
     return {
       comments,
       userRole,
-      handleCommentAction,
       currentPage,
       totalPages,
       handlePageChange,
       formatDate,
-      isLoading
+      deleteComment,
+      isLoading,
+      errorMessage,
     }
-  }
+  },
 })
 </script>
 
@@ -88,20 +110,14 @@ export default defineComponent({
     <h3>Comments</h3>
 
     <!-- Loading State -->
-    <div v-if="isLoading" class="loading">
-      Loading comments...
-    </div>
+    <div v-if="isLoading" class="loading">Loading comments...</div>
 
     <!-- Error State -->
-    <div v-else-if="!postId" class="error">
-      Unable to load comments
-    </div>
+    <div v-else-if="!postId" class="error">Unable to load comments</div>
 
     <!-- Comments List -->
     <div v-else class="comments-list">
-      <div v-if="comments.length === 0" class="no-comments">
-        No comments yet
-      </div>
+      <div v-if="comments.length === 0" class="no-comments">No comments yet</div>
       <div v-else v-for="comment in comments" :key="comment.commentId" class="comment">
         <div class="comment-header">
           <span class="author">{{ comment.username }}</span>
@@ -109,30 +125,20 @@ export default defineComponent({
         </div>
         <div class="comment-content">{{ comment.commentContent }}</div>
         <div class="comment-actions">
-          <button
-            v-if="userRole === `admin`"
-            @click="handleCommentAction(comment)">Delete</button>
+          <button v-if="userRole === `admin`  && comment.commentContent !== 'Comment has been deleted by an admin'" @click="deleteComment(comment)" class = "deleteButton">Delete</button>
         </div>
       </div>
     </div>
 
     <!-- Pagination Controls -->
     <div class="pagination-controls" v-if="totalPages > 1">
-      <button
-        :disabled="currentPage === 0"
-        @click="handlePageChange(currentPage - 1)"
-      >
+      <button :disabled="currentPage === 0" @click="handlePageChange(currentPage - 1)">
         Previous
       </button>
 
-      <span class="page-info">
-        Page {{ currentPage + 1 }} of {{ totalPages }}
-      </span>
+      <span class="page-info"> Page {{ currentPage + 1 }} of {{ totalPages }} </span>
 
-      <button
-        :disabled="currentPage >= totalPages - 1"
-        @click="handlePageChange(currentPage + 1)"
-      >
+      <button :disabled="currentPage >= totalPages - 1" @click="handlePageChange(currentPage + 1)">
         Next
       </button>
     </div>
@@ -184,6 +190,22 @@ export default defineComponent({
   cursor: not-allowed;
 }
 
+.deleteButton {
+  align-self: flex-end;
+  padding: 8px 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  justify-content: flex-end;
+}
+
+.comment-actions {
+  display: flex;
+  justify-content: flex-end;
+}
 .page-info {
   color: #666;
 }
