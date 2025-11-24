@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import nl.hva.ict.sm3.backend.Dto.record.ConstituencyRecord;
+import nl.hva.ict.sm3.backend.Dto.record.HomePartyRecord;
 import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
 import nl.hva.ict.sm3.backend.service.ConstituencyService;
 import org.slf4j.Logger;
@@ -26,12 +27,6 @@ public class ConstituencyController {
         this.constituencyService = constituencyService;
     }
 
-    @Operation(summary = "Get all constituencies",
-            description = "Returns all constituencies as DTOs")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Success"),
-            @ApiResponse(responseCode = "500", description = "Server error")
-    })
     @GetMapping
     public ResponseEntity<List<ConstituencyRecord>> getAll() {
         try {
@@ -59,12 +54,6 @@ public class ConstituencyController {
     }
 
 
-    @Operation(summary = "Get all constituencies by electionId",
-            description = "Returns all constituencies as DTOs")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Success"),
-            @ApiResponse(responseCode = "500", description = "Server error")
-    })
     // api/constituencies either for TK2023 or TK2021
     // @PathVariable reads the year from the URL
     @GetMapping("/{electionId}")
@@ -128,6 +117,21 @@ public class ConstituencyController {
         }
 
     }
+    @GetMapping("/{electionId}/home")
+    public ResponseEntity<Map<String, List<HomePartyRecord>>> getAllTopThree(
+            @PathVariable String electionId
+    ) {
+        try {
+            Map<String, List<HomePartyRecord>> result = constituencyService.getAllTopThree(electionId);
+            return ResponseEntity.ok(result);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.internalServerError().build();
+        }
+    }
+
+
 
 
 

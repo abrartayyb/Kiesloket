@@ -113,20 +113,7 @@ public class ConstituencyService{
             });
 
             // create a new list for the top 3 DTO results
-            List<HomePartyRecord> top3 = new ArrayList<>();
-
-            // take only first 3 items
-            for (int i = 0; i < votes.size() && i < 3; i++) {
-                ConstituencyVotes v = votes.get(i);
-
-                // mapping object to DTO
-                // based on GFG, "Ways to Copy List in Java"
-                top3.add(new HomePartyRecord(
-                        v.getRegisteredName(),
-                        v.getVotes(),
-                        v.getContestName()
-                ));
-            }
+            List<HomePartyRecord> top3 = getHomePartyRecords(votes);
 
             return top3;
 
@@ -134,6 +121,24 @@ public class ConstituencyService{
             e.printStackTrace();
             return List.of();
         }
+    }
+
+    private static List<HomePartyRecord> getHomePartyRecords(List<ConstituencyVotes> votes) {
+        List<HomePartyRecord> top3 = new ArrayList<>();
+
+        // take only first 3 items
+        for (int i = 0; i < votes.size() && i < 3; i++) {
+            ConstituencyVotes v = votes.get(i);
+
+            // mapping object to DTO
+            // based on GFG, "Ways to Copy List in Java"
+            top3.add(new HomePartyRecord(
+                    v.getRegisteredName(),
+                    v.getVotes(),
+                    v.getContestName()
+            ));
+        }
+        return top3;
     }
 
     /**

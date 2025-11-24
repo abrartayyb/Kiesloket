@@ -7,8 +7,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "constituency",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"name"}))
+@Table(
+        name = "constituency"
+)
+
 public class Constituency {
 
     @Id

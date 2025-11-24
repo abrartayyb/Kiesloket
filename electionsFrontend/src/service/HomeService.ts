@@ -1,14 +1,15 @@
-import type {partyVotesResultResponseDto} from "@/dto/response/partyVotesResultResponseDto.ts";
-
-export async function loadAllTopThree( electionId: string):
-  Promise<Record<string, partyVotesResultResponseDto[]>> {
+export async function loadAllTopThree(electionId: string) {
   try {
-    const response = await fetch(`http://localhost:8081/api/constituencies/${electionId}/home`);
+    const response = await fetch(
+      `http://localhost:8081/api/constituencies/${electionId}/home`
+    );
 
     if (!response.ok) {
       throw new Error(response.statusText);
     }
-    return response.json(); // map<string, top3[]
+
+    return await response.json();
+
   } catch (error) {
     console.error('fetch error', error);
     return {};
