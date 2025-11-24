@@ -13,7 +13,7 @@ import java.util.List;
 @Table(name="election")
 public class Election {
     @Id
-    private String id;
+    public String id;
 
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Result> result = new ArrayList<>();
@@ -37,6 +37,10 @@ public class Election {
     }
 
     public String getId(){return id;}
+
+    public void setId(String id) {
+        this.id = id;
+    }
 
     public List<Result> getResult(){return result;}
     public List<ConstituencyVotes> getConstituencyVotes(){return constituencyVotes;}

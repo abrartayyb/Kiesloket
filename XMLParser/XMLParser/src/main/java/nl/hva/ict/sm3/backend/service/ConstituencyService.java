@@ -96,8 +96,9 @@ public class ConstituencyService{
 
         try{
             // get all vote rows from the database that match this election and constituency.
+            // list is mutable because of using arrayList (without immutable).
         List<ConstituencyVotes> votes =
-                conRepo.findAllByElection_IdAndContestName(electionId, contestName);
+               new ArrayList<>( conRepo.findAllByElection_IdAndContestName(electionId, contestName));
 
         if(votes.isEmpty()) {
             return List.of();
@@ -119,7 +120,7 @@ public class ConstituencyService{
                 ConstituencyVotes v = votes.get(i);
 
                 // mapping object to DTO
-                // based on GFG, Different Ways to Copy List in Java
+                // based on GFG, "Ways to Copy List in Java"
                 top3.add(new HomePartyRecord(
                         v.getRegisteredName(),
                         v.getVotes(),
@@ -180,7 +181,7 @@ public class ConstituencyService{
             return result;
 
         } catch (Exception e) {
-            e.printStackTrace();
+            e.printStackTrace();    
             return Map.of();
         }
     }
