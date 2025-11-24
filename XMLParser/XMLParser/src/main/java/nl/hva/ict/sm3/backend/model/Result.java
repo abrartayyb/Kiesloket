@@ -14,7 +14,7 @@ public class Result {
     private String localityName;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "election_id", referencedColumnName = "id")
+    @JoinColumn(name ="election_id")
     private Election election;
 
 

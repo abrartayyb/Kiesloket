@@ -1,5 +1,6 @@
 package nl.hva.ict.sm3.backend.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -19,16 +20,32 @@ public class Election {
     private List<Result> result = new ArrayList<>();
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ConstituencyVotes> constituencyVotes = new ArrayList<>();
-    public void addResult(Result r) {
-        r.setElection(this);
-        this.result.add(r);
-    }
-    public void addConstituencyVote(ConstituencyVotes cv) {
-        cv.setElection(this);
-        this.constituencyVotes.add(cv);
-    }
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<MunicipalityPartyVotes>  municipalityPartyVotes = new ArrayList<>();
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<MunicipalityCandidateVotes>  municipalityCandidateVotes = new ArrayList<>();
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<PollingStationPartyVotes>  PollingStationPartyVotes = new ArrayList<>();
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<PollingStationCandidateVotes>  PollingStationCandidateVotes = new ArrayList<>();
+
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Municipality> municipality = new ArrayList<>();
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Constituency> constituency = new ArrayList<>();
+
+    @OneToOne(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private National national;
+
+
+
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Party> party = new ArrayList<>();
+
 
     public Election(String id) {
+
         this.id = id;
     }
 
@@ -44,14 +61,82 @@ public class Election {
 
     public List<Result> getResult(){return result;}
     public List<ConstituencyVotes> getConstituencyVotes(){return constituencyVotes;}
+    public List<Municipality> getMunicipality(){return municipality;}
+    public List<Constituency>getConstituency(){return constituency;}
+    public List<MunicipalityPartyVotes> getMunicipalityPartyVotes() {
+        return municipalityPartyVotes;
+    }
+    public List<MunicipalityCandidateVotes> getMunicipalityCandidateVotes(){
+        return  municipalityCandidateVotes;
+    }
+    public List<PollingStationCandidateVotes> getPollingStationCandidateVotes(){ return PollingStationCandidateVotes;}
+    public List<PollingStationPartyVotes> getPollingStationPartyVotes(){ return PollingStationPartyVotes; }
 
-    //test
+    public National getNational() {
+        return national;
+    }
+
+    public List<Party> getParty() {
+        return party;
+    }
+
+    public void addResult(Result r){
+        r.setElection(this);
+       this.result.add(r);
+    }
+
+    public void addMunicipalityPartyVotes (MunicipalityPartyVotes mpv){
+        mpv.setElection(this);
+        this.municipalityPartyVotes.add(mpv);
+    }
+
+    public void addMunicipalityCandidateVotes (MunicipalityCandidateVotes mcv){
+        mcv.setElection(this);
+        this.municipalityCandidateVotes.add(mcv);
+    }
+
     @Override
     public String toString() {
-        return "You have to create a proper election model yourself!";
+        return null;
     }
 
 
+    public void setNational(National national) {
+        this.national = national;
+    }
 
 
-}
+    public void addConstituencyVote(ConstituencyVotes cv) {
+        cv.setElection(this);
+        this.constituencyVotes.add(cv);
+
+
+    }
+
+    public void addConstituency(Constituency c) {
+        c.setElection(this);
+        this.constituency.add(c);
+
+    }
+
+    public void addMunicipality(Municipality m) {
+        m.setElection(this);
+        this.municipality.add(m);
+
+    }
+    public void addParty(Party p) {
+        p.setElection(this);
+        this.party.add(p);
+
+    }
+
+    public void addPollingStationPartyVotes(PollingStationPartyVotes pvpv){
+        pvpv.setElection(this);
+        this.PollingStationPartyVotes.add(pvpv);
+    }
+
+    public void addPollingStationCandidateVotes(PollingStationCandidateVotes pvcv){
+        pvcv.setElection(this);
+        this.PollingStationCandidateVotes.add(pvcv);
+    }
+    }
