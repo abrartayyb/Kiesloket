@@ -32,7 +32,6 @@ public class ConstituencyController {
             @ApiResponse(responseCode = "200", description = "Success"),
             @ApiResponse(responseCode = "500", description = "Server error")
     })
-
     @GetMapping
     public ResponseEntity<List<ConstituencyRecord>> getAll() {
         try {
@@ -103,7 +102,6 @@ public class ConstituencyController {
             @ApiResponse(responseCode = "200", description = "Success"),
             @ApiResponse(responseCode = "500", description = "Server error")
     })
-
     @GetMapping("/{electionId}/contestName")
     public ResponseEntity<List<ConstituencyRecord>> getByContestName(
             @PathVariable String electionId,
