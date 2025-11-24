@@ -125,5 +125,35 @@ th {
 td {
   font-weight: 500;
 }
+
+label {
+  font-weight: 600;
+  font-size: 16px;
+  margin-right: 6px;
+}
+
+select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #cdd3e0;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+  min-width: 160px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+select:hover {
+  border-color: #3b57ff;
+}
+
+select:focus {
+  outline: none;
+  border-color: #3b57ff;
+  box-shadow: 0 0 0 2px rgba(59, 87, 255, 0.25);
+}
+
 </style>
 
