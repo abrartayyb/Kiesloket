@@ -2,6 +2,7 @@ package ServiceTest;
 
 import nl.hva.ict.sm3.backend.Dto.record.ConstituencyRecord;
 import nl.hva.ict.sm3.backend.Dto.record.HomePartyRecord;
+import nl.hva.ict.sm3.backend.model.Constituency;
 import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
 import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
 import nl.hva.ict.sm3.backend.service.ConstituencyService;
@@ -30,6 +31,13 @@ public class ConstituencyServiceTest {
 
     private ConstituencyVotes vote1;
     private ConstituencyVotes vote2;
+    private ConstituencyVotes firstElection;
+    private ConstituencyVotes secondElection;
+    private ConstituencyVotes thirdElection;
+
+
+
+
 
     @BeforeEach
     void setup() {
@@ -42,16 +50,34 @@ public class ConstituencyServiceTest {
         vote2.setContestName("Amsterdam");
         vote2.setRegisteredName("PVV");
         vote2.setVotes(90);
+
+        firstElection = new ConstituencyVotes();
+        firstElection.setContestName("Amsterdam");
+        firstElection.setRegisteredName("PVV");
+        firstElection.setVotes(100);
+
+        secondElection = new ConstituencyVotes();
+        secondElection.setContestName("Amsterdam");
+        secondElection.setRegisteredName("VVD");
+        secondElection.setVotes(90);
+
+        thirdElection = new ConstituencyVotes();
+        thirdElection.setContestName("Amsterdam");
+        thirdElection.setRegisteredName("D66");
+        thirdElection.setVotes(80);
     }
 
     // TEST: getAllConstituencyRecords()
 
     @Test
     void getAllConstituencyRecords_shouldReturnDTOList() {
+        // Arrange
         when(conRepo.findAll()).thenReturn(List.of(vote1, vote2));
 
+        // Act
         var result = constituencyService.getAllConstituencyRecords();
 
+        // Assert
         assertEquals(2, result.size());
         assertEquals("VVD", result.get(0).registeredName());
         assertEquals("PVV", result.get(1).registeredName());
@@ -60,10 +86,13 @@ public class ConstituencyServiceTest {
 
     @Test
     void getAllConstituencyRecords_shouldReturnEmptyList() {
+        // Arrange
         when(conRepo.findAll()).thenReturn(List.of());
 
+        // Act
         var result = constituencyService.getAllConstituencyRecords();
 
+        // Assert
         assertTrue(result.isEmpty());
         verify(conRepo, times(1)).findAll();
     }
@@ -72,10 +101,13 @@ public class ConstituencyServiceTest {
 
     @Test
     void getConstituencyRecordsByElection_shouldReturnDTOList() {
+        // Arrange
         when(conRepo.findAllByElection_Id("TK2023")).thenReturn(List.of(vote1, vote2));
 
+        // Act
         var result = constituencyService.getConstituencyRecordsByElection("TK2023");
 
+        // Assert
         assertEquals(2, result.size());
         assertEquals("VVD", result.get(0).registeredName());
         verify(conRepo, times(1)).findAllByElection_Id("TK2023");
@@ -83,10 +115,13 @@ public class ConstituencyServiceTest {
 
     @Test
     void getConstituencyRecordsByElection_shouldReturnEmptyList() {
+        // Arrange
         when(conRepo.findAllByElection_Id("TK2023")).thenReturn(List.of());
 
+        // Act
         var result = constituencyService.getConstituencyRecordsByElection("TK2023");
 
+        // Assert
         assertTrue(result.isEmpty());
         verify(conRepo, times(1)).findAllByElection_Id("TK2023");
     }
@@ -95,11 +130,14 @@ public class ConstituencyServiceTest {
 
     @Test
     void getConstituencyRecordsByContest_shouldReturnDTOList() {
+        // Arrange
         when(conRepo.findAllByElection_IdAndContestName("TK2023", "Amsterdam"))
                 .thenReturn(List.of(vote1, vote2));
 
+        // Act
         var result = constituencyService.getConstituencyRecordsByContest("TK2023", "Amsterdam");
 
+        // Assert
         assertEquals(2, result.size());
         assertEquals("VVD", result.get(0).registeredName());
         verify(conRepo, times(1))
@@ -108,11 +146,14 @@ public class ConstituencyServiceTest {
 
     @Test
     void getConstituencyRecordsByContest_shouldReturnEmptyList() {
+        // Arrange
         when(conRepo.findAllByElection_IdAndContestName("TK2023", "Amsterdam"))
                 .thenReturn(List.of());
 
+        // Act
         var result = constituencyService.getConstituencyRecordsByContest("TK2023", "Amsterdam");
 
+        // Assert
         assertTrue(result.isEmpty());
         verify(conRepo, times(1))
                 .findAllByElection_IdAndContestName("TK2023", "Amsterdam");
@@ -122,26 +163,15 @@ public class ConstituencyServiceTest {
 
     @Test
     void getTopParties_shouldReturnTopThreeSortedByVotes() {
-        ConstituencyVotes a = new ConstituencyVotes();
-        a.setRegisteredName("PVV");
-        a.setContestName("Amsterdam");
-        a.setVotes(333);
-
-        ConstituencyVotes b = new ConstituencyVotes();
-        b.setRegisteredName("VVD");
-        b.setContestName("Amsterdam");
-        b.setVotes(222);
-
-        ConstituencyVotes c = new ConstituencyVotes();
-        c.setRegisteredName("D66");
-        c.setContestName("Amsterdam");
-        c.setVotes(111);
+        // Arrange
 
         when(conRepo.findAllByElection_IdAndContestName("TK2023", "Amsterdam"))
-                .thenReturn(List.of(a, b, c));
+                .thenReturn(List.of(firstElection, secondElection, thirdElection));
 
+        // Act
         var result = constituencyService.getTopParties("TK2023", "Amsterdam");
 
+        // Assert
         assertEquals(3, result.size());
         assertEquals("PVV", result.get(0).registeredName());
         assertEquals("VVD", result.get(1).registeredName());
@@ -150,11 +180,14 @@ public class ConstituencyServiceTest {
 
     @Test
     void getTopParties_shouldReturnEmptyList_whenExceptionThrown() {
+        // Arrange
         when(conRepo.findAllByElection_IdAndContestName("TK2023", "Amsterdam"))
                 .thenThrow(new RuntimeException("DB ERROR"));
 
+        // Act
         var result = constituencyService.getTopParties("TK2023", "Amsterdam");
 
+        // Assert
         assertTrue(result.isEmpty());
     }
 
@@ -162,6 +195,7 @@ public class ConstituencyServiceTest {
 
     @Test
     void getAllTopThree_shouldReturnMapWithTopThreeForEachContest() {
+        // Arrange
         ConstituencyVotes a = new ConstituencyVotes();
         a.setContestName("Amsterdam");
         ConstituencyVotes b = new ConstituencyVotes();
@@ -181,8 +215,10 @@ public class ConstituencyServiceTest {
                 new HomePartyRecord("SP", 100, "Haarlem")
         )).when(constituencyService).getTopParties("TK2023", "Haarlem");
 
+        // Act
         var result = constituencyService.getAllTopThree("TK2023");
 
+        // Assert
         assertEquals(2, result.size());
         assertTrue(result.containsKey("Amsterdam"));
         assertTrue(result.containsKey("Haarlem"));
@@ -190,11 +226,14 @@ public class ConstituencyServiceTest {
 
     @Test
     void getAllTopThree_shouldReturnEmptyMap_whenNoVotesFound() {
+        // Arrange
         when(conRepo.findAllByElection_Id("TK2023"))
                 .thenReturn(List.of());
 
+        // Act
         var result = constituencyService.getAllTopThree("TK2023");
 
+        // Assert
         assertTrue(result.isEmpty());
     }
 }
