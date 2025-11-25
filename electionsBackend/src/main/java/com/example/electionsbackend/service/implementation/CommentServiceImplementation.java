@@ -61,7 +61,7 @@ public class CommentServiceImplementation implements CommentServiceInterface {
     }
 
     /**
-     *
+     * Changes the content of the comment to a deleted by admin message.
      */
     @Override
     public boolean deleteComment(Integer commentId, ExistingCommentDto existingCommentDto) {

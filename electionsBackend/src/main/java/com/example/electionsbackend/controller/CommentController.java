@@ -134,6 +134,14 @@ public class CommentController {
                     .body("Error creating comment: " + e.getMessage());
         }
     }
+
+    /**
+     * Changes the comment content to a deleted by admin message
+     *
+     * @param commentId to fetch comment
+     * @param token requires authorization token
+     * @return success and content change
+     */
     @PostMapping("/deleteComment/{commentId}")
     public ResponseEntity<?> deleteCommentFromPost(@PathVariable Integer commentId,
                                                    @RequestBody ExistingCommentDto existingCommentDto,
