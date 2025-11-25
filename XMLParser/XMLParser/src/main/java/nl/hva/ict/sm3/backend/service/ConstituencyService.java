@@ -1,87 +1,68 @@
 package nl.hva.ict.sm3.backend.service;
 
+import nl.hva.ict.sm3.backend.Dto.record.ConstituencyRecord;
 import nl.hva.ict.sm3.backend.Dto.record.HomePartyRecord;
 import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
 import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
-
 @Service
-public class ConstituencyService{
+public class ConstituencyService {
 
     private final ConstituencyVotesRepository conRepo;
+
     public ConstituencyService(ConstituencyVotesRepository conRepo) {
         this.conRepo = conRepo;
     }
 
-    /**
-     * returns all constituency records in the database
-     * @return a list of constituencyVotes
-     */
-    public List<ConstituencyVotes>getAllConstituencies() {
-        try {
-            List<ConstituencyVotes> result = conRepo.findAll();
-            // check: if data exist
-            if(result.isEmpty()) {
-                System.out.println("No Constituency votes found in the database");
-                return List.of(); // return an empty list.
-            }
-            return result;
-        } catch (Exception e) {
-            // for diagnosing exceptions, where and what happened.
-            e.printStackTrace();
-            return List.of();
+    // GET ALL
+    public List<ConstituencyRecord> getAllConstituencyRecords() {
+        List<ConstituencyVotes> entities = conRepo.findAll();
+        List<ConstituencyRecord> dto = new ArrayList<>();
+
+        for (ConstituencyVotes e : entities) {
+            dto.add(new ConstituencyRecord(
+                    e.getId(),
+                    e.getRegisteredName(),
+                    e.getVotes(),
+                    e.getContestName()));
         }
-
-
+        return dto;
     }
 
-    /**
-     *
-     * @param electionId
-     * @return
-     *get all constituency vote results for one election
-     */
-    public List<ConstituencyVotes> getByElection(String electionId) {
-        try{
-            List<ConstituencyVotes> electionResult = conRepo.findAllByElection_Id(electionId);
+    // GET BY ELECTION
+    public List<ConstituencyRecord> getConstituencyRecordsByElection(String electionId) {
+        List<ConstituencyVotes> entities = conRepo.findAllByElection_Id(electionId);
+        List<ConstituencyRecord> dto = new ArrayList<>();
 
-            if(electionResult.isEmpty()) {
-                System.out.println("No Constituency votes found in the database");
-                return List.of();
-
-            }
-            return electionResult;
-        } catch(Exception e) {
-            e.printStackTrace();
-            return List.of();
+        for (ConstituencyVotes e : entities) {
+            dto.add(new ConstituencyRecord(
+                    e.getId(),
+                    e.getRegisteredName(),
+                    e.getVotes(),
+                    e.getContestName()));
         }
 
+        return dto;
     }
 
+    // ---------- GET BY CONTEST
+    public List<ConstituencyRecord> getConstituencyRecordsByContest(String electionId, String contestName) {
+        List<ConstituencyVotes> entities =
+                conRepo.findAllByElection_IdAndContestName(electionId, contestName);
 
-    /**
-     *Returns all constituency vote records for one election and one contest
-     * @param electionId id of election
-     * @param contestName name constituency
-     * @return a list of constituencyVotes for that election and contest
-     *
-     */
-    public List<ConstituencyVotes> getByContestName(String electionId, String contestName) {
-        try{
-            List<ConstituencyVotes> contestResult =conRepo.findAllByElection_IdAndContestName(electionId, contestName);
+        List<ConstituencyRecord> dto = new ArrayList<>();
 
-            if(contestResult.isEmpty()) {
-                System.out.println("No Constituency votes found in the database");
-                return List.of();
-            }
-            return contestResult;
-        } catch(Exception e){
-            e.printStackTrace();
-            return List.of();
+        for (ConstituencyVotes e : entities) {
+            dto.add(new ConstituencyRecord(
+                    e.getId(),
+                    e.getRegisteredName(),
+                    e.getVotes(),
+                    e.getContestName()));
+
         }
-
+        return dto;
     }
 
     /**
@@ -186,7 +167,7 @@ public class ConstituencyService{
             return result;
 
         } catch (Exception e) {
-            e.printStackTrace();    
+            e.printStackTrace();
             return Map.of();
         }
     }

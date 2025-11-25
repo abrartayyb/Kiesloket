@@ -1,8 +1,8 @@
 package ServiceTest;
 
+import nl.hva.ict.sm3.backend.Dto.record.ConstituencyRecord;
 import nl.hva.ict.sm3.backend.Dto.record.HomePartyRecord;
 import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
-import nl.hva.ict.sm3.backend.model.Election;
 import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
 import nl.hva.ict.sm3.backend.service.ConstituencyService;
 import org.junit.jupiter.api.BeforeEach;
@@ -22,11 +22,11 @@ import static org.mockito.Mockito.*;
 public class ConstituencyServiceTest {
 
     @Mock
-    private ConstituencyVotesRepository conRepo; // mocked dependency
+    private ConstituencyVotesRepository conRepo;
 
     @Spy
     @InjectMocks
-    private ConstituencyService constituencyService; // class under test
+    private ConstituencyService constituencyService;
 
     private ConstituencyVotes vote1;
     private ConstituencyVotes vote2;
@@ -44,207 +44,157 @@ public class ConstituencyServiceTest {
         vote2.setVotes(90);
     }
 
-    // HAPPY PATH FOR METHOD:
+    // TEST: getAllConstituencyRecords()
+
     @Test
-    void getAllConstituencies_shouldReturnList() {
-        // Arrange
+    void getAllConstituencyRecords_shouldReturnDTOList() {
         when(conRepo.findAll()).thenReturn(List.of(vote1, vote2));
 
-        // Act
-        var result = constituencyService.getAllConstituencies();
+        var result = constituencyService.getAllConstituencyRecords();
 
-        // Assert
-        assertNotNull(result);
         assertEquals(2, result.size());
+        assertEquals("VVD", result.get(0).registeredName());
+        assertEquals("PVV", result.get(1).registeredName());
         verify(conRepo, times(1)).findAll();
     }
 
-    // UNHAPPY PATH FOR METHOD:
     @Test
-    void getAllConstituencies_shouldReturnEmptyList() {
-        // Arrange
+    void getAllConstituencyRecords_shouldReturnEmptyList() {
         when(conRepo.findAll()).thenReturn(List.of());
 
-        // Act
-        var result = constituencyService.getAllConstituencies();
+        var result = constituencyService.getAllConstituencyRecords();
 
-        // Assert
-        assertNotNull(result);
         assertTrue(result.isEmpty());
-        verify(conRepo,times(1)).findAll();
+        verify(conRepo, times(1)).findAll();
     }
 
-    // HAPPY PATH FOR METHOD:
-    @Test
-    void getByElection_shouldReturnList() {
+    // TEST: getConstituencyRecordsByElection()
 
-        // Arrange
+    @Test
+    void getConstituencyRecordsByElection_shouldReturnDTOList() {
         when(conRepo.findAllByElection_Id("TK2023")).thenReturn(List.of(vote1, vote2));
 
-        // Act
-        var result = constituencyService.getByElection("TK2023");
+        var result = constituencyService.getConstituencyRecordsByElection("TK2023");
 
-        //Assert
-        assertNotNull(result);
         assertEquals(2, result.size());
-        assertEquals("VVD", result.getFirst().getRegisteredName());
+        assertEquals("VVD", result.get(0).registeredName());
         verify(conRepo, times(1)).findAllByElection_Id("TK2023");
-
     }
 
-    // UNHAPPY PATH FOR METHOD:
     @Test
-    void getByElection_shouldReturnEmptyList() {
-
-        // Arrange
+    void getConstituencyRecordsByElection_shouldReturnEmptyList() {
         when(conRepo.findAllByElection_Id("TK2023")).thenReturn(List.of());
 
-        // Act
-        var result =  constituencyService.getByElection("TK2023");
+        var result = constituencyService.getConstituencyRecordsByElection("TK2023");
 
-        // Assert
-        assertNotNull(result);
         assertTrue(result.isEmpty());
         verify(conRepo, times(1)).findAllByElection_Id("TK2023");
-
     }
 
-    //HAPPY PATH FOR METHOD:
+    // TEST: getConstituencyRecordsByContest()
+
     @Test
-    void getByContestName_shouldReturnList() {
-        // Arrange
-        when(conRepo.findAllByElection_IdAndContestName("TK2023", "Amsterdam")).thenReturn(List.of(vote1, vote2));
+    void getConstituencyRecordsByContest_shouldReturnDTOList() {
+        when(conRepo.findAllByElection_IdAndContestName("TK2023", "Amsterdam"))
+                .thenReturn(List.of(vote1, vote2));
 
-        // Act
-        var result = constituencyService.getByContestName("TK2023","Amsterdam");
+        var result = constituencyService.getConstituencyRecordsByContest("TK2023", "Amsterdam");
 
-        // Assert
-        assertNotNull(result);
         assertEquals(2, result.size());
-        assertEquals("VVD", result.getFirst().getRegisteredName());
-        verify(conRepo, times(1)).findAllByElection_IdAndContestName("TK2023","Amsterdam");
+        assertEquals("VVD", result.get(0).registeredName());
+        verify(conRepo, times(1))
+                .findAllByElection_IdAndContestName("TK2023", "Amsterdam");
     }
 
-    // UNHAPPY PATH FOR METHOD:
     @Test
-    void getByContestName_shouldReturnEmptyList() {
-        // Arrange
-        when(conRepo.findAllByElection_IdAndContestName("TK2023", "Amsterdam")).thenReturn(List.of());
+    void getConstituencyRecordsByContest_shouldReturnEmptyList() {
+        when(conRepo.findAllByElection_IdAndContestName("TK2023", "Amsterdam"))
+                .thenReturn(List.of());
 
-        // Act
-        var result = constituencyService.getByContestName("TK2023","Amsterdam");
+        var result = constituencyService.getConstituencyRecordsByContest("TK2023", "Amsterdam");
 
-        // Assert
-        assertNotNull(result);
         assertTrue(result.isEmpty());
-        verify(conRepo, times(1)).findAllByElection_IdAndContestName("TK2023","Amsterdam");
+        verify(conRepo, times(1))
+                .findAllByElection_IdAndContestName("TK2023", "Amsterdam");
     }
 
+    // TEST: getTopParties()
 
-    // HAPPY PATH FOR METHOD:
     @Test
-    void getTopParties_shouldReturnTopThreeSortedByVotes(){
-        // Arrange
+    void getTopParties_shouldReturnTopThreeSortedByVotes() {
         ConstituencyVotes a = new ConstituencyVotes();
-        a.setContestName("Amsterdam");
         a.setRegisteredName("PVV");
+        a.setContestName("Amsterdam");
         a.setVotes(333);
 
         ConstituencyVotes b = new ConstituencyVotes();
-        b.setContestName("Amsterdam");
         b.setRegisteredName("VVD");
+        b.setContestName("Amsterdam");
         b.setVotes(222);
 
         ConstituencyVotes c = new ConstituencyVotes();
-        c.setContestName("Amsterdam");
         c.setRegisteredName("D66");
+        c.setContestName("Amsterdam");
         c.setVotes(111);
 
-        when(conRepo.findAllByElection_Id("TK2023")).thenReturn(List.of(a,b,c));
+        when(conRepo.findAllByElection_IdAndContestName("TK2023", "Amsterdam"))
+                .thenReturn(List.of(a, b, c));
 
-        when(conRepo.findAllByElection_IdAndContestName("TK2023","Amsterdam")).thenReturn(List.of(a,b,c));
+        var result = constituencyService.getTopParties("TK2023", "Amsterdam");
 
-        // Act
-        var result = constituencyService.getAllTopThree("TK2023");
-
-        // Assert
-        assertNotNull(result);
-        assertEquals(1, result.size());
-        assertTrue(result.containsKey("Amsterdam"));
-        assertEquals(3, result.get("Amsterdam").size());
-
-        assertEquals("PVV", result.get("Amsterdam").get(0).registeredName());
-        assertEquals("VVD", result.get("Amsterdam").get(1).registeredName());
-        assertEquals("D66", result.get("Amsterdam").get(2).registeredName());
-
-        verify(conRepo).findAllByElection_Id("TK2023");
-        verify(conRepo).findAllByElection_IdAndContestName("TK2023","Amsterdam");
-
+        assertEquals(3, result.size());
+        assertEquals("PVV", result.get(0).registeredName());
+        assertEquals("VVD", result.get(1).registeredName());
+        assertEquals("D66", result.get(2).registeredName());
     }
 
-    //UNHAPPY PATH FOR METHOD:
     @Test
     void getTopParties_shouldReturnEmptyList_whenExceptionThrown() {
-        // Arrange
-        when(conRepo.findAllByElection_Id("TK2023")).thenThrow(new RuntimeException("DB ERROR"));
+        when(conRepo.findAllByElection_IdAndContestName("TK2023", "Amsterdam"))
+                .thenThrow(new RuntimeException("DB ERROR"));
 
-        // Act
-        var result = constituencyService.getAllTopThree("TK2023");
+        var result = constituencyService.getTopParties("TK2023", "Amsterdam");
 
-        assertNotNull(result);
         assertTrue(result.isEmpty());
-        verify(conRepo,times(1)).findAllByElection_Id("TK2023");
     }
 
-    // HAPPY PATH FOR METHOD:
+    // TEST: getAllTopThree()
+
     @Test
-    void getAllTopThree_shouldReturnMapWithTopThreeForEachContest(){
-        // Arrange
+    void getAllTopThree_shouldReturnMapWithTopThreeForEachContest() {
         ConstituencyVotes a = new ConstituencyVotes();
         a.setContestName("Amsterdam");
-
         ConstituencyVotes b = new ConstituencyVotes();
         b.setContestName("Haarlem");
 
-        when(conRepo.findAllByElection_Id("TK2023")).thenReturn(List.of(a,b));
+        when(conRepo.findAllByElection_Id("TK2023"))
+                .thenReturn(List.of(a, b));
 
         doReturn(List.of(
-                new HomePartyRecord("PVV", 300,"Amsterdam"),
-                new HomePartyRecord("D66", 200,"Amsterdam"),
-                new HomePartyRecord("VVD", 100,"Amsterdam")
-                )).when(constituencyService).getTopParties("TK2023","Amsterdam");
+                new HomePartyRecord("PVV", 300, "Amsterdam"),
+                new HomePartyRecord("D66", 200, "Amsterdam"),
+                new HomePartyRecord("VVD", 100, "Amsterdam")
+        )).when(constituencyService).getTopParties("TK2023", "Amsterdam");
 
         doReturn(List.of(
-                new HomePartyRecord("GL", 300,"Haarlem"),
-                new HomePartyRecord("SP", 100,"Haarlem")
-        )).when(constituencyService).getTopParties("TK2023","Haarlem");
+                new HomePartyRecord("GL", 300, "Haarlem"),
+                new HomePartyRecord("SP", 100, "Haarlem")
+        )).when(constituencyService).getTopParties("TK2023", "Haarlem");
 
-        // Act
         var result = constituencyService.getAllTopThree("TK2023");
 
-        // Assert
         assertEquals(2, result.size());
         assertTrue(result.containsKey("Amsterdam"));
         assertTrue(result.containsKey("Haarlem"));
-
     }
 
-    //UNHAPPY PATH FOR METHOD:
     @Test
     void getAllTopThree_shouldReturnEmptyMap_whenNoVotesFound() {
-        // Arrange
-        when(conRepo.findAllByElection_Id("TK2023")).thenReturn(List.of());
+        when(conRepo.findAllByElection_Id("TK2023"))
+                .thenReturn(List.of());
 
-        // Act
         var result = constituencyService.getAllTopThree("TK2023");
 
-        // Assert
-        assertNotNull(result);
         assertTrue(result.isEmpty());
-
-        verify(conRepo,times(1)).findAllByElection_Id("TK2023");
     }
-
-
-
 }
