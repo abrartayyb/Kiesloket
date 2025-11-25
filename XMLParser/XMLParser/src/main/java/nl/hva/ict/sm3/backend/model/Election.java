@@ -14,7 +14,7 @@ import java.util.List;
 @Table(name="election")
 public class Election {
     @Id
-    public String id;
+    private String id;
 
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Result> result = new ArrayList<>();
