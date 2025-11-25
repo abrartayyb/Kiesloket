@@ -9,4 +9,6 @@ import java.util.List;
 @Repository
 public interface ConstituencyVotesRepository extends JpaRepository<ConstituencyVotes, Long> {
 List<ConstituencyVotes> findAllByElection_Id(String electionId);
+List<ConstituencyVotes> findAllByElection_IdAndContestName(String electionId, String contestName);
+
 }
