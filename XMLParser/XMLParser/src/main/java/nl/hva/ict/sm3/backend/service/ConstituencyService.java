@@ -47,7 +47,7 @@ public class ConstituencyService {
         return dto;
     }
 
-    // ---------- GET BY CONTEST
+    // GET BY CONTEST
     public List<ConstituencyRecord> getConstituencyRecordsByContest(String electionId, String contestName) {
         List<ConstituencyVotes> entities =
                 conRepo.findAllByElection_IdAndContestName(electionId, contestName);
