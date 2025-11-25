@@ -17,8 +17,7 @@ classDiagram
 
     class LogInServiceImplementation {
         - UserRepository userRepository
-        - PasswordRepository passwordRepository
-        + LogInServiceImplementation(UserRepository, PasswordRepository)
+        + LogInServiceImplementation(UserRepository)
         + logInUser(LogInRequestDto) LogInResponseDto
         - validateUserCredentials(LogInRequestDto, LogInResponseDto) boolean
         - hasRequiredFields(LogInRequestDto) boolean
@@ -89,6 +88,8 @@ classDiagram
         - String userName
         - UserType userType
         - Date dateOfBirth
+        - String password
+        - Date expiresAt
         + getEmail() String
         + setEmail(String) void
         + getUserName() String
@@ -97,17 +98,6 @@ classDiagram
         + setUserType(UserType) void
         + getDateOfBirth() Date
         + setDateOfBirth(Date) void
-    }
-
-    class Password {
-        - String userEmail
-        - String userName
-        - String password
-        - Date expiresAt
-        + getUserEmail() String
-        + setUserEmail(String) void
-        + getUserName() String
-        + setUserName(String) void
         + getPassword() String
         + setPassword(String) void
         + getExpiresAt() Date
@@ -122,18 +112,11 @@ classDiagram
         + getUserByEmail(String) User
     }
 
-    class PasswordRepository {
-        << interface >>
-        + save(Password) Password
-        + findByUserEmail(String) Password
-    }
-
     LogInController --> LogInServiceInterface
     LogInController --> SessionServiceInterface
     LogInController --> UserRepository
     LogInServiceImplementation ..|> LogInServiceInterface
     LogInServiceImplementation --> UserRepository
-    LogInServiceImplementation --> PasswordRepository
     SessionServiceImplement ..|> SessionServiceInterface
     SessionServiceImplement --> UserRepository
     SessionServiceImplement --> JWToken
@@ -143,6 +126,5 @@ classDiagram
     LogInServiceImplementation ..> LogInRequestDto
     LogInServiceImplementation ..> LogInResponseDto
     LogInServiceImplementation ..> User
-    LogInServiceImplementation ..> Password
     
 ````
