@@ -36,7 +36,7 @@ public class ConstituencyController {
 
         } catch (Exception e) {
             log.error("Constituency Retrieval Failed", e);
-            return ResponseEntity.internalServerError().build();
+            return ResponseEntity.status(500).body(null);
         }
     }
 
@@ -49,7 +49,7 @@ public class ConstituencyController {
 
         } catch (Exception e) {
             log.error("Failed to retrieve constituencies for {}", electionId, e);
-            return ResponseEntity.internalServerError().build();
+            return ResponseEntity.status(500).body(null);
         }
     }
 
@@ -67,7 +67,7 @@ public class ConstituencyController {
 
         } catch (Exception e) {
             log.error("Contest Retrieval Failed", e);
-            return ResponseEntity.internalServerError().build();
+            return ResponseEntity.status(500).body(null);
         }
     }
 
@@ -82,7 +82,7 @@ public class ConstituencyController {
 
         } catch (Exception e) {
             log.error("getAllTopThree failed for {}", electionId, e);
-            return ResponseEntity.internalServerError().build();
+            return ResponseEntity.status(500).body(null);
         }
     }
 }
