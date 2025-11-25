@@ -6,7 +6,7 @@ export async function getPartyVotesResult(
   electionId: string
 ): Promise<partyVotesResultResponseDto[]> {
   try {
-    const res = await fetch(`http://localhost:8081/api/constituencies/${electionId}`
+    const res = await fetch(`${API_CONFIG.XMLPARSER_URL}/api/constituencies/${electionId}`
     );
     if(!res.ok){
       throw new Error(`Could not fetch party votes from API`);
@@ -30,7 +30,7 @@ export async function getPartyVotesByContestName(
 ): Promise<partyVotesResultResponseDto[]> {
   try {
     const res = await fetch(
-      `http://localhost:8081/api/constituencies/${electionId}/contestName?contestName=${contestName}`
+      `${API_CONFIG.XMLPARSER_URL}/api/constituencies/${electionId}/contestName?contestName=${contestName}`
     );    if(!res.ok){
       throw new Error(`Could not fetch party votes from API`);
     }

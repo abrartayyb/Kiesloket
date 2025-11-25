@@ -1,16 +1,14 @@
 package nl.hva.ict.sm3.backend.service;
 
+import nl.hva.ict.sm3.backend.Dto.record.ConstituencyRecord;
+import nl.hva.ict.sm3.backend.Dto.record.HomePartyRecord;
 import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
 import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
-import nl.hva.ict.sm3.backend.repository.ResultRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
+import java.util.*;
 @Service
-public class ConstituencyService{
-
+public class ConstituencyService {
 
     private final ConstituencyVotesRepository conRepo;
 
@@ -18,56 +16,162 @@ public class ConstituencyService{
         this.conRepo = conRepo;
     }
 
-    public List<ConstituencyVotes>getAllConstituencies() {
-        try {
-            List<ConstituencyVotes> result = conRepo.findAll();
-            // check: if data exist
-            if(result.isEmpty()) {
-                System.out.println("No Constituency votes found in the database");
-                return List.of(); // return an empty list.
-            }
-            return result;
+    // GET ALL
+    public List<ConstituencyRecord> getAllConstituencyRecords() {
+        List<ConstituencyVotes> entities = conRepo.findAll();
+        List<ConstituencyRecord> dto = new ArrayList<>();
+
+        for (ConstituencyVotes e : entities) {
+            dto.add(new ConstituencyRecord(
+                    e.getId(),
+                    e.getRegisteredName(),
+                    e.getVotes(),
+                    e.getContestName()));
+        }
+        return dto;
+    }
+
+    // GET BY ELECTION
+    public List<ConstituencyRecord> getConstituencyRecordsByElection(String electionId) {
+        List<ConstituencyVotes> entities = conRepo.findAllByElection_Id(electionId);
+        List<ConstituencyRecord> dto = new ArrayList<>();
+
+        for (ConstituencyVotes e : entities) {
+            dto.add(new ConstituencyRecord(
+                    e.getId(),
+                    e.getRegisteredName(),
+                    e.getVotes(),
+                    e.getContestName()));
+        }
+
+        return dto;
+    }
+
+    // GET BY CONTEST
+    public List<ConstituencyRecord> getConstituencyRecordsByContest(String electionId, String contestName) {
+        List<ConstituencyVotes> entities =
+                conRepo.findAllByElection_IdAndContestName(electionId, contestName);
+
+        List<ConstituencyRecord> dto = new ArrayList<>();
+
+        for (ConstituencyVotes e : entities) {
+            dto.add(new ConstituencyRecord(
+                    e.getId(),
+                    e.getRegisteredName(),
+                    e.getVotes(),
+                    e.getContestName()));
+
+        }
+        return dto;
+    }
+
+    /**
+     *
+     * @param electionId
+     * @param contestName
+     * @return
+     * Returns the top 3 parties for one constitency
+     * inside one election
+     */
+    public List<HomePartyRecord> getTopParties(String electionId, String contestName) {
+
+        try{
+            // get all vote rows from the database that match this election and constituency.
+            // list is mutable because of using arrayList (without immutable).
+        List<ConstituencyVotes> votes =
+               new ArrayList<>( conRepo.findAllByElection_IdAndContestName(electionId, contestName));
+
+        if(votes.isEmpty()) {
+            return List.of();
+        }
+
+        // sort list descending by votes
+            // based on geeksForGeeks: How to Sort an ArrayList of Objects by Property in Java?
+            votes.sort(new Comparator<ConstituencyVotes>() {
+                public int compare(ConstituencyVotes a, ConstituencyVotes b) {
+                    return b.getVotes() - a.getVotes();
+                }
+            });
+
+            // create a new list for the top 3 DTO results
+            List<HomePartyRecord> top3 = getHomePartyRecords(votes);
+
+            return top3;
+
         } catch (Exception e) {
-            // for diagnosing exceptions, where and what happened.
             e.printStackTrace();
             return List.of();
         }
-
-
     }
 
-    public List<ConstituencyVotes> getByElection(String electionId) {
-        try{
-            List<ConstituencyVotes> electionResult = conRepo.findAllByElection_Id(electionId);
+    private static List<HomePartyRecord> getHomePartyRecords(List<ConstituencyVotes> votes) {
+        List<HomePartyRecord> top3 = new ArrayList<>();
 
-            if(electionResult.isEmpty()) {
-                System.out.println("No Constituency votes found in the database");
-                return List.of();
+        // take only first 3 items
+        for (int i = 0; i < votes.size() && i < 3; i++) {
+            ConstituencyVotes v = votes.get(i);
 
+            // mapping object to DTO
+            // based on GFG, "Ways to Copy List in Java"
+            top3.add(new HomePartyRecord(
+                    v.getRegisteredName(),
+                    v.getVotes(),
+                    v.getContestName()
+            ));
+        }
+        return top3;
+    }
+
+    /**
+     *
+     * @param electionId
+     * @return
+     * gets the top 3 for every constituency in the election
+     * This method creates an object that stores:
+     * key: contestName
+     * value: the top 3 parties for that constituency
+     */
+    public Map<String, List<HomePartyRecord>> getAllTopThree(String electionId) {
+        try {
+            // get all vote rows from the database for this election(23)
+            List<ConstituencyVotes> allVotes = conRepo.findAllByElection_Id(electionId);
+            // return map if nothing found
+            if (allVotes.isEmpty()){
+                return Map.of();
             }
-            return electionResult;
-        } catch(Exception e) {
-            e.printStackTrace();
-            return List.of();
-        }
 
-    }
+            /**
+             * map: is like mini-db in memory
+             * hashmap: is a simple version of a map
+             * the result put
+             */
+            Map<String, List<HomePartyRecord>> result = new HashMap<>();
 
-
-    public List<ConstituencyVotes> getByContestName(String contestName, String electionId) {
-        try{
-            List<ConstituencyVotes> contestResult =conRepo.findAllByElection_IdAndContestName(contestName, electionId);
-
-            if(contestResult.isEmpty()) {
-                System.out.println("No Constituency votes found in the database");
-                return List.of();
+            // loop over every row that exists
+            for (ConstituencyVotes vote : allVotes) {
+                // name of constituency
+                String contest = vote.getContestName();
+                /**
+                 * containsKey checks:
+                 * did we calculate the top 3 for this constituency?
+                 * no? then calculate
+                 */
+                if (!result.containsKey(contest)) {
+                    // get top 3 parties
+                    List<HomePartyRecord> topThree = getTopParties(electionId, contest);
+                    // store then inside map
+                    result.put(contest, topThree);
+                }
             }
-            return contestResult;
-        } catch(Exception e){
-            e.printStackTrace();
-            return List.of();
-        }
 
+            return result;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Map.of();
+        }
     }
+
+
 
 }
