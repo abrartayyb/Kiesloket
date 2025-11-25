@@ -1,4 +1,6 @@
 import type {partyVotesResultResponseDto} from "@/dto/response/partyVotesResultResponseDto.ts";
+import {API_CONFIG} from '@/config/api'
+
 //ref:https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
 
 
