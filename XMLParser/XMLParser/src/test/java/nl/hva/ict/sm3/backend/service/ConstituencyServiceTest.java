@@ -1,8 +1,6 @@
-package ServiceTest;
+package nl.hva.ict.sm3.backend.service;
 
-import nl.hva.ict.sm3.backend.Dto.record.ConstituencyRecord;
 import nl.hva.ict.sm3.backend.Dto.record.HomePartyRecord;
-import nl.hva.ict.sm3.backend.model.Constituency;
 import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
 import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
 import nl.hva.ict.sm3.backend.service.ConstituencyService;

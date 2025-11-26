@@ -1,0 +1,55 @@
+package nl.hva.ict.sm3.backend.api;
+
+import nl.hva.ict.sm3.backend.api.ConstituencyController;
+import nl.hva.ict.sm3.backend.Dto.record.ConstituencyRecord;
+import nl.hva.ict.sm3.backend.service.ConstituencyService;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
+
+import java.util.List;
+
+import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+
+@WebMvcTest(ConstituencyController.class)
+class ConstituencyControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockitoBean
+    private ConstituencyService constituencyService;
+
+    private ConstituencyRecord record;
+
+    @BeforeEach
+    void setUp() {
+        record = new ConstituencyRecord(1L, "VVD", 1000, "Haarlem");
+    }
+
+    @Test
+    void getAll_ShouldReturnList() throws Exception {
+
+        // Arrange
+        when(constituencyService.getAllConstituencyRecords())
+                .thenReturn(List.of(record));
+
+        // Act and Assert
+        mockMvc.perform(get("/api/constituencies")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].registeredName").value("VVD"))
+                .andExpect(jsonPath("$[0].votes").value(1000));
+
+
+        verify(constituencyService, times(1)).getAllConstituencyRecords();
+    }
+}
