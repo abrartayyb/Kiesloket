@@ -77,7 +77,7 @@ onMounted(async() =>{
 }
 
 .hero {
-  background: dodgerblue;
+  background: #0058A8;
   color: white;
   border-radius: 20px;
   padding: 3rem 2rem;
@@ -85,7 +85,7 @@ onMounted(async() =>{
 }
 
 .top-three {
-  background: dodgerblue;
+  background: #0058A8;
   border-radius: 20px;
   padding: 2rem;
   height: fit-content;
@@ -124,7 +124,7 @@ onMounted(async() =>{
 
 .btn {
   background: white;
-  color: dodgerblue;
+  color: #0058A8;
   text-decoration: none;
   font-weight: 600;
   padding: .5rem .9rem;

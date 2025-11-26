@@ -156,10 +156,10 @@ export default defineComponent({
 
 .comment {
   border: 1px solid #ddd;
-  border-radius: 4px;
+  border-radius: 8px;
   padding: 10px;
   margin: 10px;
-  background-color: #dce3f7;
+  background-color: #0058A8;
 }
 
 .comment-header {
@@ -193,8 +193,8 @@ export default defineComponent({
 .deleteButton {
   align-self: flex-end;
   padding: 8px 16px;
-  background-color: #007bff;
-  color: white;
+  background-color: white;
+  color: #0058A8;
   border: none;
   border-radius: 4px;
   cursor: pointer;
@@ -208,5 +208,16 @@ export default defineComponent({
 }
 .page-info {
   color: #666;
+}
+.date{
+  color: white;
+}
+
+.author{
+  color: white;
+}
+
+.comment-content{
+  color: white;
 }
 </style>
