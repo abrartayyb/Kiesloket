@@ -79,6 +79,7 @@ export default defineComponent({
             joinBy: ['code', 'code'],
             allAreas: true,
             data: allData,
+            color: '#0058A8',
             borderColor: '#233',
             states: { hover: { brightness: 0.1 } },
             dataLabels: { enabled: false },

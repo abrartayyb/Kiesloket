@@ -131,7 +131,7 @@ const submitComment = async () => {
 .submitComment {
   align-self: flex-end;
   padding: 8px 16px;
-  background-color: #007bff;
+  background-color: #0058A8;
   color: white;
   border: none;
   border-radius: 4px;
@@ -157,7 +157,7 @@ const submitComment = async () => {
 }
 
 .login-prompt a {
-  color: #007bff;
+  color: #0058A8;
   text-decoration: none;
 }
 

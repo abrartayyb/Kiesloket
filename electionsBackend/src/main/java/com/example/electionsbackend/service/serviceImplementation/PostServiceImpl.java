@@ -20,7 +20,11 @@ public class PostServiceImpl implements IPostService {
     @Override
     public boolean savePost(PostDto postDto) {
         try {
-
+            if (postDto.getTitle() == null || postDto.getTitle().isBlank() ||
+                    postDto.getContent() == null || postDto.getContent().isBlank() ||
+                    postDto.getPublishedBy() == null || postDto.getPublishedBy().isBlank()) {
+                return false;
+            }
             Post post = new Post();
             post.setTitle(postDto.getTitle());
             post.setContent(postDto.getContent());
@@ -36,6 +40,11 @@ public class PostServiceImpl implements IPostService {
 
     }
 
+
+    /**
+     * Gets all the post saved in the database
+     * @return a list of all posts
+     */
     @Override
     public List<Post> getAllPosts() {
         return repo.findAll();
