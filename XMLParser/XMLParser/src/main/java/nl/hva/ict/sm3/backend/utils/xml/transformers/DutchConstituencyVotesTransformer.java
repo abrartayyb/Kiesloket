@@ -36,7 +36,7 @@ public class DutchConstituencyVotesTransformer implements VotesTransformer, TagA
             var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
             System.out.println("Constituency data: " + electionData);
             // Convert vote count to number.
-            long votes = Long.parseLong(votesStr);
+            int votes = Integer.parseInt(votesStr);
             String contestName = electionData.get(CONTEST_NAME);
             ConstituencyVotes constituencyVotes = new ConstituencyVotes(registeredName, votes, contestName);
             constituencyVotes.setElection(election); // back reference

@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import {onMounted, ref} from "vue";
+import type {partyVotesResultResponseDto} from "@/dto/response/partyVotesResultResponseDto.ts";
+import {loadAllTopThree} from "@/service/HomeService.ts";
+
 
 /**
  *On page load, it fetches "partijen.json" into a reactive list.
@@ -7,6 +10,19 @@ import {onMounted, ref} from "vue";
  *The right side shows the top 5 parties (name and seats) using slice(0, 5).
  */
 
+// object where key = contestName, value= array of 3 parties
+const topThree = ref<Record<string,partyVotesResultResponseDto[]>>({});
+const activeIndex = ref(0);
+const electionId = "TK2023";
+
+onMounted(async() =>{
+  topThree.value = await loadAllTopThree(electionId);
+
+  setInterval(() => {
+    activeIndex.value++;
+  }, 4000);
+
+});
 
 </script>
 
@@ -27,15 +43,37 @@ import {onMounted, ref} from "vue";
         <RouterLink to="/partyVotesResult" class="btn">Totale Verkiezingsuitslagen</RouterLink>
       </div>
     </div>
+    <div class="top-three">
+      <h2>Top 3 per kieskring</h2>
+
+      <div v-if="Object.keys(topThree).length">
+        <div class="contest-block">
+          <h3>{{ Object.keys(topThree)[activeIndex % Object.keys(topThree).length] }}</h3>
+
+          <ul>
+            <li
+              v-for="party in topThree[Object.keys(topThree)[activeIndex % Object.keys(topThree).length]]"
+              :key="party.registeredName"
+            >
+              {{ party.registeredName }} - {{ party.votes }} stemmen
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
+
 </template>
 
 <style scoped>
+
 .grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  justify-content: center;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2rem;
+  max-width: 1200px;
   padding: 2rem;
+  margin: 0 auto;
 }
 
 .hero {
@@ -44,10 +82,24 @@ import {onMounted, ref} from "vue";
   border-radius: 20px;
   padding: 3rem 2rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
-  max-width: 900px;
-  margin: 0 auto;
-  text-align: left;
 }
+
+.top-three {
+  background: dodgerblue;
+  border-radius: 20px;
+  padding: 2rem;
+  height: fit-content;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.contest-block {
+  padding: 1rem;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+
+}
+
 
 .hero h1 {
   line-height: 1.2;
@@ -87,6 +139,12 @@ import {onMounted, ref} from "vue";
   box-shadow: 0 4px 6px rgba(0, 0, 0, .08);
 
 }
+
+h2{
+  color: white;
+}
+
+
 
 </style>
 

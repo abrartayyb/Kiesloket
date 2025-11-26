@@ -25,7 +25,7 @@ public class DataLoader implements CommandLineRunner {
             ObjectMapper mapper = new ObjectMapper();
             TypeReference<List<Party>> typeReference = new TypeReference<>() {
             };
-            InputStream inputStream = getClass().getResourceAsStream("/partijen.json");
+            InputStream inputStream = getClass().getResourceAsStream("/JsonFiles/partijen.json");
 
             try {
                 List<Party> parties = mapper.readValue(inputStream, typeReference);

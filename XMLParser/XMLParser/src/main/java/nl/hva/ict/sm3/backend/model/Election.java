@@ -55,6 +55,10 @@ public class Election {
 
     public String getId(){return id;}
 
+    public void setId(String id) {
+        this.id = id;
+    }
+
     public List<Result> getResult(){return result;}
     public List<ConstituencyVotes> getConstituencyVotes(){return constituencyVotes;}
     public List<Municipality> getMunicipality(){return municipality;}
