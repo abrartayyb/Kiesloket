@@ -9,6 +9,7 @@ import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
 import nl.hva.ict.sm3.backend.service.ConstituencyService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,7 +37,7 @@ public class ConstituencyController {
 
         } catch (Exception e) {
             log.error("Constituency Retrieval Failed", e);
-            return ResponseEntity.status(500).body(null);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
@@ -49,7 +50,7 @@ public class ConstituencyController {
 
         } catch (Exception e) {
             log.error("Failed to retrieve constituencies for {}", electionId, e);
-            return ResponseEntity.status(500).body(null);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
@@ -67,7 +68,7 @@ public class ConstituencyController {
 
         } catch (Exception e) {
             log.error("Contest Retrieval Failed", e);
-            return ResponseEntity.status(500).body(null);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
@@ -82,7 +83,7 @@ public class ConstituencyController {
 
         } catch (Exception e) {
             log.error("getAllTopThree failed for {}", electionId, e);
-            return ResponseEntity.status(500).body(null);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 }

@@ -112,14 +112,15 @@ table {
 }
 
 th, td {
-  border: 1px solid #eee;
+  border: 1px solid dodgerblue;
   padding: 10px 14px;
   text-align: left;
 }
 
 th {
-  background: #f3f6ff;
+  background: dodgerblue;
   font-weight: 700;
+  color: white;
 }
 
 td {
@@ -151,8 +152,8 @@ select:hover {
 
 select:focus {
   outline: none;
-  border-color: #3b57ff;
-  box-shadow: 0 0 0 2px rgba(59, 87, 255, 0.25);
+  border-color: dodgerblue;
+  box-shadow: 0 0 0 2px dodgerblue;
 }
 
 </style>
