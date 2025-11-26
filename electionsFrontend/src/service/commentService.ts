@@ -61,9 +61,9 @@ export class CommentService {
    */
   async deleteComment(commentId: number): Promise<boolean> {
     const response = await authenticatedFetch(
-      `${API_CONFIG.BACKEND_URL}/api/deleteComment/${commentId}`,
+      `${API_CONFIG.BACKEND_URL}/api/${commentId}`,
       {
-        method: 'POST',
+        method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
         },
