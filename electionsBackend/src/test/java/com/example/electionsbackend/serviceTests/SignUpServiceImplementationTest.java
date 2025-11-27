@@ -9,33 +9,33 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.example.electionsbackend.service.implementation.SignUpServiceImplementation;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+
 import static org.mockito.ArgumentMatchers.any;
+
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.example.electionsbackend.dto.request.SignUpRequestDto;
 import com.example.electionsbackend.dto.response.SignUpResponseDto;
 import com.example.electionsbackend.model.User;
-import com.example.electionsbackend.repository.PasswordRepository;
 import com.example.electionsbackend.repository.UserRepository;
+import com.example.electionsbackend.service.implementation.SignUpServiceImplementation;
 
 @ExtendWith(MockitoExtension.class)
 class SignUpServiceImplementationTest {
 
     @Mock
     private UserRepository userRepository;
-
-    @Mock
-    private PasswordRepository passwordRepository;
 
     @InjectMocks
     private SignUpServiceImplementation signUpService;
@@ -73,7 +73,7 @@ class SignUpServiceImplementationTest {
             SignUpResponseDto response = signUpService.signUp(validRequest);
 
             assertFalse(response.isSuccess());
-            assertEquals("Please ensure email follows the correct format.", response.getReturnMessage());
+            assertEquals("Please ensure email follows the correct format. It should contain an @ symbol and a domain name.", response.getReturnMessage());
         }
 
         @Test
@@ -151,7 +151,7 @@ class SignUpServiceImplementationTest {
         void shouldRejectExistingUsername() {
             when(userRepository.getUsersByEmail(validRequest.getEmail()))
                     .thenReturn(Collections.emptyList());
-            when(userRepository.getUsersByUserName(validRequest.getUsername()))
+            when(userRepository.getUsersByUsername(validRequest.getUsername()))
                     .thenReturn(List.of(new User()));
 
             SignUpResponseDto response = signUpService.signUp(validRequest);
@@ -170,9 +170,8 @@ class SignUpServiceImplementationTest {
         void shouldRegisterValidUser() {
             // Setup repository mocks
             when(userRepository.getUsersByEmail(any())).thenReturn(Collections.emptyList());
-            when(userRepository.getUsersByUserName(any())).thenReturn(Collections.emptyList());
+            when(userRepository.getUsersByUsername(any())).thenReturn(Collections.emptyList());
             when(userRepository.save(any())).thenAnswer(i -> i.getArguments()[0]);
-            when(passwordRepository.save(any())).thenAnswer(i -> i.getArguments()[0]);
 
             // Perform signup
             SignUpResponseDto response = signUpService.signUp(validRequest);
@@ -183,7 +182,6 @@ class SignUpServiceImplementationTest {
 
             // Verify interactions
             verify(userRepository).save(any());
-            verify(passwordRepository).save(any());
         }
     }
 
@@ -196,7 +194,7 @@ class SignUpServiceImplementationTest {
         void shouldHandleDatabaseError() {
             // Setup repository mocks for failure scenario
             when(userRepository.getUsersByEmail(any())).thenReturn(Collections.emptyList());
-            when(userRepository.getUsersByUserName(any())).thenReturn(Collections.emptyList());
+            when(userRepository.getUsersByUsername(any())).thenReturn(Collections.emptyList());
             when(userRepository.save(any())).thenThrow(new RuntimeException("Database error"));
 
             // Perform signup

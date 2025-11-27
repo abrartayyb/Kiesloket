@@ -53,13 +53,14 @@ async function register() {
         isPositiveResponse.value = true
       }
     } else {
-      // Handle HTTP error status codes
-      if (data && typeof data === 'object' && 'returnMessage' in data) {
-        responseMessage.value = data.returnMessage
+      if (data && typeof data === 'object' && 'message' in data && typeof data.message === 'string') {
+        responseMessage.value = data.message
+      } else if (data && typeof data === 'object' && 'returnMessage' in data && typeof data.returnMessage === 'string') {
+        responseMessage.value = data.returnMessage;
       } else if (data && typeof data === 'string') {
         responseMessage.value = data
       } else {
-        responseMessage.value = `Server error: ${status}`
+        responseMessage.value = 'An error occurred. Please try again.'
       }
       isPositiveResponse.value = false
     }
@@ -84,20 +85,20 @@ async function register() {
         {{ responseMessage }}
       </label>
 
-      <label>Username</label>
+      <label class="username">Username</label>
       <input v-model="username" type="text" placeholder="Enter your username"/>
 
-      <label>Email:</label>
+      <label class="email">Email:</label>
       <input v-model="email" type="email" placeholder="Enter your email"/>
 
-      <label>Password</label>
+      <label class="password">Password</label>
       <input v-model="password" type="password" placeholder="Enter password"/>
 
-      <label>Password, repeated:</label>
+      <label class="passwordrepeat">Password, repeated:</label>
       <input v-model="passwordRepeat" type="password" placeholder="Repeat password"/>
 
-      <label>Date of birth:</label>
-      <input
+      <label for="dob" class="dob">Date of birth:</label>
+      <input id="dob"
         type="date"
         :value="dateOfBirth ? dateOfBirth.toISOString().split('T')[0] : ''"
         @input="onDateInput($event)"
@@ -105,7 +106,7 @@ async function register() {
 
       <button @click="register">Register</button>
 
-      <p class="login-text">I already have an account</p>
+      <a class="login-text" href="login">I already have an account</a>
     </div>
   </div>
 </template>
@@ -123,7 +124,7 @@ async function register() {
 }
 
 .register-card {
-  background-color: #dce3f7;
+  background-color: #0058A8;
   padding: 2rem;
   border-radius: 10px;
   width: 100%;
@@ -136,6 +137,7 @@ async function register() {
 }
 
 h2 {
+  color: white;
   text-align: left;
   margin-bottom: 0.5rem;
 }
@@ -155,8 +157,8 @@ input {
 
 button {
   margin-top: 1rem;
-  background-color: #444c5c;
-  color: white;
+  background-color: white;
+  color: black;
   border: none;
   border-radius: 5px;
   padding: 0.6rem;
@@ -164,17 +166,35 @@ button {
 }
 
 button:hover {
-  background-color: #5a6276;
+  background-color: whitesmoke;
 }
 
 .login-text {
   margin-top: 0.5rem;
   text-align: center;
   font-size: 0.8rem;
-  color: #333;
+  color: white;
   cursor: pointer;
 }
+.username{
+  color: white;
+}
 
+.email{
+  color: white;
+}
+
+.dob{
+  color: white;
+}
+
+.password{
+  color: white;
+}
+
+.passwordrepeat{
+  color:white;
+}
 .signUpResponseNegative {
   color: darkred;
   font-weight: bold;

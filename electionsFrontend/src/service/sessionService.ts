@@ -1,10 +1,13 @@
 import router from '@/router'
+import {API_CONFIG} from '@/config/api'
+
 
 interface JWTPayload {
   sub: string       // username (subject)
   iss: string       // issuer
   exp: number       // expiration timestamp
   iat: number       // issued at timestamp
+  role: string
 }
 
 /**
@@ -12,7 +15,6 @@ interface JWTPayload {
  */
 export class SessionService {
   private static readonly TOKEN_KEY = 'jwt_token'
-  private static readonly API_URL = 'http://localhost:8080/authentication'
   // Buffer time (5 minutes) before token expiration to consider it as expired
   private static readonly EXPIRATION_BUFFER = 5 * 60 * 1000 // milliseconds
 
@@ -54,7 +56,7 @@ export class SessionService {
     if (token) {
       try {
         // Notify backend about logout
-        await this.fetch(`${this.API_URL}/logout`, {
+        await fetch(`${API_CONFIG.BACKEND_URL}/authentication/logout`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
@@ -152,6 +154,14 @@ export class SessionService {
       console.error('Request failed:', error)
       throw error
     }
+  }
+
+  static getUserRole(): string | null {
+    const token = this.getToken()
+    if (!token) return null
+
+    const payload = this.parseToken(token)
+    return payload?.role ?? null
   }
 }
 

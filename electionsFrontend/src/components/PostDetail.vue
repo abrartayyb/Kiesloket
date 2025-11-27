@@ -41,7 +41,7 @@ onMounted(async () => {
 .detail-container {
   margin: 2%;
   margin-top: 1%;
-  background: dodgerblue;
+  background: #0058A8;
   color: white;
   border-radius: 16px;
   padding: 2rem;

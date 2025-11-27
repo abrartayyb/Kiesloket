@@ -1,22 +1,19 @@
 package com.example.electionsbackend.service.implementation;
 
+import com.example.electionsbackend.model.User;
 import org.springframework.stereotype.Service;
 
 import com.example.electionsbackend.dto.request.LogInRequestDto;
 import com.example.electionsbackend.dto.response.LogInResponseDto;
-import com.example.electionsbackend.model.Password;
-import com.example.electionsbackend.repository.PasswordRepository;
 import com.example.electionsbackend.repository.UserRepository;
 import com.example.electionsbackend.service.serviceInterface.LogInServiceInterface;
 
 @Service
 public class LogInServiceImplementation implements LogInServiceInterface {
     private final UserRepository userRepository;
-    private final PasswordRepository passwordRepository;
 
-    public LogInServiceImplementation(UserRepository userRepository, PasswordRepository passwordRepository) {
+    public LogInServiceImplementation(UserRepository userRepository) {
         this.userRepository = userRepository;
-        this.passwordRepository = passwordRepository;
     }
 
     @Override
@@ -75,7 +72,7 @@ public class LogInServiceImplementation implements LogInServiceInterface {
      * @param email the email to check
      * @return true if user exists, false otherwise
      */
-    private boolean userExists(String email) throws Exception {
+    private boolean userExists(String email) {
         return !userRepository.getUsersByEmail(email).isEmpty();
     }
 
@@ -86,8 +83,8 @@ public class LogInServiceImplementation implements LogInServiceInterface {
      * @param email             - the user's email to find their stored password
      * @return true if password is correct, false otherwise
      */
-    private boolean isPasswordCorrect(String plainTextPassword, String email) throws Exception {
-        Password storedPassword = passwordRepository.findByUserEmail(email);
+    private boolean isPasswordCorrect(String plainTextPassword, String email) {
+        User storedPassword = userRepository.getUserByEmail(email);
         if (storedPassword == null) {
             return false;
         }

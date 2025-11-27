@@ -20,8 +20,8 @@ public class UserServiceImplementation implements UserServiceInterface {
     }
 
     @Override
-    public String checkUserRole(String userName) {
-        List<User> users = this.userRepository.getUsersByUserName(userName);
+    public String checkUserRole(String username) {
+        List<User> users = this.userRepository.getUsersByUsername(username);
         if (users.isEmpty()) {
             return "user";  // Default to regular user if not found
         }

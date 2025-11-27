@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import {ref} from 'vue'
+import {ref, computed} from 'vue'
 import {CommentService} from '@/service/commentService'
-import {SessionService} from '@/service/sessionService'
+import {SessionService, authenticatedFetch} from '@/service/sessionService'
+import {API_CONFIG} from '@/config/api'
 
 const props = defineProps<{
   postId: number
@@ -17,6 +18,8 @@ const isSubmitting = ref(false)
 
 const commentService = new CommentService()
 const sessionService = new SessionService()
+
+const isLoggedIn = computed(() => !!SessionService.getToken())
 
 const submitComment = async () => {
   if (!commentContent.value.trim()) {
@@ -34,17 +37,31 @@ const submitComment = async () => {
     isSubmitting.value = true
     errorMessage.value = ''
 
-    const success = await commentService.createComment(
-      props.postId,
-      {commentContent: commentContent.value.trim()},
-    )
+    const response = await authenticatedFetch(`${API_CONFIG.BACKEND_URL}/api/addComment/${props.postId}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({commentContent: commentContent.value.trim()})
+    })
 
-    if (success) {
+    if (response.ok) {
       commentContent.value = ''
-      // Emit an event to notify parent that a new comment was added
       emit('commentAdded')
     } else {
-      errorMessage.value = 'Failed to post comment.'
+      // Parse backend error response
+      try {
+        const errorData = await response.json()
+        if (errorData && typeof errorData === 'object' && 'message' in errorData && typeof errorData.message === 'string') {
+          errorMessage.value = errorData.message
+        } else if (typeof errorData === 'string') {
+          errorMessage.value = errorData
+        } else {
+          errorMessage.value = 'Failed to post comment.'
+        }
+      } catch {
+        errorMessage.value = 'Failed to post comment.'
+      }
     }
   } catch (error) {
     errorMessage.value = 'An error occurred while posting your comment.'
@@ -58,7 +75,7 @@ const submitComment = async () => {
 <template>
   <div class="add-comment-section">
     <h3>Contribute to the discussion!</h3>
-    <div v-if="SessionService.getToken()" class="commentContainer">
+    <div v-if="isLoggedIn" class="commentContainer">
       <p v-if="errorMessage" class="errorMessage">{{ errorMessage }}</p>
       <textarea
         v-model="commentContent"
@@ -114,7 +131,7 @@ const submitComment = async () => {
 .submitComment {
   align-self: flex-end;
   padding: 8px 16px;
-  background-color: #007bff;
+  background-color: #0058A8;
   color: white;
   border: none;
   border-radius: 4px;
@@ -140,7 +157,7 @@ const submitComment = async () => {
 }
 
 .login-prompt a {
-  color: #007bff;
+  color: #0058A8;
   text-decoration: none;
 }
 
