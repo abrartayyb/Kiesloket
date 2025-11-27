@@ -12,7 +12,7 @@ import nl.hva.ict.sm3.backend.model.Election;
 import nl.hva.ict.sm3.backend.service.DutchElectionService;
 import nl.hva.ict.sm3.backend.service.serviceInterface.NationalVotesServiceInterface;
 
-@RequestMapping("/api")
+@RequestMapping("/api/nationalVotes")
 @RestController
 public class NationalVotesController {
     private final NationalVotesServiceInterface nationalVotesServiceInterface;
@@ -24,7 +24,7 @@ public class NationalVotesController {
         this.electionService = electionService;
     }
 
-    @GetMapping("/nationalVotes/{electionId}")
+    @GetMapping("/{electionId}")
     public ResponseEntity<?> getNationalVotes(@PathVariable String electionId,
                                               @RequestParam(required = false) String folderName) {
         try {
@@ -34,7 +34,7 @@ public class NationalVotesController {
         }
     }
 
-    @PostMapping("/addNationalVotes/{electionId}")
+    @PostMapping("/{electionId}")
     public ResponseEntity<?> addNationalVotes(@PathVariable String electionId, @RequestParam String folderName) {
         try {
             // Parse the election XML files which includes national votes
