@@ -77,7 +77,7 @@ onMounted(async() =>{
 }
 
 .hero {
-  background: dodgerblue;
+  background: #0058A8;
   color: white;
   border-radius: 20px;
   padding: 3rem 2rem;
@@ -85,7 +85,7 @@ onMounted(async() =>{
 }
 
 .top-three {
-  background: #f7f9fc;
+  background: #0058A8;
   border-radius: 20px;
   padding: 2rem;
   height: fit-content;
@@ -97,6 +97,7 @@ onMounted(async() =>{
   border-radius: 10px;
   background: white;
   box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+
 }
 
 
@@ -123,7 +124,7 @@ onMounted(async() =>{
 
 .btn {
   background: white;
-  color: dodgerblue;
+  color: #0058A8;
   text-decoration: none;
   font-weight: 600;
   padding: .5rem .9rem;
@@ -138,6 +139,11 @@ onMounted(async() =>{
   box-shadow: 0 4px 6px rgba(0, 0, 0, .08);
 
 }
+
+h2{
+  color: white;
+}
+
 
 
 </style>

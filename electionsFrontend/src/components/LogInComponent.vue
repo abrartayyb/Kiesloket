@@ -60,15 +60,15 @@ async function logIn() {
         {{ responseMessage }}
       </label>
 
-      <label>Email:</label>
+      <label class="email">Email:</label>
       <input v-model="email" type="email" placeholder="Enter your email"/>
 
-      <label>Password</label>
+      <label class="password">Password</label>
       <input v-model="password" type="password" placeholder="Enter password"/>
 
-      <button @click="logIn">Log in</button>
+      <button  @click="logIn" class="loginbutton">Log in</button>
 
-      <p class="register-text">I do not have an account yet</p>
+      <a class="register-text" href="/signup">I do not have an account yet</a>
     </div>
   </div>
 </template>
@@ -86,7 +86,7 @@ async function logIn() {
 }
 
 .login-card {
-  background-color: #dce3f7;
+  background-color: #0058A8;
   padding: 2rem;
   border-radius: 10px;
   width: 100%;
@@ -101,7 +101,7 @@ async function logIn() {
 h2 {
   text-align: left;
   margin-bottom: 0.5rem;
-  color: black;
+  color: white;
 }
 
 label {
@@ -128,14 +128,14 @@ button {
 }
 
 button:hover {
-  background-color: #5a6276;
+  background-color: whitesmoke;
 }
 
 .register-text {
   margin-top: 0.5rem;
   text-align: center;
   font-size: 0.8rem;
-  color: #333;
+  color: white;
   cursor: pointer;
 }
 
@@ -144,6 +144,18 @@ button:hover {
   font-weight: bold;
 }
 
+.password{
+  color:white;
+}
+
+.email{
+  color:white;
+}
+
+.loginbutton{
+  background-color: white;
+  color: black;
+}
 .logInResponsePositive {
   color: black;
   font-weight: bold;

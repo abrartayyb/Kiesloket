@@ -173,7 +173,7 @@ onMounted(async () => {
 }
 
 .btn {
-  background: dodgerblue;
+  background: #0058A8;
   color: white;
   text-decoration: none;
   font-weight: 600;
