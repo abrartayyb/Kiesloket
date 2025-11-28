@@ -32,6 +32,7 @@ class ConstituencyControllerTest {
 
     @BeforeEach
     void setUp() {
+
         record = new ConstituencyRecord(1L, "VVD", 1000, "Haarlem");
     }
 
@@ -52,4 +53,16 @@ class ConstituencyControllerTest {
 
         verify(constituencyService, times(1)).getAllConstituencyRecords();
     }
+
+    @Test
+    void getAll_ShouldReturnEmptyList() throws Exception {
+        // Arrange
+        when(constituencyService.getAllConstituencyRecords()).thenReturn(List.of());
+
+        // Act
+
+
+
+    }
+
 }
