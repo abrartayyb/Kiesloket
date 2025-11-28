@@ -1,0 +1,31 @@
+package com.example.electionsbackend.dto.response.electionResults;
+
+public class PartyResultDto {
+    long partyId;
+    String partyName;
+    long totalPartyVotes;
+
+    public String getPartyName() {
+        return partyName;
+    }
+
+    public long getPartyId() {
+        return partyId;
+    }
+
+    public long getTotalPartyVotes() {
+        return totalPartyVotes;
+    }
+
+    public void setPartyName(String partyName) {
+        this.partyName = partyName;
+    }
+
+    public void setPartyId(long partyId) {
+        this.partyId = partyId;
+    }
+
+    public void setTotalPartyVotes(long totalPartyVotes) {
+        this.totalPartyVotes = totalPartyVotes;
+    }
+}
