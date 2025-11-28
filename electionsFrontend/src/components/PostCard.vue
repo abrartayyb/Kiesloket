@@ -87,7 +87,7 @@ async function send() {
 
 <style scoped>
 .form-container {
-  background: dodgerblue;
+  background: #0058A8;
   padding: 6rem;
   border-radius: 12px;
   display: flex;

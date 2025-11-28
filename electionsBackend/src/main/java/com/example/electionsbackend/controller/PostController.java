@@ -27,48 +27,45 @@ import jakarta.servlet.http.HttpServletRequest;
 @RestController
 @RequestMapping("/api")
 public class PostController {
-    @Autowired
-    private AuthenticationUtils authenticationUtils;
+
+    private final AuthenticationUtils authenticationUtils;
+    private final PostRepository postRepository;
+    private final IPostService postService;
 
     @Autowired
-    private PostRepository postRepository;
-
-    @Autowired
-    private PostServiceImpl postServiceImpl;
-    @Autowired
-    private IPostService iPostService;
-
-
-    public PostController(IPostService service) {
+    public PostController(AuthenticationUtils authenticationUtils,
+                          PostRepository postRepository,
+                          IPostService postService) {
+        this.authenticationUtils = authenticationUtils;
+        this.postRepository = postRepository;
+        this.postService = postService;
     }
-
 
     @PostMapping("/createPost")
     public ResponseEntity<?> create(@RequestBody PostDto dto, @RequestHeader("Authorization") String token) {
-        // Authenticate user using utility
+
         AuthenticationUtils.AuthenticationResult authResult = authenticationUtils.authenticateUser(token);
         if (!authResult.isAuthenticated()) {
             return authResult.getErrorResponse();
         }
 
-        String username = authResult.getUsername();
-
         Post post = new Post();
         post.setTitle(dto.getTitle());
         post.setContent(dto.getContent());
-        post.setPublishedBy(username);
+        post.setPublishedBy(authResult.getUsername());
+
         Post saved = postRepository.save(post);
         return ResponseEntity.status(201).body(saved);
     }
 
     @GetMapping("/GetAllPost")
     public List<Post> getAllPosts() {
-        return postServiceImpl.getAllPosts();
+        return postService.getAllPosts();
     }
 
     @GetMapping("/showPostPage/{postId}")
     public ResponseEntity<PostDto> showPostPage(@PathVariable String postId) {
-        PostDto post = iPostService.getPostById(Integer.parseInt(postId));
+        PostDto post = postService.getPostById(Integer.parseInt(postId));
         if (post != null) {
             return ResponseEntity.ok(post);
         } else {

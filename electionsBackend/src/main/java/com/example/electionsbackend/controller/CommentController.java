@@ -3,16 +3,11 @@ package com.example.electionsbackend.controller;
 import com.example.electionsbackend.util.AuthenticationUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import com.example.electionsbackend.dto.request.NewCommentDto;
 import com.example.electionsbackend.dto.response.ExistingCommentDto;
@@ -132,6 +127,38 @@ public class CommentController {
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatusCode.valueOf(500))
                     .body("Error creating comment: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Changes the comment content to a deleted by admin message
+     *
+     * @param commentId to fetch comment
+     * @param token requires authorization token
+     * @return success and content change
+     */
+    @DeleteMapping("/{commentId}")
+    public ResponseEntity<?> deleteCommentFromPost(@PathVariable Integer commentId,
+                                                   @RequestBody ExistingCommentDto existingCommentDto,
+                                                   @RequestHeader ("Authorization")  String token) {
+        try {
+            // Authenticate user using utility
+            AuthenticationUtils.AuthenticationResult authResult = authenticationUtils.authenticateUser(token);
+            if (!authResult.isAuthenticated()) {
+                return authResult.getErrorResponse();
+
+            }
+
+            if (commentServiceInterface.deleteComment(commentId, existingCommentDto)) {
+                return ResponseEntity.status(HttpStatus.OK)
+                        .body("Comment deleted successfully");
+            } else {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body("Bad request.");
+            }
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error deleting comment: " + e.getMessage());
         }
     }
 }

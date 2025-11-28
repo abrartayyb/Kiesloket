@@ -24,34 +24,40 @@ defineProps<{
   font-weight: bold;
   font-size: 1.5rem;
 }
-.post{
-  background: dodgerblue;
+
+.post {
+  background: #0058A8;
   color: white;
   border-radius: 36px;
   padding: 1rem;
   margin: 1%;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
 }
-.title{
+
+.post * {
+  color: white !important;
+}
+
+.title {
   margin: auto;
   margin-top: 1%;
   text-align: center;
-
 }
 
-
-.date{
+.date {
   margin: auto;
   margin-top: 2%;
   text-align: center;
 }
 
-.author{
+.author {
   margin: auto;
   text-align: center;
   margin-bottom: 1%;
 }
+
 .post:hover {
   transform: translateY(-1px);
 }
+
 </style>
