@@ -24,7 +24,7 @@ public class ConstituencyService {
         for (ConstituencyVotes e : entities) {
             dto.add(new ConstituencyRecord(
                     e.getId(),
-                    e.getRegisteredName(),
+                    e.getParty().getName(),
                     e.getVotes(),
                     e.getContestName()));
         }
@@ -39,7 +39,7 @@ public class ConstituencyService {
         for (ConstituencyVotes e : entities) {
             dto.add(new ConstituencyRecord(
                     e.getId(),
-                    e.getRegisteredName(),
+                    e.getParty().getName(),
                     e.getVotes(),
                     e.getContestName()));
         }
@@ -57,7 +57,7 @@ public class ConstituencyService {
         for (ConstituencyVotes e : entities) {
             dto.add(new ConstituencyRecord(
                     e.getId(),
-                    e.getRegisteredName(),
+                    e.getParty().getName(),
                     e.getVotes(),
                     e.getContestName()));
 
@@ -114,7 +114,7 @@ public class ConstituencyService {
             // mapping object to DTO
             // based on GFG, "Ways to Copy List in Java"
             top3.add(new HomePartyRecord(
-                    v.getRegisteredName(),
+                    v.getParty().getName(),
                     v.getVotes(),
                     v.getContestName()
             ));
