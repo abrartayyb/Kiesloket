@@ -202,7 +202,9 @@ public class EMLHandler extends DefaultHandler implements TagAndAttributeNames{
         // Depending on the exact tag different transformer methods might be called and/or the current state is saved.
         switch (localName) {
             case COMMITTEE:
-                definitionTransformer.registerRegion(electionData);
+                if (definitionTransformer != null) {
+                    definitionTransformer.registerRegion(electionData);
+                }
                 electionData = savedElectionData.pop();
                 break;
             case CANDIDATE:
@@ -275,14 +277,16 @@ public class EMLHandler extends DefaultHandler implements TagAndAttributeNames{
         // restored.
         switch (localName) {
             case REGION:
-                if (registerRegion) {
+                if (definitionTransformer != null && registerRegion) {
                     definitionTransformer.registerRegion(electionData);
-                    registerRegion = false;
                 }
+                registerRegion = false;
                 electionData = savedElectionData.pop();
                 break;
             case REGISTERED_PARTY:
-                definitionTransformer.registerParty(electionData);
+                if (definitionTransformer != null) {
+                    definitionTransformer.registerParty(electionData);
+                }
                 electionData = savedElectionData.pop();
                 break;
             case CANDIDATE:
