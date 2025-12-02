@@ -8,7 +8,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "national",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"name"}))
+        uniqueConstraints = @UniqueConstraint(columnNames = {"election_id", "name"}))
 
 public class National {
 
