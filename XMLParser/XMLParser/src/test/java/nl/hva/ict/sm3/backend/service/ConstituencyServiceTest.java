@@ -2,6 +2,7 @@ package nl.hva.ict.sm3.backend.service;
 
 import nl.hva.ict.sm3.backend.Dto.record.HomePartyRecord;
 import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
+import nl.hva.ict.sm3.backend.model.Party;
 import nl.hva.ict.sm3.backend.repository.ConstituencyVotesRepository;
 import nl.hva.ict.sm3.backend.service.ConstituencyService;
 import org.junit.jupiter.api.BeforeEach;
@@ -32,6 +33,7 @@ public class ConstituencyServiceTest {
     private ConstituencyVotes firstElection;
     private ConstituencyVotes secondElection;
     private ConstituencyVotes thirdElection;
+    private Party vvd, pvv, d66;
 
 
 
@@ -39,29 +41,33 @@ public class ConstituencyServiceTest {
 
     @BeforeEach
     void setup() {
+
+        vvd = new Party("VVD");
+        pvv = new Party("PVV");
+        d66 = new Party("D66");
         vote1 = new ConstituencyVotes();
         vote1.setContestName("Amsterdam");
-        vote1.setRegisteredName("VVD");
+        vote1.setParty(vvd);
         vote1.setVotes(100);
 
         vote2 = new ConstituencyVotes();
         vote2.setContestName("Amsterdam");
-        vote2.setRegisteredName("PVV");
+        vote2.setParty(pvv);
         vote2.setVotes(90);
 
         firstElection = new ConstituencyVotes();
         firstElection.setContestName("Amsterdam");
-        firstElection.setRegisteredName("PVV");
+        firstElection.setParty(pvv);
         firstElection.setVotes(100);
 
         secondElection = new ConstituencyVotes();
         secondElection.setContestName("Amsterdam");
-        secondElection.setRegisteredName("VVD");
+        secondElection.setParty(vvd);
         secondElection.setVotes(90);
 
         thirdElection = new ConstituencyVotes();
         thirdElection.setContestName("Amsterdam");
-        thirdElection.setRegisteredName("D66");
+        thirdElection.setParty(d66);
         thirdElection.setVotes(80);
     }
 
@@ -77,8 +83,8 @@ public class ConstituencyServiceTest {
 
         // Assert
         assertEquals(2, result.size());
-        assertEquals("VVD", result.get(0).registeredName());
-        assertEquals("PVV", result.get(1).registeredName());
+        assertEquals("VVD", result.get(0).partyName());
+        assertEquals("PVV", result.get(1).partyName());
         verify(conRepo, times(1)).findAll();
     }
 
@@ -107,7 +113,7 @@ public class ConstituencyServiceTest {
 
         // Assert
         assertEquals(2, result.size());
-        assertEquals("VVD", result.get(0).registeredName());
+        assertEquals("VVD", result.get(0).partyName());
         verify(conRepo, times(1)).findAllByElection_Id("TK2023");
     }
 
@@ -137,7 +143,7 @@ public class ConstituencyServiceTest {
 
         // Assert
         assertEquals(2, result.size());
-        assertEquals("VVD", result.get(0).registeredName());
+        assertEquals("VVD", result.get(0).partyName());
         verify(conRepo, times(1))
                 .findAllByElection_IdAndContestName("TK2023", "Amsterdam");
     }
@@ -171,9 +177,9 @@ public class ConstituencyServiceTest {
 
         // Assert
         assertEquals(3, result.size());
-        assertEquals("PVV", result.get(0).registeredName());
-        assertEquals("VVD", result.get(1).registeredName());
-        assertEquals("D66", result.get(2).registeredName());
+        assertEquals("PVV", result.get(0).partyName());
+        assertEquals("VVD", result.get(1).partyName());
+        assertEquals("D66", result.get(2).partyName());
     }
 
     @Test
