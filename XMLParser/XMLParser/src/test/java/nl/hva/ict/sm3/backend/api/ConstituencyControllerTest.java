@@ -29,11 +29,14 @@ class ConstituencyControllerTest {
     private ConstituencyService constituencyService;
 
     private ConstituencyRecord record;
+//    private ConstituencyRecord record2;
 
     @BeforeEach
     void setUp() {
 
         record = new ConstituencyRecord(1L, "VVD", 1000, "Haarlem");
+//        record2 = new ConstituencyRecord()
+
     }
 
     @Test
@@ -47,7 +50,7 @@ class ConstituencyControllerTest {
         mockMvc.perform(get("/api/constituencies")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].registeredName").value("VVD"))
+                .andExpect(jsonPath("$[0].partyName").value("VVD"))
                 .andExpect(jsonPath("$[0].votes").value(1000));
 
 
@@ -59,7 +62,36 @@ class ConstituencyControllerTest {
         // Arrange
         when(constituencyService.getAllConstituencyRecords()).thenReturn(List.of());
 
-        // Act
+        // Act & Assert
+        mockMvc.perform(get("/api/constituencies")
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray())
+                        .andExpect(jsonPath("$").isEmpty());
+
+        verify(constituencyService, times(1)).getAllConstituencyRecords();
+
+
+
+
+    }
+
+
+    @Test
+    void getByElectionId_ShouldReturnList() throws Exception {
+        // Arrange
+        when(constituencyService.getConstituencyRecordsByElection("TK2023")).thenReturn(List.of(record));
+
+        // Act & Assert
+        mockMvc.perform(get("/api/constituencies/TK2023")
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                        .andExpect(jsonPath("$[0].partyName").value("VVD"))
+                        .andExpect(jsonPath("$[0].votes").value(1000))
+                        .andExpect(jsonPath("$[0].contestName").value("Haarlem"));
+
+                verify(constituencyService, times(1)).getConstituencyRecordsByElection("TK2023");
+
 
 
 
