@@ -1,5 +1,6 @@
 package nl.hva.ict.sm3.backend.api;
 
+import nl.hva.ict.sm3.backend.Dto.record.HomePartyRecord;
 import nl.hva.ict.sm3.backend.api.ConstituencyController;
 import nl.hva.ict.sm3.backend.Dto.record.ConstituencyRecord;
 import nl.hva.ict.sm3.backend.service.ConstituencyService;
@@ -12,7 +13,9 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -29,13 +32,17 @@ class ConstituencyControllerTest {
     private ConstituencyService constituencyService;
 
     private ConstituencyRecord record;
-//    private ConstituencyRecord record2;
+    private HomePartyRecord homeRecord;
+    private Map<String, List<HomePartyRecord>> mockMap;
 
     @BeforeEach
     void setUp() {
 
         record = new ConstituencyRecord(1L, "VVD", 1000, "Haarlem");
-//        record2 = new ConstituencyRecord()
+
+        homeRecord = new HomePartyRecord("VVD",1000,"Haarlem");
+
+        mockMap = Map.of("Haarlem", List.of(homeRecord));
 
     }
 
@@ -130,7 +137,7 @@ class ConstituencyControllerTest {
 
 
     @Test
-    void getByElectionIdAndContestName_ShouldReturnEmptyList() throws Exception {
+    void getByContestName_ShouldReturnEmptyList() throws Exception {
         // Arrange
         when(constituencyService.getConstituencyRecordsByContest("TK2023","Haarlem")).thenReturn(List.of());
 
@@ -143,5 +150,39 @@ class ConstituencyControllerTest {
                 .andExpect(jsonPath("$").isEmpty());
 
         verify(constituencyService,times(1)).getConstituencyRecordsByContest("TK2023", "Haarlem");
+    }
+
+    @Test
+    void getAllTopThree_ShouldReturnList() throws Exception {
+        // Arrange
+        when(constituencyService.getAllTopThree("TK2023")).thenReturn(mockMap);
+
+        // Act & Assert
+        mockMvc.perform(get("/api/constituencies/TK2023/home")
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.Haarlem[0].partyName").value("VVD"))
+                .andExpect(jsonPath("$.Haarlem[0].votes").value(1000))
+                .andExpect(jsonPath("$.Haarlem[0].contestName").value("Haarlem"));
+
+        verify(constituencyService,times(1)).getAllTopThree("TK2023");
+
+    }
+
+    @Test
+    void getAllTopThree_ShouldReturnEmptyList() throws Exception {
+        // Arrange
+        when(constituencyService.getAllTopThree("TK2023")).thenReturn(Map.of());
+
+        // Act & Assert
+        mockMvc.perform(get("/api/constituencies/TK2023/home")
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isMap())
+                .andExpect(jsonPath("$").isEmpty());
+
+        verify(constituencyService, times(1)).getAllTopThree("TK2023");
+
+
     }
 }
