@@ -111,4 +111,37 @@ class ConstituencyControllerTest {
         verify(constituencyService, times(1)).getConstituencyRecordsByElection("TK2023");
     }
 
+    @Test
+    void getByElectionIdAndContestName_ShouldReturnList() throws Exception {
+        // Arrange
+        when(constituencyService.getConstituencyRecordsByContest("TK2023","Haarlem")).thenReturn(List.of(record));
+
+        //Act & Assert
+        mockMvc.perform(get("/api/constituencies/TK2023/contestName")
+                        .param("contestName", "Haarlem")
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].partyName").value("VVD"))
+                .andExpect(jsonPath("$[0].votes").value(1000))
+                .andExpect(jsonPath("$[0].contestName").value("Haarlem"));
+
+        verify(constituencyService,times(1)).getConstituencyRecordsByContest("TK2023","Haarlem");
+    }
+
+
+    @Test
+    void getByElectionIdAndContestName_ShouldReturnEmptyList() throws Exception {
+        // Arrange
+        when(constituencyService.getConstituencyRecordsByContest("TK2023","Haarlem")).thenReturn(List.of());
+
+        //Act & Assert
+        mockMvc.perform(get("/api/constituencies/TK2023/contestName")
+        .param("contestName", "Haarlem")
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray())
+                .andExpect(jsonPath("$").isEmpty());
+
+        verify(constituencyService,times(1)).getConstituencyRecordsByContest("TK2023", "Haarlem");
+    }
 }
