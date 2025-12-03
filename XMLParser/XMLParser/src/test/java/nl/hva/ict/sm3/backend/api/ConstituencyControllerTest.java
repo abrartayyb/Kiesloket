@@ -92,9 +92,23 @@ class ConstituencyControllerTest {
 
                 verify(constituencyService, times(1)).getConstituencyRecordsByElection("TK2023");
 
+    }
 
+    @Test
+    void getByElectionId_ShouldReturnEmptyList() throws Exception {
 
+        // Arrange
+        when(constituencyService.getConstituencyRecordsByElection("TK2023")).thenReturn(List.of());
 
+        // Act & Assert
+        mockMvc.perform(get("/api/constituencies/TK2023")
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray())
+                .andExpect(jsonPath("$").isEmpty())
+                .andExpect(jsonPath("$").isArray());
+
+        verify(constituencyService, times(1)).getConstituencyRecordsByElection("TK2023");
     }
 
 }
