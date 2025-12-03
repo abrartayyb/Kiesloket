@@ -15,8 +15,8 @@ public class ProfileResponseDto {
         this.email = email;
         this.dateOfBirth = dateOfBirth;
         this.role = role;
-        this.success = success;
-        this.returnMessage = returnMessage;
+        this.success = true;
+        this.returnMessage = "profile loaded successfully";
 
 
     }
@@ -29,7 +29,7 @@ public class ProfileResponseDto {
 
 
 
-    public String getUserName() {
+    public String getUsername() {
         return username;
     }
 
