@@ -3,20 +3,34 @@ package com.example.electionsbackend.dto.response;
 import java.sql.Date;
 
 public class ProfileResponseDto {
-    private String userName;
+    private String username;
     private String email;
     private Date dateOfBirth;
     private String role;
+   private boolean success;
+   private String returnMessage;
 
-    public ProfileResponseDto(String userName, String email, Date dateOfBirth, String role) {
-        this.userName = userName;
+    public ProfileResponseDto(String username, String email, Date dateOfBirth, String role) {
+        this.username = username;
         this.email = email;
         this.dateOfBirth = dateOfBirth;
         this.role = role;
+        this.success = success;
+        this.returnMessage = returnMessage;
+
+
     }
 
+    public ProfileResponseDto(String returnMessage) {
+        this.success = false;
+        this.returnMessage = returnMessage;
+
+    }
+
+
+
     public String getUserName() {
-        return userName;
+        return username;
     }
 
     public String getEmail() {
@@ -29,5 +43,12 @@ public class ProfileResponseDto {
 
     public String getRole() {
         return role;
+    }
+
+    public String getReturnMessage() {
+        return returnMessage;
+    }
+    public boolean isSuccess() {
+        return success;
     }
 }
