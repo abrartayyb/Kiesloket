@@ -1,4 +1,4 @@
-export interface ProfileResponseDto {
+export interface profileResponseDto {
   username: string;
   email: string;
   dateOfBirth: Date;
