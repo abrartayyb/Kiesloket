@@ -2,6 +2,14 @@ import type {profileResponseDto} from '@/dto/response/profileResponseDto.ts';
 import {API_CONFIG} from '@/config/api'
 import {authenticatedFetch} from '@/service/sessionService';
 
+/**
+ * authenticatedFetch:
+ * reads the jwt token from sessionStorage
+ * automatically adds the token to the authorization header: authorization: bearer <jwt-token>
+ * then it sends the request back to the backend
+ * if 401: then token is missing || user logged out
+ * it is a secure wrapper around fetch, that manages the jwt session for us. So works like normal fetch but with built-in session handling. if logging in is required:)
+ */
 export async function getProfilePage(): Promise<profileResponseDto[]>{
   try{
     const res= await authenticatedFetch(`${API_CONFIG.BACKEND_URL}/api/profile`);
