@@ -1,7 +1,6 @@
 package com.example.electionsbackend.service.serviceInterface;
 
 import com.example.electionsbackend.dto.response.ProfileResponseDto;
-import com.example.electionsbackend.model.User;
 import jakarta.servlet.http.HttpServletRequest;
 /**
  * The HttpServletRequest is required because the JWTRequestFilter places
