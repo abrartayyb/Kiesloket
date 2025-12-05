@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import {profileResponseDto} from "@/dto/response/profileResponseDto";
+import {profileResponseDto} from '@/dto/response/profileResponseDto';
 import {ref} from "vue";
 import {onMounted} from "vue";
-import {getProfilePage} from "@/service/profilePageService"
+import {getProfilePage} from '@/service/profilePageService';
 
 const profile = ref<profileResponseDto| null>(null);
 const loading = ref(true);
