@@ -1,20 +1,32 @@
 package nl.hva.ict.sm3.backend.utils.xml.transformers;
 
-import nl.hva.ict.sm3.backend.model.Election;
-import nl.hva.ict.sm3.backend.utils.xml.VotesTransformer;
-
 import java.util.Map;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import nl.hva.ict.sm3.backend.model.Election;
+import nl.hva.ict.sm3.backend.model.NationalVotes;
+import nl.hva.ict.sm3.backend.model.Party;
+import nl.hva.ict.sm3.backend.utils.xml.TagAndAttributeNames;
+import nl.hva.ict.sm3.backend.utils.xml.VotesTransformer;
+
 /**
- * Just prints to content of electionData to the standard output.>br/>
- * <b>This class needs heavy modification!</b>
+ * Transformer for handling votes at the national level.
+ * Processes aggregated party and candidate votes from the national totals file.
  */
-public class DutchNationalVotesTransformer implements VotesTransformer {
+public class DutchNationalVotesTransformer implements VotesTransformer, TagAndAttributeNames {
     private final Election election;
+    private static final Logger log = LogManager.getLogger(DutchNationalVotesTransformer.class);
+
+    // Track the current party context for associating candidates with their party
+    private Party currentParty = null;
 
     /**
-     * Creates a new transformer for handling the votes at the national level. It expects an instance of
+     * Creates a new transformer for handling the votes at the national level. It
+     * expects an instance of
      * Election that can be used for storing the results.
+     *
      * @param election the election in which the votes wil be stored.
      */
     public DutchNationalVotesTransformer(Election election) {
@@ -23,16 +35,176 @@ public class DutchNationalVotesTransformer implements VotesTransformer {
 
     @Override
     public void registerPartyVotes(boolean aggregated, Map<String, String> electionData) {
+        // Only process aggregated (national level) results
+        if (aggregated) {
+            try {
+                // Extract party information to track context for subsequent candidate votes
+                String registeredName = electionData.get(REGISTERED_NAME);
+                String affiliationId = electionData.get(AFFILIATION_IDENTIFIER_ID);
 
+                if (registeredName != null) {
+                    // Find the party in the election and save it as current context
+                    currentParty = election.getParty().stream()
+                            .filter(p -> p.getName().equals(registeredName))
+                            .findFirst()
+                            .orElse(null);
+
+                    if (currentParty == null) {
+                        log.warn("Party not found: {}. Candidate votes for this party will have no party association.",
+                                registeredName);
+                    } else {
+                        log.debug("Set current party context: {} (ID: {})", registeredName, affiliationId);
+                    }
+                }
+                // Note: We don't save party-level aggregates separately.
+                // Only candidate votes (with party association) are saved.
+            } catch (RuntimeException e) {
+                log.error("Error processing party context: {}", e.getMessage());
+            }
+        }
     }
 
     @Override
     public void registerCandidateVotes(boolean aggregated, Map<String, String> electionData) {
-        System.out.printf("%s candidate votes: %s\n", aggregated ? "National" : "Constituency", electionData);
+        // Only process aggregated (national level) results
+        if (aggregated) {
+            try {
+                // Extract candidate information
+                String candidateShortCode = electionData.get(CANDIDATE_IDENTIFIER_SHORT_CODE);
+                String candidateId = electionData.get(CANDIDATE_IDENTIFIER_ID);
+
+                if (candidateShortCode == null && candidateId == null) {
+                    log.warn("Candidate vote without candidate identifier. Skipping.");
+                    return;
+                }
+
+                // Extract vote count
+                String votesStr = electionData.get(VALID_VOTES);
+                if (votesStr == null) {
+                    log.warn("Candidate vote without valid votes count. Skipping.");
+                    return;
+                }
+
+                long votes = Long.parseLong(votesStr);
+
+                // Validate votes
+                if (votes < 0) {
+                    log.error("Negative vote count detected for candidate: {}", votes);
+                    return;
+                }
+
+                // Use the current party context (set by the previous party selection)
+                // This associates the candidate with their party
+                if (currentParty == null) {
+                    log.warn("Candidate {} has no party context. Saving without party association.",
+                            candidateShortCode != null ? candidateShortCode : candidateId);
+                }
+
+                // Create national votes entry for candidate with party association
+                NationalVotes nationalVotes = new NationalVotes();
+                nationalVotes.setElection(election);
+                nationalVotes.setAffiliationId(currentParty); // Party from context
+                nationalVotes.setTotalVotes(votes);
+                nationalVotes.setCandidateId(candidateShortCode != null ? candidateShortCode : candidateId);
+
+                // Add to election
+                election.addNationalVotes(nationalVotes);
+
+                log.debug("Registered national candidate votes: candidate={}, party={}, votes={}",
+                        candidateShortCode != null ? candidateShortCode : candidateId,
+                        currentParty != null ? currentParty.getName() : "N/A",
+                        votes);
+
+            } catch (NumberFormatException e) {
+                log.error("Invalid vote count format in national candidate votes: {}", electionData.get(VALID_VOTES));
+            } catch (RuntimeException e) {
+                log.error("Error registering national candidate votes: {}", e.getMessage());
+            }
+        } else {
+            log.debug("Non-aggregated candidate votes: {}", electionData);
+        }
     }
 
     @Override
     public void registerMetadata(boolean aggregated, Map<String, String> electionData) {
-        System.out.printf("%s meta data: %s\n", aggregated ? "National" : "Constituency", electionData);
+        // Process metadata and extract rejected votes
+        if (aggregated) {
+            log.debug("National metadata: {}", electionData);
+
+            // Extract useful metadata
+            String totalCounted = electionData.get(TOTAL_COUNTED);
+
+            if (totalCounted != null) {
+                log.info("National total counted: {}", totalCounted);
+            }
+
+            // Process rejected votes - they are stored with keys like
+            // "RejectedVotes-ongeldig", "RejectedVotes-blanco"
+            electionData.entrySet().stream()
+                    .filter(entry -> entry.getKey().startsWith("RejectedVotes-"))
+                    .forEach(entry -> {
+                        try {
+                            String reasonCode = entry.getKey().substring("RejectedVotes-".length());
+                            long rejectedVotes = Long.parseLong(entry.getValue());
+
+                            if (rejectedVotes < 0) {
+                                log.error("Negative rejected vote count detected: {} for reason: {}", rejectedVotes,
+                                        reasonCode);
+                                return;
+                            }
+
+                            // Create national votes entry for rejected votes (without party association)
+                            NationalVotes nationalVotes = new NationalVotes();
+                            nationalVotes.setElection(election);
+                            nationalVotes.setAffiliationId(null); // No party for rejected votes
+                            nationalVotes.setTotalVotes(rejectedVotes);
+                            nationalVotes.setRejectedReason(reasonCode);
+                            nationalVotes.setCandidateId(null);
+
+                            // Add to election
+                            election.addNationalVotes(nationalVotes);
+
+                            log.debug("Registered national rejected votes: reason={}, votes={}", reasonCode,
+                                    rejectedVotes);
+                        } catch (NumberFormatException e) {
+                            log.error("Invalid rejected vote count format: {}", entry.getValue());
+                        }
+                    });
+
+            // Process uncounted votes - they are stored similarly with keys like
+            // \"UncountedVotes-<reasonCode>\"
+            electionData.entrySet().stream()
+                    .filter(entry -> entry.getKey().startsWith("UncountedVotes-"))
+                    .forEach(entry -> {
+                        try {
+                            String reasonCode = entry.getKey().substring("UncountedVotes-".length());
+                            long uncountedVotes = Long.parseLong(entry.getValue());
+
+                            if (uncountedVotes < 0) {
+                                log.error("Negative uncounted vote count detected: {} for reason: {}", uncountedVotes,
+                                        reasonCode);
+                                return;
+                            }
+
+                            // Create national votes entry for uncounted votes (without party association)
+                            NationalVotes nationalVotes = new NationalVotes();
+                            nationalVotes.setElection(election);
+                            nationalVotes.setAffiliationId(null); // No party for uncounted votes
+                            nationalVotes.setTotalVotes(uncountedVotes);
+                            nationalVotes.setUncountedReason(reasonCode);
+                            nationalVotes.setCandidateId(null);
+
+                            // Add to election
+                            election.addNationalVotes(nationalVotes);
+
+                            log.debug("Registered national uncounted votes: reason={}, votes={}", reasonCode,
+                                    uncountedVotes);
+                        } catch (NumberFormatException e) {
+                            log.error("Invalid uncounted vote count format: {}", entry.getValue());
+                        }
+                    });
+        } else {
+            log.debug("Constituency metadata: {}", electionData);
+        }
     }
 }

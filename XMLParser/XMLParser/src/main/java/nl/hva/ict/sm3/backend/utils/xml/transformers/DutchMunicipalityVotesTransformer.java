@@ -20,6 +20,7 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
     /**
      * Creates a new transformer for handling the votes at the municipality level. It expects an instance of
      * Election that can be used for storing the results.
+     *
      * @param election the election in which the votes wil be stored.
      */
     public DutchMunicipalityVotesTransformer(Election election) {
@@ -44,14 +45,23 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
         Party partyObj = election.getParty().stream()
                 .filter(p -> p.getName().equals(electionData.get(REGISTERED_NAME)))
                 .findFirst()
-                .orElseThrow(() -> new RuntimeException("Party not found"));
+                .orElse(null);
+
+        if (partyObj == null) {
+            log.warn("Party not found: {}. Skipping vote registration.", RegisteredName);
+            return;
+        }
 
         Municipality municipalityObj = election.getMunicipality().stream()
                 .filter(m -> m.getRegionNumber() == unitId)
                 .findFirst()
-                .orElseThrow(() -> new RuntimeException(
-                        "Municipality with regionNumber " + unitId + " not found in election " + election.getId()
-                ));
+                .orElse(null);
+
+        if (municipalityObj == null) {
+            log.warn("Municipality with regionNumber {} not found in election {}. Skipping vote registration.",
+                    unitId, election.getId());
+            return;
+        }
 
 
         if (aggregated) {
@@ -74,7 +84,7 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
             election.addPollingStationPartyVotes(votesEntry);
 
         }
-}
+    }
 
     @Override
     public void registerCandidateVotes(boolean aggregated, Map<String, String> electionData) {
@@ -84,7 +94,7 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
             String authorityId = electionData.get(AUTHORITY_IDENTIFIER + "-Id");
             var votesStr = electionData.get(TagAndAttributeNames.VALID_VOTES);
             long votes = Long.parseLong(votesStr);
-            if(aggregated) {
+            if (aggregated) {
                 log.debug("do not show this ={}",
                         electionData.get(CANDIDATE_IDENTIFIER_ID));
                 return;
@@ -101,13 +111,15 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
             Municipality municipalityObj = election.getMunicipality().stream()
                     .filter(m -> m.getRegionNumber() == unitId)
                     .findFirst()
-                    .orElseThrow(() -> new RuntimeException(
-                            "Municipality with regionNumber " + unitId + " not found in election " + election.getId()
-                    ));
+                    .orElse(null);
 
+            if (municipalityObj == null) {
+                log.warn("Municipality with regionNumber {} not found in election {}. Skipping candidate vote registration.",
+                        unitId, election.getId());
+                return;
+            }
 
             String candidate = electionData.get(CANDIDATE_IDENTIFIER_ID);
-
 
             String pollingStation = electionData.get(TagAndAttributeNames.REPORTING_UNIT_IDENTIFIER + "-Id");
 
@@ -116,7 +128,6 @@ public class DutchMunicipalityVotesTransformer implements VotesTransformer, TagA
 
         }
     }
-
 
 
     @Override

@@ -207,6 +207,7 @@ public class EMLHandler extends DefaultHandler implements TagAndAttributeNames{
                 }
                 electionData = savedElectionData.pop();
                 break;
+
             case CANDIDATE:
                 // Ignore this when processing votes
                 if (candidateTransformer != null) {
@@ -277,18 +278,20 @@ public class EMLHandler extends DefaultHandler implements TagAndAttributeNames{
         // restored.
         switch (localName) {
             case REGION:
-                if (definitionTransformer != null && registerRegion) {
+                if (registerRegion && definitionTransformer != null) {
                     definitionTransformer.registerRegion(electionData);
                 }
                 registerRegion = false;
                 electionData = savedElectionData.pop();
                 break;
+
             case REGISTERED_PARTY:
                 if (definitionTransformer != null) {
                     definitionTransformer.registerParty(electionData);
                 }
                 electionData = savedElectionData.pop();
                 break;
+
             case CANDIDATE:
                 // Ignore this when processing votes
                 if (candidateTransformer != null) {

@@ -1,86 +1,53 @@
 <script setup lang="ts">
-
-import {ref} from 'vue'
-import type {PostResponseDto} from '@/dto/post.dto'
-import {authenticatedFetch} from "@/service/sessionService.ts";
-
-/**
- *  ref: https://w3collective.com/fetch-display-api-data-vue/
- *  ref:https://jasonwatmore.com/vue-3-http-post-request-examples
- *  Simple form that binds title and content with v-model.
- *  On click, it POSTs the data to [http://localhost:8080/api/createPost](http://localhost:8080/api/createPost) as JSON and waits for the response.
- *  If successful, it saves the returned post in `product` and shows the saved ID, title, and content.
- *  @author: Abrar
- */
+import { ref, onMounted } from 'vue'
+import type { PostResponseDto } from '@/dto/response/postResponseDto'
+import { createPost, getPostCards } from '@/service/postCardService'
 
 
-const product = ref<PostResponseDto | null>(null)
-const title = ref('')
-const content = ref('')
-const success = ref<boolean | null>(null)
-const errorMessage = ref('')
+const posts = ref<PostResponseDto[]>([]);
+const product = ref<PostResponseDto | null>(null);
+const title = ref("");
+const content = ref("");
+const success = ref<boolean | null>(null);
+const errorMessage = ref("");
+
+// Load existing posts
+onMounted(async () => {
+  try {
+    posts.value = await getPostCards();
+  } catch (err) {
+    console.error("Error loading posts:", err);
+  }
+});
 
 async function send() {
-  const payload = {title: title.value, content: content.value, publishedBy: 'admin'}
-
-  const requestOptions = {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(payload)
-  }
-
   try {
-    const res = await authenticatedFetch("http://localhost:8080/api/createPost", requestOptions)
-    if (res.ok) {
-      product.value = await res.json()
-      success.value = true
-      errorMessage.value = ''
-    } else {
-      success.value = false
-      // Try to parse error message from backend
-      try {
-        const errorData = await res.json()
-        if (errorData && typeof errorData === 'object' && 'message' in errorData && typeof errorData.message === 'string') {
-          errorMessage.value = errorData.message
-        } else if (typeof errorData === 'string') {
-          errorMessage.value = errorData
-        } else {
-          errorMessage.value = 'Post niet opgeslagen.'
-        }
-      } catch {
-        errorMessage.value = 'Post niet opgeslagen.'
-      }
-    }
-  } catch {
-    success.value = false
-    errorMessage.value = 'Network error. Please check your connection.'
+    product.value = await createPost(title.value, content.value, "admin");
+
+    success.value = true;
+    errorMessage.value = "";
+  } catch (err: any) {
+    success.value = false;
+    errorMessage.value = err.message || "Post niet opgeslagen.";
   }
 }
-
 </script>
-// v-if to check if the data exists
-// v-else to display the data and hide the loading text once the data has been fetched.
-// v-model binds the form element and the state(two way databinding).
 
 <template>
   <h1 class="title">Kiesloket - Nieuwe Post</h1>
-  <br>
+  <br />
+
   <div class="form-container">
     <label>Titel:</label>
-    <input v-model="title"/>
-    <label>Inhoud:
+    <input v-model="title" />
 
-    </label>
-
-    <textarea v-model="content">
-
-  </textarea>
+    <label>Inhoud:</label>
+    <textarea v-model="content"></textarea>
 
     <button @click="send">Verstuur</button>
 
     <p v-if="success === true" class="success">Post opgeslagen!</p>
-    <p v-else-if="success === false" class="error">{{ errorMessage || 'Post niet opgeslagen.' }}</p>
-
+    <p v-if="success === false" class="error">{{ errorMessage }}</p>
   </div>
 </template>
 
@@ -143,4 +110,3 @@ button:hover {
   padding-left: 220px;
 }
 </style>
-
