@@ -18,8 +18,7 @@ classDiagram
 
     class SignUpServiceImplementation {
         - UserRepository userRepository
-        - PasswordRepository passwordRepository
-        + SignUpServiceImplementation(UserRepository, PasswordRepository)
+        + SignUpServiceImplementation(UserRepository)
         + signUp(SignUpRequestDto) SignUpResponseDto
         + checkUserInput(SignUpRequestDto, SignUpResponseDto) boolean
         + createUser(SignUpRequestDto, SignUpResponseDto) boolean
@@ -95,6 +94,8 @@ classDiagram
         - String userName
         - UserType userType
         - Date dateOfBirth
+        - String password
+        - Date expiresAt
         + getEmail() String
         + setEmail(String) void
         + getUserName() String
@@ -103,17 +104,6 @@ classDiagram
         + setUserType(UserType) void
         + getDateOfBirth() Date
         + setDateOfBirth(Date) void
-    }
-
-    class Password {
-        - String userEmail
-        - String userName
-        - String password
-        - Date expiresAt
-        + getUserEmail() String
-        + setUserEmail(String) void
-        + getUserName() String
-        + setUserName(String) void
         + getPassword() String
         + setPassword(String) void
         + getExpiresAt() Date
@@ -128,11 +118,6 @@ classDiagram
         + getUserByEmail(String) User
     }
 
-    class PasswordRepository {
-        << interface >>
-        + save(Password) Password
-    }
-
     SignUpController --> SignUpServiceInterface
     SignUpController --> SessionServiceInterface
     SignUpController --> UserRepository
@@ -141,11 +126,9 @@ classDiagram
     SessionServiceImplement --> JWToken
     SignUpServiceImplementation ..|> SignUpServiceInterface
     SignUpServiceImplementation --> UserRepository
-    SignUpServiceImplementation --> PasswordRepository
     SignUpServiceImplementation ..> SignUpRequestDto
     SignUpServiceImplementation ..> SignUpResponseDto
     SignUpServiceImplementation ..> User
-    SignUpServiceImplementation ..> Password
     SignUpController ..> SignUpRequestDto
     SignUpController ..> SignUpResponseDto
 
