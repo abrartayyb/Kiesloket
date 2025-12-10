@@ -10,15 +10,15 @@ import {authenticatedFetch} from '@/service/sessionService';
  * if 401: then token is missing || user logged out
  * it is a secure wrapper around fetch, that manages the jwt session for us. So works like normal fetch but with built-in session handling. if logging in is required:)
  */
-export async function getProfilePage(): Promise<profileResponseDto[]>{
+export async function getProfilePage(): Promise<profileResponseDto>{
   try{
     const res= await authenticatedFetch(`${API_CONFIG.BACKEND_URL}/api/profile`);
     if (!res.ok){
       throw new Error('Could not fetch user information');
     }
-    return res.ok ? ((await res.json()) as profileResponseDto[]) : [];
+    return (await res.json()) as profileResponseDto;
   } catch (error) {
-    console.error('fetch error');
-    return [];
+    console.error('fetch error', error);
+    throw error;
   }
 }
