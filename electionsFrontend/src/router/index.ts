@@ -60,6 +60,13 @@ const routes = [
     name: 'partyVotesResult',
     component: () => import('../views/PartyVotesResultView.vue'),
   },
+
+  {
+    path:'/profilePage',
+    name: 'profilePage',
+    component: () => import('../views/ProfilePageView.vue'),
+
+  },
 ]
 
 // Create and export router

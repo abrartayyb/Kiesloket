@@ -8,7 +8,10 @@ public class ConstituencyVotes {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-    private String registeredName;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name= "party_id")
+    private Party party;
     private int votes;
     private String contestName;
 
@@ -16,8 +19,8 @@ public class ConstituencyVotes {
     @JoinColumn(name = "election_id")
     private Election election;
 
-    public ConstituencyVotes( String registeredName, int votes, String contestName) {
-        this.registeredName = registeredName;
+    public ConstituencyVotes( Party party, int votes, String contestName) {
+        this.party = party;
         this.votes = votes;
         this.contestName = contestName;
 
@@ -32,8 +35,8 @@ public class ConstituencyVotes {
         return id;
     }
 
-    public String getRegisteredName() {
-        return registeredName;
+    public Party getParty() {
+        return party;
     }
 
     public int getVotes() {
@@ -44,8 +47,8 @@ public class ConstituencyVotes {
 
     public void setContestName(String contestName) {this.contestName = contestName;}
 
-    public void setRegisteredName(String registeredName) {
-        this.registeredName = registeredName;
+    public void setParty(Party party) {
+        this.party = party;
     }
 
     public void setVotes(int votes) {

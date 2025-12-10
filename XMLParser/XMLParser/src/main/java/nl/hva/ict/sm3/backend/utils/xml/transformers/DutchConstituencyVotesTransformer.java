@@ -2,10 +2,13 @@ package nl.hva.ict.sm3.backend.utils.xml.transformers;
 
 import nl.hva.ict.sm3.backend.model.ConstituencyVotes;
 import nl.hva.ict.sm3.backend.model.Election;
+import nl.hva.ict.sm3.backend.model.Party;
 import nl.hva.ict.sm3.backend.utils.xml.TagAndAttributeNames;
 import nl.hva.ict.sm3.backend.utils.xml.VotesTransformer;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+
 
 import java.util.Map;
 
@@ -38,7 +41,15 @@ public class DutchConstituencyVotesTransformer implements VotesTransformer, TagA
             // Convert vote count to number.
             int votes = Integer.parseInt(votesStr);
             String contestName = electionData.get(CONTEST_NAME);
-            ConstituencyVotes constituencyVotes = new ConstituencyVotes(registeredName, votes, contestName);
+            Party party = election.getParty().stream()
+                    .filter(p -> p.getName().equals(registeredName))
+                            .findFirst()
+                            .orElse(null);
+            if(party == null) {
+                log.warn("party not found", registeredName);
+                return;
+            }
+            ConstituencyVotes constituencyVotes = new ConstituencyVotes(party, votes, contestName);
             constituencyVotes.setElection(election); // back reference
             System.out.println("Constituency votes: " + election);
             election.addConstituencyVote(constituencyVotes);

@@ -78,11 +78,11 @@ async function contestFilter() {
         </tr>
         </thead>
         <tbody>
-        <tr v-for="partij in data2021" :key="partij.id">
-          <td>{{ partij.registeredName}}</td>
-          <td>{{partij.votes}}</td>
-          <td>{{data2023.find(p => p.registeredName === partij.registeredName)?.votes?? 0}}</td>
-          <td>{{partij.contestName}}</td>
+        <tr v-for="party in data2021" :key="party.id">
+          <td>{{ party.partyName}}</td>
+          <td>{{party.votes}}</td>
+          <td>{{data2023.find(p => p.partyName === party.partyName)?.votes?? 0}}</td>
+          <td>{{party.contestName}}</td>
         </tr>
         </tbody>
       </table>
