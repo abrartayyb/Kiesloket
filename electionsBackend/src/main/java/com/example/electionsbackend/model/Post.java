@@ -34,10 +34,11 @@ public class Post {
 
     // type  user
     // many to one
-    @Column (name ="published_by", nullable = true, length = 45)
-    private String publishedBy;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn (name ="username",  referencedColumnName = "username", nullable = true)
+    private User publishedBy;
 
-    public Post(int postId, String title, String content, Timestamp publishingDate, String publishedBy) {
+    public Post(int postId, String title, String content, Timestamp publishingDate, User publishedBy) {
     this.postId = postId;
     this.title = title;
     this.content = content;
@@ -75,10 +76,10 @@ public void setPublishingDate(Timestamp publishingDate) {
     this.publishingDate = publishingDate;
 }
 
-public String getPublishedBy(){
+public User getPublishedBy(){
     return publishedBy;
 }
-public void setPublishedBy(String publishedBy){
+public void setPublishedBy(User publishedBy){
     this.publishedBy = publishedBy;
 }
 
