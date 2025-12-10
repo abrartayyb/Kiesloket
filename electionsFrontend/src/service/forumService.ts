@@ -6,7 +6,7 @@ export interface Post {
   title: string
   content: string
   publishedBy: string
-  publishedAt: string
+  publishingDate: string
 }
 
 

@@ -1,4 +1,4 @@
-import { PostResponseDto } from "@/dto/response/postResponseDto";
+import type { PostResponseDto } from "@/dto/postResponseDto";
 import { API_CONFIG } from "@/config/api";
 import { authenticatedFetch } from "@/service/sessionService";  // <-- BELANGRIJK!
 
