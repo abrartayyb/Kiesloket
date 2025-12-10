@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import {profileResponseDto} from '@/dto/response/profileResponseDto';
 import {ref} from "vue";
 import {onMounted} from "vue";
 import {getProfilePage} from '@/service/profilePageService';
+import type { profileResponseDto } from '@/dto/response/profileResponseDto.ts'
 
 const profile = ref<profileResponseDto| null>(null);
 const loading = ref(true);
@@ -20,6 +20,7 @@ onMounted(async () => {
   }
 
 }catch(error) {
+    console.error("Fout bij ophalen van gebruikers gegevens ",error)
     errorMessage.value = "Fout bij ophalen profiel gegevens"
   }
   loading.value = false;
@@ -43,7 +44,7 @@ onMounted(async () => {
 
 
     <!--v-else: this is shown only if all conditions above are false-->
-    <div v-else class="profile-box">
+    <div v-else-if="profile" class="profile-box">
       <p><strong>Gebruikersnaam:</strong> {{ profile.username }}</p>
       <p><strong>Email:</strong> {{ profile.email }}</p>
       <p><strong>Geboortedatum:</strong> {{ profile.dateOfBirth }}</p>

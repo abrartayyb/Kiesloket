@@ -8,13 +8,14 @@
 import { defineComponent, onMounted, ref } from 'vue'
 import * as Highcharts from 'highcharts'
 import {  type Feature } from "geojson";
+import type { MunicipalityPoint } from '@/dto/pointDto';
+import type {MunicipalityMapDto} from '@/dto/municipalityMapDto.ts'
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import  MapModule  from 'highcharts/modules/map'
 import {
   getMunicipalityMapDetails,
-  type MunicipalityMapService,
 } from '@/service/municipalityMapService'
-import MunicipalityMap from '@/components/MunicipalityMap.vue'
 
 // MapModule(Highcharts) // initialize map module
 Highcharts.setOptions({
@@ -24,8 +25,8 @@ Highcharts.setOptions({
     decimalPoint: '.',
     thousandsSep: ',',
     locale: 'nl-NL',
-  },
-})
+  }
+} as Highcharts.Options)
 
 export default defineComponent({
   setup() {
@@ -45,7 +46,7 @@ export default defineComponent({
 
       });
 
-      const backendData: MunicipalityMapService[] | null = await getMunicipalityMapDetails()
+      const backendData: MunicipalityMapDto[] | null = await getMunicipalityMapDetails()
       if (!backendData) return
 
       const partyList = ['VVD', 'NSC', 'GL/PvdA', 'PVV (Partij voor de Vrijheid)', 'SGP']
@@ -60,19 +61,20 @@ export default defineComponent({
       const partyIndex: Record<string, number> = {}
       partyList.forEach((p, i) => (partyIndex[p] = i + 1))
 
-      const allData = mapData.features.map((feature: Feature) => {
-        const municipality = backendData.find((m) => m.code === feature.properties.code)
+      const allData: MunicipalityPoint[] = mapData.features.map((feature: Feature) => {
+        const municipality = backendData.find((m) => m.code === feature.properties?.code)
         const biggestParty = municipality?.biggestParty || 'Unknown'
         const votes = municipality?.votes || 0
         return {
           code: feature.properties?.code,
           name: feature.properties?.name,
-          biggestParty,
           value: partyIndex[biggestParty] || 0,
+          biggestParty,
           votes,
         }
       })
 
+      if (!chartContainer.value) return;
       Highcharts.mapChart(chartContainer.value, {
         chart: { map: mapData },
         title: { text: 'Gemeenten van Nederland' },
@@ -87,6 +89,7 @@ export default defineComponent({
         },
         series: [
           {
+            type: "map",
             name: 'Gemeente',
             mapData,
             joinBy: ['code', 'code'],
@@ -98,16 +101,17 @@ export default defineComponent({
             dataLabels: { enabled: false },
             tooltip: {
               pointFormatter: function () {
+                const point = this as unknown as MunicipalityPoint;
                 return (
-                  `<b>${this.name}</b><br>` +
-                  `Grootste partij: ${this.biggestParty}<br>` +
-                  `Stemmen: ${this.votes}`
+                  `<b>${point.name}</b><br>` +
+                  `Grootste partij: ${point.biggestParty}<br>` +
+                  `Stemmen: ${point.votes}`
                 )
               },
-            },
+            } ,
           },
         ],
-      })
+      } satisfies Highcharts.Options)
     })
 
     return { chartContainer }

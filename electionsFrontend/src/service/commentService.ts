@@ -2,7 +2,6 @@ import type {NewCommentDto} from '@/dto/request/newCommentDto'
 import type {PaginationRequest, CommentPaginationResponse} from '@/dto/paginationDto.ts'
 import {authenticatedFetch} from "@/service/sessionService.ts";
 import {API_CONFIG} from '@/config/api'
-import { ExistingCommentDto } from '../dto/response/existingCommentDto'
 
 export class CommentService {
   /**

@@ -1,11 +1,6 @@
-export interface MunicipalityMapService {
-  code: string
-  name: string
-  biggestParty: string
-  votes: number
-}
+import type { MunicipalityMapDto } from '@/dto/municipalityMapDto.ts'
 
-export async function getMunicipalityMapDetails(): Promise<MunicipalityMapService[] | null> {
+export async function getMunicipalityMapDetails(): Promise<MunicipalityMapDto[] | null> {
   try {
     const res = await fetch(`http://localhost:8081/api/municipalityPartyResult/biggestParty`)
 
@@ -14,7 +9,7 @@ export async function getMunicipalityMapDetails(): Promise<MunicipalityMapServic
       return null
     }
 
-    const data: MunicipalityMapService[] = await res.json()
+    const data: MunicipalityMapDto[] = await res.json()
     console.log('Fetched municipality details from service', data)
     return data
   } catch (error) {
