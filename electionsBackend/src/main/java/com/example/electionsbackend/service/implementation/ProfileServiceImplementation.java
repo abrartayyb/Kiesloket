@@ -1,6 +1,7 @@
 package com.example.electionsbackend.service.implementation;
 
 import com.example.electionsbackend.authentication.JWToken;
+import com.example.electionsbackend.dto.request.UpdateProfileRequestDto;
 import com.example.electionsbackend.dto.response.ProfileResponseDto;
 import com.example.electionsbackend.model.User;
 import com.example.electionsbackend.repository.UserRepository;
@@ -18,7 +19,7 @@ public class ProfileServiceImplementation implements ProfileServiceInterface {
     }
 
     @Override
-    public ProfileResponseDto getMyProfile (HttpServletRequest request) {
+    public ProfileResponseDto getMyProfile(HttpServletRequest request) {
         try {
             // Get the decoded JWToken that the JWT filter placed in the request
             // using request.getAttribute allows the service to access the authenticated user.
@@ -47,4 +48,28 @@ public class ProfileServiceImplementation implements ProfileServiceInterface {
             return new ProfileResponseDto("server error");
         }
     }
+
+    @Override
+    public ProfileResponseDto updateMyProfile(HttpServletRequest request, UpdateProfileRequestDto dto) {
+
+        // get the jwt token from the request
+        // this token tells us which user is currently logged in.
+        JWToken token = (JWToken) request.getAttribute(JWToken.JWT_ATTRIBUTE_NAME);
+        if (token == null) {
+            return new ProfileResponseDto("No valid token found");
+        }
+        // get the username of the current logged-in user
+        String currentUsername = token.getCallName();
+
+        // look up the user in the database using the username from the token
+        User user = userRepository.getUsersByUsername(currentUsername)
+                .stream()
+                .findFirst()
+                .orElse(null);
+        if (user == null) {
+            return new ProfileResponseDto("User not found");
+        }
+        return null;
+    }
+
 }

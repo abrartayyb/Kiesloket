@@ -1,5 +1,6 @@
 package com.example.electionsbackend.service.serviceInterface;
 
+import com.example.electionsbackend.dto.request.UpdateProfileRequestDto;
 import com.example.electionsbackend.dto.response.ProfileResponseDto;
 import jakarta.servlet.http.HttpServletRequest;
 /**
@@ -15,4 +16,5 @@ import jakarta.servlet.http.HttpServletRequest;
 
 public interface ProfileServiceInterface {
    ProfileResponseDto getMyProfile(HttpServletRequest request);
+   ProfileResponseDto updateMyProfile(HttpServletRequest request, UpdateProfileRequestDto dto);
 }
