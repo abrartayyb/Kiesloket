@@ -2,7 +2,7 @@
 export interface profileResponseDto {
   username: string;
   email: string;
-  dateOfBirth: String;
+  dateOfBirth: string;
   role: string;
   success?: boolean;
   returnMessage?: string;
