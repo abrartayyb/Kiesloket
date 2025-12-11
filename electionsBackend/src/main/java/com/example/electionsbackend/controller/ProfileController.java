@@ -3,7 +3,7 @@ package com.example.electionsbackend.controller;
 import com.example.electionsbackend.dto.response.ProfileResponseDto;
 import com.example.electionsbackend.service.serviceInterface.ProfileServiceInterface;
 import jakarta.servlet.http.HttpServletRequest;
-import nl.hva.ict.sm3.backend.api.ConstituencyController;
+//import nl.hva.ict.sm3.backend.api.ConstituencyController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
