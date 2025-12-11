@@ -87,6 +87,7 @@ public class ProfileServiceImplementation implements ProfileServiceInterface {
             }
             user.setEmail(dto.getEmail());
         }
+
         return null;
     }
 
