@@ -9,6 +9,10 @@ import com.example.electionsbackend.service.serviceInterface.ProfileServiceInter
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Service;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.Base64;
+
 @Service
 public class ProfileServiceImplementation implements ProfileServiceInterface {
 
@@ -88,7 +92,37 @@ public class ProfileServiceImplementation implements ProfileServiceInterface {
             user.setEmail(dto.getEmail());
         }
 
+        // update password
+        if(dto.getPassword() !=null && !dto.getPassword().isBlank()){
+            // passwords must never be stored in plain text
+            // this will hash the password so it is safely stored in the database
+//            String hashed = BCrypt.hashpw(dto.getPassword(), BCrypt.gensalt());
+//            user.setPassword(hashed);
+        }
+
         return null;
     }
+
+    /*
+    * ref: https://www.baeldung.com/sha-256-hashing-java
+    * */
+    // This method turns a normal password into a secure hashed version
+    private String hashPassword(String password) {
+        try {
+            // MessageDigest is a built-in java tool used to create hashes, like sha 256
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+           // a byte is a list of small numbers that represent data
+            // here we convert the password text into (numbers)bytes and hash them
+            byte[] hashedPassword = messageDigest.digest(password.getBytes(StandardCharsets.UTF_8));
+           // Base64 turns the byte[] (raw data) into a readable string so we can store it in the database
+            // getEncoder gives us the tool to do that.
+            return Base64.getEncoder().encodeToString(hashedPassword);
+        } catch (Exception e) {
+            throw new RuntimeException("Error hashing password",e);
+        }
+    }
+
+
+
 
 }
