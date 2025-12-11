@@ -50,7 +50,7 @@ async function contestFilter() {
 
 
 
-// method so that the party's with the same name will be next to eachother
+// method so that the partyInformation's with the same name will be next to eachother
 
 </script>
 //ref:https://www.geeksforgeeks.org/javascript/v-for-directive-in-vue-js/
@@ -78,11 +78,11 @@ async function contestFilter() {
         </tr>
         </thead>
         <tbody>
-        <tr v-for="party in data2021" :key="party.id">
-          <td>{{ party.partyName}}</td>
-          <td>{{party.votes}}</td>
-          <td>{{data2023.find(p => p.partyName === party.partyName)?.votes?? 0}}</td>
-          <td>{{party.contestName}}</td>
+        <tr v-for="partyInformation in data2021" :key="partyInformation.id">
+          <td>{{ partyInformation.partyName}}</td>
+          <td>{{partyInformation.votes}}</td>
+          <td>{{data2023.find(p => p.partyName === partyInformation.partyName)?.votes?? 0}}</td>
+          <td>{{partyInformation.contestName}}</td>
         </tr>
         </tbody>
       </table>

@@ -1,18 +1,18 @@
 package com.example.electionsbackend.service.serviceInterface;
 
-import com.example.electionsbackend.model.Party;
+import com.example.electionsbackend.model.PartyInformation;
 
 import java.util.List;
 
 public interface IPartyService {
 
-    public Party saveParty(Party party);
+    public PartyInformation saveParty(PartyInformation partyInformation);
 
-    List<Party> getLatestParties();
+    List<PartyInformation> getLatestParties();
 
-    Party getPartyById(int id);
+    PartyInformation getPartyById(int id);
 
-    public void updateParty(Party party);
+    public void updateParty(PartyInformation partyInformation);
 
     public void deleteParty(int id);
 

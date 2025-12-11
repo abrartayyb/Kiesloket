@@ -1,9 +1,8 @@
 package com.example.electionsbackend.controller;
 
 
-import com.example.electionsbackend.model.Party;
+import com.example.electionsbackend.model.PartyInformation;
 import com.example.electionsbackend.service.serviceInterface.IPartyService;
-import org.hibernate.metamodel.model.domain.AbstractIdentifiableType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -33,18 +32,18 @@ public class HomePageController {
      */
     @PostMapping("/save")
     public String saveParty(
-            @ModelAttribute Party party,
+            @ModelAttribute PartyInformation partyInformation,
             Model model
     ) {
-        service.saveParty(party);
-        int id = service.saveParty(party).getPartyId();
+        service.saveParty(partyInformation);
+        int id = service.saveParty(partyInformation).getPartyId();
         return "homePage";
     }
 
     @GetMapping("/getLatestParties")
     public String getLatestParties(
     ) {
-        List<Party> parties = service.getLatestParties();
+        List<PartyInformation> parties = service.getLatestParties();
         return "latestParties";
     }
 
@@ -55,11 +54,11 @@ public class HomePageController {
     @PostMapping("/update")
     public String updateParty(
 
-            @ModelAttribute Party party,
+            @ModelAttribute PartyInformation partyInformation,
             RedirectAttributes redirectAttributes
     ) {
-        service.updateParty(party);
-        int id = service.getPartyById(party.getPartyId()).getPartyId();
+        service.updateParty(partyInformation);
+        int id = service.getPartyById(partyInformation.getPartyId()).getPartyId();
         redirectAttributes.addAttribute("id", id);
         return "redirect:/party/getLatestParties";
     }
