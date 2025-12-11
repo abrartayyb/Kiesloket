@@ -1,0 +1,50 @@
+package com.example.electionsbackend.service.implementation;
+
+import com.example.electionsbackend.authentication.JWToken;
+import com.example.electionsbackend.dto.response.ProfileResponseDto;
+import com.example.electionsbackend.model.User;
+import com.example.electionsbackend.repository.UserRepository;
+import com.example.electionsbackend.service.serviceInterface.ProfileServiceInterface;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.stereotype.Service;
+
+@Service
+public class ProfileServiceImplementation implements ProfileServiceInterface {
+
+    private final UserRepository userRepository;
+
+    public ProfileServiceImplementation(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    @Override
+    public ProfileResponseDto getMyProfile (HttpServletRequest request) {
+        try {
+            // Get the decoded JWToken that the JWT filter placed in the request
+            // using request.getAttribute allows the service to access the authenticated user.
+            // This lets the service know which user is currently is logged-in
+            JWToken token = (JWToken) request.getAttribute(JWToken.JWT_ATTRIBUTE_NAME);
+            if (token == null) {
+                return new ProfileResponseDto("No valid token found");
+            }
+            // get the username of the logged-in user form the jwt
+            String username = token.getCallName();
+            // The repository returns a list, but the username is unique so take the first match.
+            // look up the username in the database using the username.
+            User user = userRepository.getUsersByUsername(username).stream().findFirst().orElse(null);
+            if (user == null) {
+                return new ProfileResponseDto("User not found");
+            }
+            return new ProfileResponseDto(
+                    user.getUsername(),
+                    user.getEmail(),
+                    user.getDateOfBirth(),
+                    user.getUserType().toString()
+            );
+
+
+        } catch (Exception e) {
+            return new ProfileResponseDto("server error");
+        }
+    }
+}

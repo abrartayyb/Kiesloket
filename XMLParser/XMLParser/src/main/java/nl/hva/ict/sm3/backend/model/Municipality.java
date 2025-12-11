@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "municipality",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"name"}))
+        uniqueConstraints = @UniqueConstraint(columnNames = {"election_id", "name"}))
 public class Municipality {
 
     @Id

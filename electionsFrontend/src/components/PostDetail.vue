@@ -16,7 +16,7 @@ onMounted(async () => {
   if (data) {
     title.value = data.title
     content.value = data.content
-    publishedAt.value = data.publishedAt
+    publishedAt.value = data.publishingDate
     publishedBy.value = data.publishedBy
   }
 })

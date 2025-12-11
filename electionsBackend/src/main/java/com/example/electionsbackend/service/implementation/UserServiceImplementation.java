@@ -27,4 +27,5 @@ public class UserServiceImplementation implements UserServiceInterface {
         }
         return users.get(0).getUserType().toString();
     }
+
 }
