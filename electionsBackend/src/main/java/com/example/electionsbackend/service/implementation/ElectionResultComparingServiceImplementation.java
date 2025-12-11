@@ -1,20 +1,15 @@
 package com.example.electionsbackend.service.implementation;
 
-import com.example.electionsbackend.dto.response.NationalVotesDto;
-import com.example.electionsbackend.model.electionModels.NationalVotes;
-import com.example.electionsbackend.repository.ElectionResultComparingRepository;
 import com.example.electionsbackend.service.serviceInterface.ElectionResultComparingServiceInterface;
+import com.example.electionsbackend.service.serviceInterface.ElectionResultServiceInterface;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Service
 public class ElectionResultComparingServiceImplementation implements ElectionResultComparingServiceInterface {
-    private final ElectionResultComparingRepository electionResultComparingRepository;
+    private final ElectionResultServiceInterface electionResultServiceInterface;
 
-    public ElectionResultComparingServiceImplementation(ElectionResultComparingRepository electionResultComparingRepository) {
-        this.electionResultComparingRepository = electionResultComparingRepository;
+    public ElectionResultComparingServiceImplementation(ElectionResultServiceInterface electionResultServiceInterface) {
+        this.electionResultServiceInterface = electionResultServiceInterface;
     }
 /**
  * NOTES TO SELF --- DataLevel edition:
@@ -30,6 +25,12 @@ public class ElectionResultComparingServiceImplementation implements ElectionRes
  * -> National election results can only be compared against other national election results
  * - POLLING STATION
  * -> PollingStation results can only be compared against the results of other polling stations. These can only be compared with another pollingStation in the same year and both the same and other pollingStations in all other years
+ */
+/**
+ * NOTES TO SELF --- Return edition
+ * - Should return the difference (in amount of votes) using a percentage, rounded to 2 decimals
+ * - Should return the difference per party using pagination (put parties with the same Id together) for all dataLevels EXCEPT candidate --- these should be returned from the biggest party to the party with the least amount of votes
+ * - Should return the difference per candidate for candidate dataLevel --- these should be returned from the biggest candidate to the candidate with the least amount of votes
  */
 
 /**
