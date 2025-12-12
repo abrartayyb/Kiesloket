@@ -76,12 +76,9 @@ public class ProfileServiceImplementation implements ProfileServiceInterface {
 
         // update the fields only if they are not empty
 
-        // update username
-        if(dto.getUsername() !=null && !dto.getUsername().isBlank()){
-            if(!userRepository.getUsersByUsername(dto.getUsername()).isEmpty()) {
-                return new ProfileResponseDto("Username already exists");
-            }
-            user.setUsername(dto.getUsername());
+        // username can not be changed
+        if(dto.getUsername() !=null){
+                return new ProfileResponseDto("Username cannot be changed");
         }
 
         // update email, if provided
