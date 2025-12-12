@@ -18,10 +18,11 @@ public class Candidate {
     private String gender;
     private String locality;
     private String party;
+    private String candidateId;
     private int candidateIdentifierId;
 
     public Candidate(String firstName, String lastName, String initials, String namePrefix,
-                     String gender, String locality, String party) {
+                     String gender, String locality, String party, String candidateId, int candidateIdentifierId) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.initials = initials;
@@ -29,6 +30,8 @@ public class Candidate {
         this.gender = gender;
         this.locality = locality;
         this.party = party;
+        this.candidateId = candidateId;
+        this.candidateIdentifierId = candidateIdentifierId;
     }
 
     public Candidate() {
@@ -105,5 +108,13 @@ public class Candidate {
 
     public void setCandidateIdentifierId(int candidateIdentifierId) {
         this.candidateIdentifierId = candidateIdentifierId;
+    }
+
+    public String getCandidateId() {
+        return candidateId;
+    }
+
+    public void setCandidateId(String candidateId) {
+        this.candidateId = candidateId;
     }
 }

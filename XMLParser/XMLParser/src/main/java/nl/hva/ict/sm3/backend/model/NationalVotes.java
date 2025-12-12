@@ -29,7 +29,7 @@ public class NationalVotes {
     // associated id (party id) -- would have liked to have done this through the
     // candidateId instead to prevent double data., but alas
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "partyId", referencedColumnName = "id", nullable = true)
+    @JoinColumn(name = "affiliationId", referencedColumnName = "affiliationId", nullable = true)
     private Party affiliationId;
 
     // candidate id, currently does not exist so can't be joined -- candidateIs
