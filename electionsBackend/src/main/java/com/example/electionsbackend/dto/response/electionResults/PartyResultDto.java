@@ -21,7 +21,7 @@ public class PartyResultDto {
         this.partyName = partyName;
     }
 
-    public void setPartyId(long partyId) {
+    public void setPartyId(Long partyId) {
         this.partyId = partyId;
     }
 
