@@ -94,13 +94,24 @@ public class ProfileServiceImplementation implements ProfileServiceInterface {
 
         // update password
         if(dto.getPassword() !=null && !dto.getPassword().isBlank()){
+            String hashedPassword = hashPassword(dto.getPassword());
+            user.setPassword(hashedPassword);
             // passwords must never be stored in plain text
             // this will hash the password so it is safely stored in the database
-//            String hashed = BCrypt.hashpw(dto.getPassword(), BCrypt.gensalt());
-//            user.setPassword(hashed);
         }
 
-        return null;
+        // save all changes to the database
+        userRepository.save(user);
+
+        // return the updated profile information.
+        return new ProfileResponseDto(
+                user.getUsername(),
+                user.getEmail(),
+                user.getDateOfBirth(),
+                user.getUserType().toString()
+        );
+
+
     }
 
     /*
