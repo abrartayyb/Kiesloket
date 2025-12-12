@@ -1,9 +1,10 @@
 package com.example.electionsbackend.dto.response.electionResults;
 
 public class PartyResultDto {
-    long partyId;
-    String partyName;
-    long totalPartyVotes;
+    private long partyId;
+    private String partyName;
+    private long totalPartyVotes;
+    private String location;
 
     public String getPartyName() {
         return partyName;
@@ -27,5 +28,13 @@ public class PartyResultDto {
 
     public void setTotalPartyVotes(long totalPartyVotes) {
         this.totalPartyVotes = totalPartyVotes;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
     }
 }

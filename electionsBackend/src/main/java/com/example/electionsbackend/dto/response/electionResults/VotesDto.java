@@ -1,10 +1,10 @@
 package com.example.electionsbackend.dto.response.electionResults;
 
 public class VotesDto {
-    boolean uncounted;
-    boolean rejected;
-    String reason;
-    Long amountOfCotes;
+    private boolean uncounted;
+    private boolean rejected;
+    private String reason;
+    private Long amountOfCotes;
 
     public void setAmountOfCotes(Long amountOfCotes) {
         this.amountOfCotes = amountOfCotes;

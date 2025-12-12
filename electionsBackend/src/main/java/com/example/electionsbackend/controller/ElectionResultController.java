@@ -62,7 +62,7 @@ public class ElectionResultController {
             final PagingResult<PartyResultDto> partyResults = electionResultServiceInterface.returnTotalPartyVotes(electionId, dataLevel);
 
             if (partyResults == null) {
-                return ResponseEntity.status(HttpStatusCode.valueOf(404)).body("No comments found");
+                return ResponseEntity.status(HttpStatusCode.valueOf(404)).body("No data could be found.");
             }
 
             return ResponseEntity.ok(partyResults);

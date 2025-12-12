@@ -3,10 +3,10 @@ package com.example.electionsbackend.dto.response.electionResults;
 import java.util.Date;
 
 public class ElectionInformationDto {
-    long electionId;
-    Date electionDate;
-    String electionName;
-    Long totalVotes;
+    private long electionId;
+    private Date electionDate;
+    private String electionName;
+    private Long totalVotes;
 
     public long getElectionId() {
         return electionId;

@@ -1,9 +1,9 @@
 package com.example.electionsbackend.dto.response.electionResults;
 
 public class ConstituencyDto {
-    Long constituencyId;
-    String constituencyName;
-    Long totalConstituencyVotes;
+    private Long constituencyId;
+    private String constituencyName;
+    private Long totalConstituencyVotes;
 
     public long getConstituencyId() {
         return constituencyId;
