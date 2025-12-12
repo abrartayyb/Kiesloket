@@ -54,7 +54,7 @@ onMounted(async () => {
       <div
         v-for="partij in parties"
         :key="partij.partyId"
-        class="party-tile"
+        class="partyInformation-tile"
         @click="chosenParties = partij"
       >
         <img
@@ -144,7 +144,7 @@ h1 {
   max-width: 1600px;
 }
 
-.party-tile {
+.partyInformation-tile {
   background: #f5f8ff;
   border-radius: 12px;
   padding: 1rem;
@@ -157,7 +157,7 @@ h1 {
   transition: 0.25s ease;
 }
 
-.party-tile:hover {
+.partyInformation-tile:hover {
   transform: scale(1.05);
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
 }
@@ -167,7 +167,7 @@ h1 {
   margin-bottom: 0.7rem;
 }
 
-.party-tile h3 {
+.partyInformation-tile h3 {
   font-size: clamp(0.9rem, 1.2vw, 1.1rem);
   text-align: center;
 }

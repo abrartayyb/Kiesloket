@@ -2,6 +2,7 @@ package nl.hva.ict.sm3.backend.model;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,22 +13,24 @@ import java.util.List;
 public class Party {
 
     @Id
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+
+    private long partyId;
+
+    private long affiliationId;
     private String name;
 
-    @ManyToOne (fetch = FetchType.LAZY)
-    @JoinColumn (name = "election_id")
-    private  Election election;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "election_id")
+    private Election election;
     //implement when candidate is made
-//@OneToMany(mappedBy = "party", cascade = CascadeType.ALL, orphanRemoval = true)
-//@JsonManagedReference
-//private List<Candidate> candidate = new ArrayList<>();
+    @OneToMany(mappedBy = "party", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private List<Candidate> candidate = new ArrayList<>();
 
-
-
-    public Party( String name) {
-   this.name=name;
+    public Party(String name) {
+        this.name = name;
     }
 
     public Party() {
@@ -40,8 +43,30 @@ public class Party {
     public String getName() {
         return name;
     }
-    public Election getElection() { return election; }
-    public void setElection(Election election) { this.election = election; }
+
+    public Election getElection() {
+        return election;
+    }
+
+    public void setElection(Election election) {
+        this.election = election;
+    }
+
+    public long getAffiliationId() {
+        return affiliationId;
+    }
+
+    public void setAffiliationId(long affiliationId) {
+        this.affiliationId = affiliationId;
+    }
+
+    public long getPartyId() {
+        return partyId;
+    }
+
+    public void setPartyId(long partyId) {
+        this.partyId = partyId;
+    }
 }
 
 

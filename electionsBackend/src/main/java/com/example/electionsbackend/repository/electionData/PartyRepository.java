@@ -5,5 +5,5 @@ import org.springframework.stereotype.Repository;
 import com.example.electionsbackend.model.electionModels.Party;
 
 @Repository
-public interface PartyRepository extends JpaRepository<Long, Party> {
+public interface PartyRepository extends JpaRepository<Party, Long> {
 }

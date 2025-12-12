@@ -6,7 +6,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "parties")
-public class Party {
+public class PartyInformation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -40,11 +40,11 @@ public class Party {
     @Column(name = "founded", nullable = false)
     private Integer founded;
 
-    public Party() {
+    public PartyInformation() {
     }
 
-    public Party(String name, String logo, String factionleader, String factionleaderPicture, String info,
-                 List<String> opinion, Integer seats, String website, Integer founded) {
+    public PartyInformation(String name, String logo, String factionleader, String factionleaderPicture, String info,
+                            List<String> opinion, Integer seats, String website, Integer founded) {
         this.name = name;
         this.logo = logo;
         this.factionleader = factionleader;

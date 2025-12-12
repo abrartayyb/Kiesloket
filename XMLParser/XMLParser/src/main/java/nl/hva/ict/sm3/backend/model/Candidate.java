@@ -1,6 +1,16 @@
 package nl.hva.ict.sm3.backend.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
 public class Candidate {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private String firstName;
     private String lastName;
     private String initials;
@@ -8,10 +18,11 @@ public class Candidate {
     private String gender;
     private String locality;
     private String party;
+    private String candidateId;
     private int candidateIdentifierId;
 
     public Candidate(String firstName, String lastName, String initials, String namePrefix,
-                     String gender, String locality, String party) {
+                     String gender, String locality, String party, String candidateId, int candidateIdentifierId) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.initials = initials;
@@ -19,12 +30,22 @@ public class Candidate {
         this.gender = gender;
         this.locality = locality;
         this.party = party;
+        this.candidateId = candidateId;
+        this.candidateIdentifierId = candidateIdentifierId;
     }
 
     public Candidate() {
     }
 
     // Getters en setters
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public String getFirstName() {
         return firstName;
     }
@@ -87,5 +108,13 @@ public class Candidate {
 
     public void setCandidateIdentifierId(int candidateIdentifierId) {
         this.candidateIdentifierId = candidateIdentifierId;
+    }
+
+    public String getCandidateId() {
+        return candidateId;
+    }
+
+    public void setCandidateId(String candidateId) {
+        this.candidateId = candidateId;
     }
 }
