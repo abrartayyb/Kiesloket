@@ -1,6 +1,5 @@
 package com.example.electionsbackend.dto.request;
 
-import com.example.electionsbackend.model.User;
 
 public class NewCommentDto {
     private String commentContent;
