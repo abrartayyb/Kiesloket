@@ -18,7 +18,7 @@ public class Report {
     private int reportId;
 
     @ManyToOne
-    @JoinColumn(name = "comment_id", referencedColumnName = "idComment")
+    @JoinColumn(name = "comment_id", nullable = false)
     private Comment comment;
 
     @ManyToOne
@@ -50,7 +50,7 @@ public class Report {
 
     }
 
-    public int getReportId() {
+    public int getReportByReportId() {
         return reportId;
     }
 
