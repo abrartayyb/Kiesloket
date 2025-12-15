@@ -26,6 +26,15 @@ public class ReportServiceImpl implements IReportService {
         this.userRepository = userRepository;
         this.userServiceInterface = userServiceInterface;
     }
+
+    /**
+     * Saves report with the following included: commentid, username and report content
+     *
+     * @param reportDto report content and reason
+     * @param commentId to know which comment it's related to
+     * @param username to know which user made the report
+     * @return success and saves report to the database.
+     */
     @Override
     public boolean saveReport(NewReportDto reportDto, Integer commentId, String username) {
         try {

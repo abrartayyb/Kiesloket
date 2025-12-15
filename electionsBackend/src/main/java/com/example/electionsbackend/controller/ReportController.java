@@ -30,6 +30,12 @@ public class ReportController {
         this.reportRepository = reportRepository;
         this.reportService = reportService;
     }
+
+    /**
+     * Creates a report
+     *
+     * @return success
+     */
     @PostMapping("/createReport")
     public ResponseEntity<?> createReport(
             @RequestBody NewReportDto dto,

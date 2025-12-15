@@ -1,14 +1,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import { ReportService } from '@/service/reportService'
-
-type ReportReason =
-  | 'SPAM'
-  | 'HARASSMENT'
-  | 'COPYRIGHT'
-  | 'INAPPROPRIATE'
-  | 'SELFPROMOTION'
-  | 'OTHER'
+import { ReportReason } from '@/types/ReportReason'
 
 const props = defineProps<{
   commentId: number
@@ -25,14 +18,7 @@ const successMessage = ref(false)
 const selectedReason = ref<ReportReason | ''>('')
 const reportContent = ref('')
 
-const reportReasons: ReportReason[] = [
-  'SPAM',
-  'HARASSMENT',
-  'COPYRIGHT',
-  'INAPPROPRIATE',
-  'SELFPROMOTION',
-  'OTHER',
-]
+const reportReasons = Object.values(ReportReason)
 
 const submitReport = async () => {
   if (!selectedReason.value) return
