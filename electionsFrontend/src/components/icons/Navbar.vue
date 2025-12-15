@@ -32,7 +32,7 @@ const handleLogout = async () => {
         <!-- Only show if the user has an active session-->
         <div class="auth-links">
           <template v-if="isAuthenticated">
-            <RouterLink to="/about" class="navbar-link">Profiel</RouterLink>
+            <RouterLink to="/profilePage" class="navbar-link">Profiel</RouterLink>
             <button @click="handleLogout" class="navbar-link logout-btn">Uitloggen</button>
           </template>
           <!-- Show if user does not have an active session -->

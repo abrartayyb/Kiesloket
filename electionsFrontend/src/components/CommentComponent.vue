@@ -14,6 +14,11 @@ export default defineComponent({
       required: false,
       default: undefined,
     },
+    commentId: {
+      type: Number,
+      required: false,
+      default: undefined,
+    },
   },
   setup(props) {
     const commentService = new CommentService()
@@ -60,6 +65,19 @@ export default defineComponent({
     const deleteComment = async (comment: ExistingCommentDto) => {
       const success = await commentService.deleteComment(comment.commentId, comment)
       if (success) loadComments(currentPage.value)
+    const deleteComment = async (comment: ExistingCommentDto) => {
+      try {
+        const success = await commentService.deleteComment(comment.commentId)
+
+        if (success) {
+          loadComments(currentPage.value)
+        } else {
+          errorMessage.value = 'Failed to delete comment.'
+        }
+      } catch (error) {
+        errorMessage.value = 'An error occurred while deleting your comment.'
+        console.error('Error deleting comment: ', error)
+      }
     }
 
     const formatDate = (date: string) => new Date(date).toLocaleDateString()
@@ -97,9 +115,13 @@ export default defineComponent({
   <div class="comments-section">
     <h3>Comments</h3>
 
+    <!-- Loading State -->
     <div v-if="isLoading" class="loading">Loading comments...</div>
+
+    <!-- Error State -->
     <div v-else-if="!postId" class="error">Unable to load comments</div>
 
+    <!-- Comments List -->
     <div v-else class="comments-list">
       <div v-if="comments.length === 0" class="no-comments">No comments yet</div>
 
@@ -146,6 +168,7 @@ export default defineComponent({
       </div>
     </div>
 
+    <!-- Pagination Controls -->
     <div class="pagination-controls" v-if="totalPages > 1">
       <button :disabled="currentPage === 0" @click="loadComments(currentPage - 1)">Previous</button>
 

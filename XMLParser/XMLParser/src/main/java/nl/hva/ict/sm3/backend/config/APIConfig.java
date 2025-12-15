@@ -9,6 +9,8 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class APIConfig implements WebMvcConfigurer {
     @Value("${election.frontend.url}")
     private String frontendUrl;
+    @Value("${election.backend.url}")
+    private String backendUrl;
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
@@ -17,6 +19,7 @@ public class APIConfig implements WebMvcConfigurer {
         registry.addMapping("/**")
                 .allowedOriginPatterns(
                         frontendUrl,
+                        backendUrl,
                         "http://my.perfect.app.nl"
                 )
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS");

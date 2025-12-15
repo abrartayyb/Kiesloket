@@ -1,6 +1,6 @@
 export interface partyVotesResultResponseDto {
   id: number;
-   registeredName: string;
+   partyName: string;
    votes: number;
    contestName: string;
 }
