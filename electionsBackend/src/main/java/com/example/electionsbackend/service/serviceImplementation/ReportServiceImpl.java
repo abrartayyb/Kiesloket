@@ -2,6 +2,7 @@ package com.example.electionsbackend.service.serviceImplementation;
 
 import com.example.electionsbackend.dto.request.NewReportDto;
 import com.example.electionsbackend.model.Report;
+import com.example.electionsbackend.model.User;
 import com.example.electionsbackend.repository.CommentRepository;
 import com.example.electionsbackend.repository.PostRepository;
 import com.example.electionsbackend.repository.ReportRepository;
@@ -28,8 +29,24 @@ public class ReportServiceImpl implements IReportService {
     }
 
     @Override
-    public boolean saveReport(NewReportDto reportDto) {
-        return false;
+    public boolean saveReport(NewReportDto reportDto, Integer commentId) {
+        try {
+            Report  report = new Report();
+            var existingComment = commentRepository.getCommentByCommentId(commentId);
+            report.setComment(existingComment);
+            report.setReportContent(reportDto.getReportContent());
+
+            //set the user
+            User user = new User();
+            user.setUsername(reportDto.getUsername());
+            report.setUser(user);
+
+            reportRepository.save(report);
+            return true;
+
+        } catch (Exception E) {
+            return false;
+        }
     }
 
     @Override
