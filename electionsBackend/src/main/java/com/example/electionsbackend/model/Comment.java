@@ -48,6 +48,11 @@ public class Comment {
         this.publishingDate = publishingDate;
     }
 
+    public void setCommentId(Integer commentId) {
+        this.commentId = commentId;
+    }
+
+
     public void setPost(Post post) {
         this.post = post;
     }
