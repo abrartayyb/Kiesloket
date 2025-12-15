@@ -14,6 +14,4 @@ import java.util.List;
  */
 public interface IReportService {
     public boolean saveReport(NewReportDto reportDto, Integer commentId, String username );
-    public List<Report> getAllReports();
-    public NewReportDto getPostById(int reportId);
 }

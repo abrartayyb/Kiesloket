@@ -53,14 +53,4 @@ public class ReportServiceImpl implements IReportService {
         }
     }
 
-
-    @Override
-    public List<Report> getAllReports() {
-        return List.of();
-    }
-
-    @Override
-    public NewReportDto getPostById(int reportId) {
-        return null;
-    }
 }
