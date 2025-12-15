@@ -1,10 +1,15 @@
 <script setup lang="ts">
 import {profileResponseDto} from '@/dto/response/profileResponseDto';
+import {profileRequestDto} from '@/dto/request/profileRequestDto';
 import {ref} from "vue";
 import {onMounted} from "vue";
-import {getProfilePage} from '@/service/profilePageService';
+import {getProfilePage, updateProfilePage} from '@/service/profilePageService';
 
 const profile = ref<profileResponseDto| null>(null);
+const update = ref<profileRequestDto| null>(null);
+const password= ref("");
+const email= ref("");
+const successMessage= ref("");
 const loading = ref(true);
 const errorMessage = ref("");
 
@@ -12,7 +17,10 @@ onMounted(async () => {
   try {
 
   const data = await getProfilePage();
+  profile.value = data;
 
+  // preload email into input field
+  email.value= data.email;
   if (!data) {
     errorMessage.value = "kan profiel niet laden"
   } else {
@@ -24,6 +32,22 @@ onMounted(async () => {
   }
   loading.value = false;
 });
+
+async function saveProfile() {
+  const dto = {
+    email: email.value,
+    password: password.value
+  };
+  const response = await updateProfilePage(dto);
+
+  if (response?.sussess) {
+    successMessage.value = 'profile updated successfully';
+    profile.value = response; // update shown data
+    password.value = response; // clear password field
+  }else {
+    errorMessage.value = ' updated failed';
+  }
+}
 
 </script>
 
@@ -52,7 +76,6 @@ onMounted(async () => {
 
 </div>
 </template>
-
 <style scoped>
 .profile-container{
   padding: 2rem;
