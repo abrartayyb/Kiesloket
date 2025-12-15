@@ -69,11 +69,22 @@ async function saveProfile() {
     <!--v-else: this is shown only if all conditions above are false-->
     <div v-else class="profile-box">
       <p><strong>Gebruikersnaam:</strong> {{ profile.username }}</p>
-      <p><strong>Email:</strong> {{ profile.email }}</p>
       <p><strong>Geboortedatum:</strong> {{ profile.dateOfBirth }}</p>
-      <p><strong>Rol:</strong> {{ profile.role }}</p>
     </div>
+  <hr />
+  <label>
+    Email:
+    <input v-model="email" type="email"/>
+  </label>
 
+  <label>
+    Nieuw wachtwoord:
+    <input v-model="password" type="password"/>
+  </label>
+
+  <button @click="saveProfile">Opslaan</button>
+
+  <p v-if="successMessage" class="success">{{successMessage}}</p>
 </div>
 </template>
 <style scoped>
