@@ -1,33 +1,37 @@
 package com.example.electionsbackend.dto.request;
 
+import com.example.electionsbackend.model.ReportReason;
+
 public class NewReportDto {
+
     private String reportContent;
-    private String username;
+    private ReportReason reportReason;
+    private Integer commentId;
 
-    // Required no-args constructor for JSON deserialization
     public NewReportDto() {
-    }
-
-    public void setReportContent(String reportContent, String username) {
-        this.reportContent = reportContent;
-        this.username = username;
     }
 
     public String getReportContent() {
         return reportContent;
     }
 
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
     public void setReportContent(String reportContent) {
         this.reportContent = reportContent;
     }
+
+    public ReportReason getReportReason() {
+        return reportReason;
+    }
+
+    public void setReportReason(ReportReason reportReason) {
+        this.reportReason = reportReason;
+    }
+
+    public Integer getCommentId() {
+        return commentId;
+    }
+
+    public void setCommentId(Integer commentId) {
+        this.commentId = commentId;
+    }
 }
-
-
