@@ -13,7 +13,7 @@ import java.util.List;
  * @Author Michel Bos
  */
 public interface IReportService {
-    public boolean saveReport(NewReportDto reportDto, Integer commentId);
+    public boolean saveReport(NewReportDto reportDto, Integer commentId, String username );
     public List<Report> getAllReports();
     public NewReportDto getPostById(int reportId);
 }
