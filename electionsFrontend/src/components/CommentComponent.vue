@@ -27,14 +27,12 @@ export default defineComponent({
     const isLoading = ref(false)
     const errorMessage = ref('')
 
-    /* ---------------- REPORT ---------------- */
     const reportingCommentId = ref<number | null>(null)
 
     const openReportDialog = (comment: ExistingCommentDto) => {
       reportingCommentId.value = comment.commentId
     }
 
-    /* ---------------- COMMENTS ---------------- */
     const loadComments = async (page: number) => {
       if (props.postId == null) return
       isLoading.value = true
@@ -130,7 +128,7 @@ export default defineComponent({
               "
               @click="openReportDialog(comment)"
             >
-              Report
+              Rapporteer
             </button>
           </div>
         </div>

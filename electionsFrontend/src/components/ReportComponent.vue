@@ -20,6 +20,7 @@ const emit = defineEmits<{
 }>()
 
 const reportService = new ReportService()
+const successMessage = ref(false)
 
 const selectedReason = ref<ReportReason | ''>('')
 const reportContent = ref('')
@@ -42,8 +43,11 @@ const submitReport = async () => {
   })
 
   if (success) {
-    emit('submitted')
-    emit('close')
+    successMessage.value = true
+
+    setTimeout(() => {
+      emit('close')
+    }, 1500)
   }
 }
 </script>
@@ -51,13 +55,18 @@ const submitReport = async () => {
 <template>
   <div class="report-dialog">
     <div class="dialog-box">
-      <h4>Report Comment</h4>
+      <p v-if="successMessage" class="success-message">
+        Melding verzonden.
+      </p>
+
+      <h4>Meld een comment</h4>
+
 
       <label>
-        Reason:
+        Reden:
         <br>
         <select v-model="selectedReason">
-          <option disabled value="">Select a reason</option>
+          <option disabled value="">Selecteer een reden</option>
           <option v-for="reason in reportReasons" :key="reason" :value="reason">
             {{ reason }}
           </option>
@@ -66,7 +75,7 @@ const submitReport = async () => {
 
       <label>
         <br>
-        Additional details (optional):
+        Extra details (optioneel):
         <br>
         <textarea v-model="reportContent" maxlength="300" />
       </label>
