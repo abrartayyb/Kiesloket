@@ -6,9 +6,9 @@ import {onMounted} from "vue";
 import {getProfilePage, updateProfilePage} from '@/service/profilePageService';
 
 const profile = ref<profileResponseDto| null>(null);
-const update = ref<profileRequestDto| null>(null);
-const password= ref("");
-const email= ref("");
+const passwordDraft= ref("");
+const emailDraft= ref("");
+const isEditing = ref(false);
 const successMessage= ref("");
 const loading = ref(true);
 const errorMessage = ref("");
@@ -20,7 +20,7 @@ onMounted(async () => {
   profile.value = data;
 
   // preload email into input field
-  email.value= data.email;
+  emailDraft.value= data.email;
   if (!data) {
     errorMessage.value = "kan profiel niet laden"
   } else {
@@ -40,10 +40,10 @@ async function saveProfile() {
   };
   const response = await updateProfilePage(dto);
 
-  if (response?.sussess) {
+  if (response?.success) {
     successMessage.value = 'profile updated successfully';
     profile.value = response; // update shown data
-    password.value = response; // clear password field
+    password.value = ""; // clear password field
   }else {
     errorMessage.value = ' updated failed';
   }
@@ -54,7 +54,7 @@ async function saveProfile() {
 <template>
 
 <div class="profile-container">
-  <h1>Mijn profiel</h1>
+
   <!--v-if: this element is shown ONLYYY if the condition is true-->
   <div v-if="loading">
     <p>Profiel wordt geladen...</p>
@@ -67,24 +67,40 @@ async function saveProfile() {
 
 
     <!--v-else: this is shown only if all conditions above are false-->
-    <div v-else class="profile-box">
-      <p><strong>Gebruikersnaam:</strong> {{ profile.username }}</p>
-      <p><strong>Geboortedatum:</strong> {{ profile.dateOfBirth }}</p>
-    </div>
-  <hr />
-  <label>
-    Email:
-    <input v-model="email" type="email"/>
-  </label>
+  <section class="profile-box">
+    <h2>Mijn gegevens</h2>
+      <p><strong>Gebruikersnaam:</strong> {{ profile?.username }}</p>
+      <p><strong>Geboortedatum:</strong> {{ profile?.dateOfBirth }}</p>
+  </section>
+ <section class="profile-box">
+   <h2>Gegevens aanpassen</h2>
 
+   <!--EMAIL-->
+<div>
+
+<strong>Email:</strong>
+
+    <span v-if="!isEditing">
+      {{profile?.email}}
+<button @click="isEditing = true">Bewerken</button>
+    </span>
+    <input v-else v-model="emailDraft" type="email" />
+
+  </div>
+
+   <!--PASSWORD-->
+<div>
   <label>
     Nieuw wachtwoord:
     <input v-model="password" type="password"/>
   </label>
+</div>
 
+   <!--Actions-->
   <button @click="saveProfile">Opslaan</button>
 
-  <p v-if="successMessage" class="success">{{successMessage}}</p>
+   <p v-if="successMessage" class="success">{{successMessage}}</p>
+ </section>
 </div>
 </template>
 <style scoped>
