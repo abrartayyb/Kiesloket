@@ -39,7 +39,7 @@ public class ProfileController {
     @PutMapping("/update")
     public ResponseEntity<ProfileResponseDto> updateMyProfile(HttpServletRequest request, @RequestBody UpdateProfileRequestDto dto) {
         try{
-            log.info("Profile endpoint called");
+            log.info("Profile update called");
             ProfileResponseDto response = profileInterface.updateMyProfile(request, dto);
             return ResponseEntity.ok(response);
         } catch (Exception e){

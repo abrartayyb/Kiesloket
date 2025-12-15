@@ -22,3 +22,16 @@ export async function getProfilePage(): Promise<profileResponseDto[]>{
     return [];
   }
 }
+
+export async function updateProfilePage(): Promise<profileRequestDto[]>{
+  try{
+    const res = await authenticatedFetch(`${API_CONFIG.BACKEND_URL}/api/profile/update`);
+    if (!res.ok){
+      throw new Error('Could not fetch when updating profile');
+    }
+    return res.ok? ((await res.json()) as profileResponseDto[]) : [];
+  } catch (error) {
+    console.error('fetch error');
+    return [];
+  }
+}
