@@ -63,9 +63,6 @@ export default defineComponent({
     }
 
     const deleteComment = async (comment: ExistingCommentDto) => {
-      const success = await commentService.deleteComment(comment.commentId, comment)
-      if (success) loadComments(currentPage.value)
-    const deleteComment = async (comment: ExistingCommentDto) => {
       try {
         const success = await commentService.deleteComment(comment.commentId)
 
