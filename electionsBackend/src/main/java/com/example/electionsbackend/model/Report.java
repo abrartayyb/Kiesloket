@@ -12,7 +12,6 @@ import java.sql.Timestamp;
 @Table(name = "report")
 public class Report {
     @Id
-    // remove the names!
     @GeneratedValue(strategy = GenerationType.IDENTITY) // AUTO_INCREMENT
     @Column(name = "idreport", nullable = false, unique = true)
     private int reportId;
