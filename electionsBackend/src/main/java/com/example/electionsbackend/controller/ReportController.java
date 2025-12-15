@@ -10,6 +10,7 @@ import com.example.electionsbackend.repository.ReportRepository;
 import com.example.electionsbackend.service.serviceInterface.IPostService;
 import com.example.electionsbackend.service.serviceInterface.IReportService;
 import com.example.electionsbackend.util.AuthenticationUtils;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -38,7 +39,7 @@ public class ReportController {
      */
     @PostMapping("/createReport")
     public ResponseEntity<?> createReport(
-            @RequestBody NewReportDto dto,
+            @Valid @RequestBody NewReportDto dto,
             @RequestHeader("Authorization") String token) {
 
         AuthenticationUtils.AuthenticationResult authResult =

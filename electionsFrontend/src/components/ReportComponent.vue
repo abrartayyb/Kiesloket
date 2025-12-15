@@ -14,6 +14,7 @@ const emit = defineEmits<{
 
 const reportService = new ReportService()
 const successMessage = ref(false)
+const errorMessage = ref('')
 
 const selectedReason = ref<ReportReason | ''>('')
 const reportContent = ref('')
@@ -21,19 +22,35 @@ const reportContent = ref('')
 const reportReasons = Object.values(ReportReason)
 
 const submitReport = async () => {
-  if (!selectedReason.value) return
+  // Reset previous error
+  errorMessage.value = ''
 
+  // Validation
+  if (!selectedReason.value) {
+    errorMessage.value = 'Je moet een reden selecteren.'
+    return
+  }
+
+  if (reportContent.value.length > 100) {
+    errorMessage.value = 'Extra details mogen maximaal 100 tekens bevatten.'
+    return
+  }
+
+  // Call backend
   const success = await reportService.createReport(props.commentId, {
     reportReason: selectedReason.value,
-    reportContent: reportContent.value,
+    reportContent: reportContent.value.trim(),
   })
 
   if (success) {
     successMessage.value = true
 
     setTimeout(() => {
+      emit('submitted') // optional event to refresh comments
       emit('close')
     }, 1500)
+  } else {
+    errorMessage.value = 'Er is iets misgegaan bij het versturen van de melding.'
   }
 }
 </script>
@@ -58,6 +75,7 @@ const submitReport = async () => {
           </option>
         </select>
       </label>
+      <p v-if="errorMessage" class="error-message">{{ errorMessage }}</p>
 
       <label>
         <br>
@@ -95,5 +113,10 @@ const submitReport = async () => {
   border-radius: 4px;
   cursor: pointer;
   transition: background-color 0.2s;
+}
+.error-message {
+  color: red;
+  margin-top: 4px;
+  font-size: 0.9rem;
 }
 </style>
