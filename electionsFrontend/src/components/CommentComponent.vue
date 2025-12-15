@@ -1,8 +1,17 @@
 <script lang="ts">
 import { defineComponent, ref, onMounted, watch } from 'vue'
 import { CommentService } from '@/service/commentService'
-import type { ExistingCommentDto } from '@/dto/response/existingCommentDto.ts'
+import type { ExistingCommentDto } from '@/dto/response/existingCommentDto'
 import { SessionService } from '@/service/sessionService'
+import { ReportService } from '@/service/reportService'
+
+type ReportReason =
+  | 'SPAM'
+  | 'HARASSMENT'
+  | 'COPYRIGHT'
+  | 'INAPPROPRIATE'
+  | 'SELFPROMOTION'
+  | 'OTHER'
 
 export default defineComponent({
   name: 'CommentList',
@@ -12,17 +21,13 @@ export default defineComponent({
       required: false,
       default: undefined,
     },
-    commentId: {
-      type: Number,
-      required: false,
-      default: undefined,
-    },
   },
   setup(props) {
     const commentService = new CommentService()
+    const reportService = new ReportService()
+
     const comments = ref<ExistingCommentDto[]>([])
     const userRole = ref<string | null>(null)
-
 
     const currentPage = ref(0)
     const totalPages = ref(0)
@@ -30,10 +35,25 @@ export default defineComponent({
     const isLoading = ref(false)
     const errorMessage = ref('')
 
+    /* ---------------- REPORT STATE ---------------- */
+    const reportingCommentId = ref<number | null>(null)
+    const selectedReason = ref<ReportReason | ''>('')
+    const reportContent = ref('')
+
+    const reportReasons: ReportReason[] = [
+      'SPAM',
+      'HARASSMENT',
+      'COPYRIGHT',
+      'INAPPROPRIATE',
+      'SELFPROMOTION',
+      'OTHER',
+    ]
+
+    /* ---------------- COMMENTS ---------------- */
     const loadComments = async (page: number) => {
       if (props.postId == null) return
-
       isLoading.value = true
+
       try {
         const response = await commentService.getComments(
           props.postId,
@@ -53,21 +73,39 @@ export default defineComponent({
         isLoading.value = false
       }
     }
-    const deleteComment = async (comment: existingCommentDto) => {
-      try {
-        const success = await commentService.deleteComment(comment.commentId, comment)
 
-        if (success) {
-          loadComments(currentPage.value)
-        } else {
-          errorMessage.value = 'Failed to delete comment.'
-        }
-      } catch (error) {
-        errorMessage.value = 'An error occurred while deleting your comment.'
-        console.error('Error deleting comment: ', error)
-      }
+    const deleteComment = async (comment: ExistingCommentDto) => {
+      const success = await commentService.deleteComment(comment.commentId, comment)
+      if (success) loadComments(currentPage.value)
     }
 
+    /* ---------------- REPORTING ---------------- */
+    const openReportDialog = (comment: ExistingCommentDto) => {
+      reportingCommentId.value = comment.commentId
+      selectedReason.value = ''
+      reportContent.value = ''
+    }
+
+    const submitReport = async () => {
+      if (!reportingCommentId.value || !selectedReason.value) return
+
+      const success = await reportService.createReport(
+        reportingCommentId.value,
+        {
+          reportReason: selectedReason.value,
+          reportContent: reportContent.value,
+        },
+      )
+
+      if (success) {
+        reportingCommentId.value = null
+      } else {
+        errorMessage.value = 'Failed to submit report.'
+      }
+    }
+    const cancelReport = () => {
+      reportingCommentId.value = null
+    }
     const handlePageChange = (newPage: number) => {
       if (newPage >= 0 && newPage < totalPages.value) {
         loadComments(newPage)
@@ -100,6 +138,14 @@ export default defineComponent({
       deleteComment,
       isLoading,
       errorMessage,
+
+      reportingCommentId,
+      selectedReason,
+      reportContent,
+      reportReasons,
+      openReportDialog,
+      submitReport,
+      cancelReport,
     }
   },
 })
@@ -109,36 +155,105 @@ export default defineComponent({
   <div class="comments-section">
     <h3>Comments</h3>
 
-    <!-- Loading State -->
     <div v-if="isLoading" class="loading">Loading comments...</div>
-
-    <!-- Error State -->
     <div v-else-if="!postId" class="error">Unable to load comments</div>
 
-    <!-- Comments List -->
     <div v-else class="comments-list">
-      <div v-if="comments.length === 0" class="no-comments">No comments yet</div>
-      <div v-else v-for="comment in comments" :key="comment.commentId" class="comment">
+      <div v-if="comments.length === 0" class="no-comments">
+        No comments yet
+      </div>
+
+      <div
+        v-else
+        v-for="comment in comments"
+        :key="comment.commentId"
+        class="comment"
+      >
         <div class="comment-header">
           <span class="author">{{ comment.username }}</span>
-          <span class="date">{{ formatDate(comment.publishingDate.toString()) }}</span>
+          <span class="date">
+            {{ formatDate(comment.publishingDate.toString()) }}
+          </span>
+
+          <div class="comment-buttons">
+            <button
+              v-if="userRole === 'admin'
+                && comment.commentContent !== 'Comment has been deleted by an admin'"
+              @click="deleteComment(comment)"
+              class="deleteButton"
+            >
+              Delete
+            </button>
+
+            <button
+              v-if="userRole !== 'admin'
+                && comment.commentContent !== 'Comment has been deleted by an admin'"
+              @click="openReportDialog(comment)"
+              class="reportButton"
+            >
+              Report
+            </button>
+          </div>
         </div>
-        <div class="comment-content">{{ comment.commentContent }}</div>
-        <div class="comment-actions">
-          <button v-if="userRole === `admin`  && comment.commentContent !== 'Comment has been deleted by an admin'" @click="deleteComment(comment)" class = "deleteButton">Delete</button>
+
+        <div class="comment-content">
+          {{ comment.commentContent }}
+        </div>
+
+        <div
+          v-if="reportingCommentId === comment.commentId"
+          class="report-dialog"
+        >
+          <div class="dialog-box">
+            <h4>Report Comment</h4>
+
+            <label>
+              Reason:
+              <br>
+              <select v-model="selectedReason">
+                <option disabled value="">Select a reason</option>
+                <option
+                  v-for="reason in reportReasons"
+                  :key="reason"
+                  :value="reason"
+                >
+                  {{ reason }}
+                </option>
+              </select>
+            </label>
+
+            <label>
+              <br>
+              Additional details (optional):
+              <br>
+              <textarea v-model="reportContent" maxlength="300" />
+            </label>
+
+            <div class="dialog-actions">
+              <button class="submitReport" @click="submitReport">Submit</button>
+              <button class="submitReport" @click="cancelReport">Cancel</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Pagination Controls -->
     <div class="pagination-controls" v-if="totalPages > 1">
-      <button :disabled="currentPage === 0" @click="handlePageChange(currentPage - 1)">
+      <button
+        :disabled="currentPage === 0"
+        @click="loadComments(currentPage - 1)"
+      >
         Previous
       </button>
 
-      <span class="page-info"> Page {{ currentPage + 1 }} of {{ totalPages }} </span>
+      <span class="page-info">
+        Page {{ currentPage + 1 }} of {{ totalPages }}
+      </span>
 
-      <button :disabled="currentPage >= totalPages - 1" @click="handlePageChange(currentPage + 1)">
+      <button
+        :disabled="currentPage >= totalPages - 1"
+        @click="loadComments(currentPage + 1)"
+      >
         Next
       </button>
     </div>
@@ -146,14 +261,6 @@ export default defineComponent({
 </template>
 
 <style scoped>
-.comments-section {
-  margin: 20px 0;
-}
-
-.comments-list {
-  margin-bottom: 20px;
-}
-
 .comment {
   border: 1px solid #ddd;
   border-radius: 8px;
@@ -163,61 +270,39 @@ export default defineComponent({
 }
 
 .comment-header {
-  margin-bottom: 5px;
   display: flex;
   justify-content: space-between;
-  color: #666;
-  font-size: 0.9em;
+  color: white;
 }
 
-.pagination-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+.comment-content {
+  color: white;
 }
 
-.pagination-controls button {
-  padding: 5px 10px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+.report-dialog {
+  margin-top: 10px;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.dialog-box {
   background: white;
-  cursor: pointer;
+  padding: 10px;
+  border-radius: 6px;
 }
 
-.pagination-controls button:disabled {
-  background: #f5f5f5;
-  cursor: not-allowed;
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-
-.deleteButton {
+.submitReport {
   align-self: flex-end;
-  padding: 8px 16px;
-  background-color: white;
-  color: #0058A8;
+  padding: 8px ;
+  margin: 6px;
+  background-color: #0058A8;
+  color: white;
   border: none;
   border-radius: 4px;
   cursor: pointer;
   transition: background-color 0.2s;
-  justify-content: flex-end;
-}
-
-.comment-actions {
-  display: flex;
-  justify-content: flex-end;
-}
-.page-info {
-  color: #666;
-}
-.date{
-  color: white;
-}
-
-.author{
-  color: white;
-}
-
-.comment-content{
-  color: white;
 }
 </style>

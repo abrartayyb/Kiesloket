@@ -1,3 +1,6 @@
+import {authenticatedFetch} from "@/service/sessionService.ts";
+import {API_CONFIG} from '@/config/api'
+
 export class ReportService {
   /**
    * Create a new report with report reason and content

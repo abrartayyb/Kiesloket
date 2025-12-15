@@ -26,6 +26,7 @@ public class Report {
     private User user;
 
     @Column
+    @Enumerated(EnumType.STRING)
     private ReportReason reportReason;
 
     @Column(length = 300)
