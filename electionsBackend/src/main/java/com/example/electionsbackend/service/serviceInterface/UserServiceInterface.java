@@ -4,4 +4,5 @@ import com.example.electionsbackend.model.User;
 
 public interface UserServiceInterface {
     String checkUserRole(String username);
+    User findByUsername(String username);
 }

@@ -32,7 +32,7 @@ export async function getAllPosts(): Promise<Post[] | null> {
 
   export async function getPostDetail(postId: string): Promise<Post | null> {
     try {
-      const res = await fetch(`${API_CONFIG.BACKEND_URL}/showPostPage/${postId}`)
+      const res = await fetch(`${API_CONFIG.BACKEND_URL}/api/showPostPage/${postId}`)
 
       if (!res.ok) {
         console.error('Fetch failed with status:', res.status)
