@@ -71,9 +71,7 @@ async function saveProfile() {
     <h2>Mijn gegevens</h2>
       <p><strong>Gebruikersnaam:</strong> {{ profile?.username }}</p>
       <p><strong>Geboortedatum:</strong> {{ profile?.dateOfBirth }}</p>
-  </section>
- <section class="profile-box">
-   <h2>Gegevens aanpassen</h2>
+
 
    <!--EMAIL-->
 <div>
@@ -90,16 +88,23 @@ async function saveProfile() {
 
    <!--PASSWORD-->
 <div>
-  <label>
-    Nieuw wachtwoord:
-    <input v-model="password" type="password"/>
-  </label>
+  <strong>Nieuw wachtwoord:</strong>
+  <span v-if="!isEditing">
+  <button @click="isEditing = true">Bewerken</button>
+    </span>
+  <input v-else v-model="passwordDraft" type="password" />
+
 </div>
 
    <!--Actions-->
-  <button @click="saveProfile">Opslaan</button>
-
+   <div>
+     <button @click="saveProfile">Opslaan</button>
+     <button @click="cancleEdit">Annuleren</button>
+   </div>
    <p v-if="successMessage" class="success">{{successMessage}}</p>
+   <p v-if="errorMessage" class="error">{{errorMessage}}</p>
+
+
  </section>
 </div>
 </template>
