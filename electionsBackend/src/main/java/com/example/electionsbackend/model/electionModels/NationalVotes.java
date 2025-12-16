@@ -1,6 +1,13 @@
 package com.example.electionsbackend.model.electionModels;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class NationalVotes {
@@ -19,11 +26,10 @@ public class NationalVotes {
     @JoinColumn(name = "electionId", referencedColumnName = "id", nullable = false)
     private Election election;
 
-    // associated id (party id) -- would have liked to have done this through the
-    // candidateId instead to prevent double data., but alas
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "partyId", referencedColumnName = "id", nullable = true)
-    private Party affiliationId;
+    // Store party ID directly as a Long (affiliation ID from XML)
+    // This stores the party's affiliation ID, not the database primary key
+    @Column(name = "party_id", nullable = true)
+    private Long partyId;
 
     // candidate id, currently does not exist so can't be joined -- candidateIs
     // shortcode
@@ -46,8 +52,12 @@ public class NationalVotes {
         return id;
     }
 
-    public Party getAffiliationId() {
-        return affiliationId;
+    public Long getPartyId() {
+        return partyId;
+    }
+
+    public void setPartyId(Long partyId) {
+        this.partyId = partyId;
     }
 
     public Long getTotalVotes() {
@@ -60,10 +70,6 @@ public class NationalVotes {
 
     public void setCandidateId(String candidateId) {
         this.candidateId = candidateId;
-    }
-
-    public void setAffiliationId(Party partyId) {
-        this.affiliationId = partyId;
     }
 
     public void setTotalVotes(Long totalVotes) {

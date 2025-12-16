@@ -39,23 +39,54 @@ public class DutchNationalVotesTransformer implements VotesTransformer, TagAndAt
         if (aggregated) {
             try {
                 // Extract party information to track context for subsequent candidate votes
-                String registeredName = electionData.get(REGISTERED_NAME);
-                String affiliationId = electionData.get(AFFILIATION_IDENTIFIER_ID);
+                String registeredAppellation = electionData.get(REGISTERED_APPELLATION);
+                String affiliationIdStr = electionData.get(AFFILIATION_IDENTIFIER_ID);
 
-                if (registeredName != null) {
-                    // Find the party in the election and save it as current context
-                    currentParty = election.getParty().stream()
-                            .filter(p -> p.getName().equals(registeredName))
-                            .findFirst()
-                            .orElse(null);
+                log.info("=== Processing party votes: name='{}', affiliationId='{}'", 
+                        registeredAppellation, affiliationIdStr);
+                log.info("=== Election has {} parties registered", election.getParty().size());
+                
+                // Debug: log all parties in election
+                election.getParty().forEach(p -> 
+                    log.info("===   Party: name='{}', affiliationId={}", p.getName(), p.getAffiliationId())
+                );
 
-                    if (currentParty == null) {
-                        log.warn("Party not found: {}. Candidate votes for this party will have no party association.",
-                                registeredName);
-                    } else {
-                        log.debug("Set current party context: {} (ID: {})", registeredName, affiliationId);
+                // Try to find party by affiliation ID first (more reliable)
+                if (affiliationIdStr != null && !affiliationIdStr.isEmpty()) {
+                    try {
+                        long affId = Long.parseLong(affiliationIdStr);
+                        currentParty = election.getParty().stream()
+                                .filter(p -> p.getAffiliationId() == affId)
+                                .findFirst()
+                                .orElse(null);
+                        
+                        if (currentParty != null) {
+                            log.info("✓ Found party by affiliation ID {}: '{}' (affiliationId={})", 
+                                    affId, currentParty.getName(), currentParty.getAffiliationId());
+                        } else {
+                            log.warn("✗ Party not found by affiliation ID: {}. Trying by name.", affId);
+                        }
+                    } catch (NumberFormatException e) {
+                        log.warn("Invalid affiliation ID format: {}", affiliationIdStr);
                     }
                 }
+                
+                // Fall back to name matching if not found by ID
+                if (currentParty == null && registeredAppellation != null) {
+                    currentParty = election.getParty().stream()
+                            .filter(p -> p.getName().equals(registeredAppellation))
+                            .findFirst()
+                            .orElse(null);
+                    
+                    if (currentParty == null) {
+                        log.warn("✗ Party not found by name: '{}'. Candidate votes for this party will have no party association.",
+                                registeredAppellation);
+                    } else {
+                        log.info("✓ Found party by name: '{}' (affiliationId={})", 
+                                registeredAppellation, currentParty.getAffiliationId());
+                    }
+                }
+                
                 // Note: We don't save party-level aggregates separately.
                 // Only candidate votes (with party association) are saved.
             } catch (RuntimeException e) {
@@ -93,17 +124,34 @@ public class DutchNationalVotesTransformer implements VotesTransformer, TagAndAt
                     return;
                 }
 
-                // Use the current party context (set by the previous party selection)
-                // This associates the candidate with their party
-                if (currentParty == null) {
-                    log.warn("Candidate {} has no party context. Saving without party association.",
+                // Use the database ID from party context (not affiliationId)
+                Long partyIdFromContext = null;
+                if (currentParty != null) {
+                    long dbId = currentParty.getId();
+                    if (dbId != 0) {
+                        partyIdFromContext = dbId;
+                        log.info(">>> Setting partyId={} (database ID) for candidate {} (party: {}, affiliationId={})", 
+                                partyIdFromContext,
+                                candidateShortCode != null ? candidateShortCode : candidateId,
+                                currentParty.getName(),
+                                currentParty.getAffiliationId());
+                    } else {
+                        log.warn(">>> Current party '{}' has database id=0 (not persisted yet)", currentParty.getName());
+                    }
+                } else {
+                    log.warn(">>> No currentParty set for candidate {}",
+                            candidateShortCode != null ? candidateShortCode : candidateId);
+                }
+                
+                if (partyIdFromContext == null) {
+                    log.warn("Candidate {} has no party ID. Saving without party association.",
                             candidateShortCode != null ? candidateShortCode : candidateId);
                 }
 
                 // Create national votes entry for candidate with party association
                 NationalVotes nationalVotes = new NationalVotes();
                 nationalVotes.setElection(election);
-                nationalVotes.setAffiliationId(currentParty); // Party from context
+                nationalVotes.setPartyId(partyIdFromContext); // Store database Party ID
                 nationalVotes.setTotalVotes(votes);
                 nationalVotes.setCandidateId(candidateShortCode != null ? candidateShortCode : candidateId);
 
@@ -156,7 +204,7 @@ public class DutchNationalVotesTransformer implements VotesTransformer, TagAndAt
                             // Create national votes entry for rejected votes (without party association)
                             NationalVotes nationalVotes = new NationalVotes();
                             nationalVotes.setElection(election);
-                            nationalVotes.setAffiliationId(null); // No party for rejected votes
+                            nationalVotes.setPartyId(null); // No party for rejected votes
                             nationalVotes.setTotalVotes(rejectedVotes);
                             nationalVotes.setRejectedReason(reasonCode);
                             nationalVotes.setCandidateId(null);
@@ -189,7 +237,7 @@ public class DutchNationalVotesTransformer implements VotesTransformer, TagAndAt
                             // Create national votes entry for uncounted votes (without party association)
                             NationalVotes nationalVotes = new NationalVotes();
                             nationalVotes.setElection(election);
-                            nationalVotes.setAffiliationId(null); // No party for uncounted votes
+                            nationalVotes.setPartyId(null); // No party for uncounted votes
                             nationalVotes.setTotalVotes(uncountedVotes);
                             nationalVotes.setUncountedReason(reasonCode);
                             nationalVotes.setCandidateId(null);

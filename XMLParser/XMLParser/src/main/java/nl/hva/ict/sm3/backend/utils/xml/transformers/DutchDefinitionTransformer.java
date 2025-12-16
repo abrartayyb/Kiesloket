@@ -1,11 +1,14 @@
 package nl.hva.ict.sm3.backend.utils.xml.transformers;
 
-import nl.hva.ict.sm3.backend.model.*;
-//
+import java.util.Map;
+
+import nl.hva.ict.sm3.backend.model.Constituency;
+import nl.hva.ict.sm3.backend.model.Election;
+import nl.hva.ict.sm3.backend.model.Municipality;
+import nl.hva.ict.sm3.backend.model.National;
+import nl.hva.ict.sm3.backend.model.Party;
 import nl.hva.ict.sm3.backend.utils.xml.DefinitionTransformer;
 import nl.hva.ict.sm3.backend.utils.xml.TagAndAttributeNames;
-
-import java.util.Map;
 
 /**
  * Just prints to content of electionData to the standard output.>br/>
@@ -100,13 +103,31 @@ public class DutchDefinitionTransformer implements DefinitionTransformer, TagAnd
     @Override
     public void registerParty(Map<String, String> electionData) {
         String appellation = electionData.get(TagAndAttributeNames.REGISTERED_APPELLATION);
+        String affiliationIdStr = electionData.get(TagAndAttributeNames.AFFILIATION_IDENTIFIER_ID);
+
+        System.out.println(">>> Registering party: name='" + appellation + "', affiliationIdStr='" + affiliationIdStr + "'");
 
         boolean exists = election.getParty().stream()
                 .anyMatch(p -> p.getName().equals(appellation));
 
         if (!exists) {
             Party party = new Party(appellation);
+            
+            // Set the affiliation ID from XML if available
+            if (affiliationIdStr != null && !affiliationIdStr.isEmpty()) {
+                try {
+                    long affiliationId = Long.parseLong(affiliationIdStr);
+                    party.setAffiliationId(affiliationId);
+                    System.out.println(">>> Set affiliationId=" + affiliationId + " for party '" + appellation + "'");
+                } catch (NumberFormatException e) {
+                    System.err.println(">>> ERROR: Invalid affiliation ID for party " + appellation + ": " + affiliationIdStr);
+                }
+            } else {
+                System.out.println(">>> WARNING: No affiliation ID provided for party '" + appellation + "'");
+            }
+            
             election.addParty(party);  // ✅ Use addParty() to set both sides
+            System.out.println(">>> Party '" + appellation + "' added to election. Party now has affiliationId=" + party.getAffiliationId());
         } else {
             System.out.println("Party " + appellation + " already exists in election " + election.getId());
         }
