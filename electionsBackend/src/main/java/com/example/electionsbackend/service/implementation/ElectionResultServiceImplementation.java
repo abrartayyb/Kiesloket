@@ -31,16 +31,20 @@ public class ElectionResultServiceImplementation implements ElectionResultServic
 
     private List<PartyResultDto> totalNationalPartyVotes(String electionId) {
         final List<NationalVotes> results = nationalVotesRepository.findByElectionId(electionId);
-        final List<PartyResultDto> partyResultDtos = results.stream()
+        return results.stream()
                 .map(partyResult -> {
                     PartyResultDto dto = new PartyResultDto();
-                    dto.setPartyId(partyResult.getId());
-                    dto.setPartyName(partyResult.getAffiliationId().getName());
-                    dto.setTotalPartyVotes(partyResult.getTotalVotes());
                     // If votes come from rejected or uncounted category set the reason (contents) to the partyName value and leave partyId empty
+                    if (partyResult.getAffiliationId() == null || partyResult.getAffiliationId().getName() == null) {
+                        dto.setPartyId(0L);
+                        dto.setPartyName(partyResult.getRejectedReason() != null ? partyResult.getRejectedReason() : partyResult.getUncountedReason());
+                    } else {
+                        dto.setPartyId(partyResult.getId());
+                        dto.setPartyName(partyResult.getAffiliationId().getName());
+                    }
+                    dto.setTotalPartyVotes(partyResult.getTotalVotes());
                     return dto;
                 }).toList();
-        return partyResultDtos;
     }
 
     private List<PartyResultDto> totalConstituencyPartyVotes(String electionId) {
@@ -86,7 +90,7 @@ public class ElectionResultServiceImplementation implements ElectionResultServic
         return new PagingResult<>(
                 resultList,
                 1,
-                (long) resultList.size(),
+                resultList.size(),
                 resultList.size(),
                 0,
                 resultList.isEmpty());

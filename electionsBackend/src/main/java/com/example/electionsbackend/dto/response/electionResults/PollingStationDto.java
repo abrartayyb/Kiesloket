@@ -1,10 +1,10 @@
 package com.example.electionsbackend.dto.response.electionResults;
 
 public class PollingStationDto {
-    Long pollingStationId;
-    String pollingStation;
-    String municipalityName;
-    Long totalPollingStationVotes;
+    private Long pollingStationId;
+    private String pollingStation;
+    private String municipalityName;
+    private Long totalPollingStationVotes;
 
     public Long getPollingStationId() {
         return pollingStationId;
