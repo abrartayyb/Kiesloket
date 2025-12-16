@@ -34,7 +34,7 @@ public class Post {
 
     // type  user
     // many to one
-    @Column (name ="published_by", nullable = true, length = 45)
+
     private String publishedBy;
 
     public Post(int postId, String title, String content, Timestamp publishingDate, String publishedBy) {

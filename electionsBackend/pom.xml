@@ -11,6 +11,7 @@
     <groupId>com.example</groupId>
     <artifactId>electionsBackend</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+    <packaging>jar</packaging>
     <name>electionsBackend</name>
     <description>electionsBackend</description>
     <url/>
@@ -30,11 +31,11 @@
         <java.version>21</java.version>
     </properties>
     <dependencies>
-        <dependency>
-            <groupId>nl.hva.ict.se.sm3</groupId>
-            <artifactId>Backend</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>nl.hva.ict.se.sm3</groupId>-->
+<!--            <artifactId>Backend</artifactId>-->
+<!--            <version>0.0.1-SNAPSHOT</version>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>

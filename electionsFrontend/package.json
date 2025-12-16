@@ -18,10 +18,13 @@
     "type-check": "vue-tsc --build",
     "lint": "eslint . --fix",
     "format": "prettier --write src/",
-    "start": "npx http-server -p ${PORT} ./dist"
+    "start": "npx http-server -p ${PORT} ./dist",
+    "build-production": "vite build --mode=production",
+    "build-development": "vite build --mode=development"
   },
   "dependencies": {
     "geojson": "^0.5.0",
+    "http-server": "^14.1.1",
     "vue": "^3.5.18",
     "vue-router": "^4.5.1"
   },
