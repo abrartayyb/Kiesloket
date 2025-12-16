@@ -15,7 +15,7 @@ import com.example.electionsbackend.model.dataModel.PaginationRequest;
 import com.example.electionsbackend.model.dataModel.PagingResult;
 import com.example.electionsbackend.service.serviceInterface.CommentServiceInterface;
 
-@Controller
+@RestController
 @RequestMapping("/api")
 public class CommentController {
     private final CommentServiceInterface commentServiceInterface;

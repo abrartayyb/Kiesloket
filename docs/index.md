@@ -1,6 +1,26 @@
-# There we go
+# Inhoudsopgave
 
-Dit is het begin van de documentatie van jullie project. Jullie mogen het zelf inrichten zoals je wil,
-maar overleg wel eerst even met je Product Owner (PO) en met je docenten.
+Centrale plek om onze documentatie te navigeren.
 
-[Let go](starting.md)
+
+## Class Diagrams
+#### [LogInClassDiagram](LogInClassDiagram.md)
+#### [SignUpClassDiagram](SignUpClassDiagram.md)
+
+## UML Diagrams
+#### [BusinessEntitiesDiagramBackend](BusinessEntitiesDiagramBackend.md)
+#### [BusinessEntitiesDiagramXMLParser](BusinessEntitiesDiagramXMLparser.md)
+#### [SolutionDiagram](SolutionDiagram.md)
+
+## Endpoints
+#### [EndpointDocumentation](endpointDocumentation.md)
+#### [Swagger](http://oege.ie.hva.nl:8351/swagger-ui/index.html#/)
+
+## Research
+#### [Research Britt](document.md)
+#### [Research Michel](MapResearchMichel.md)
+#### [Research Abrar](research_report_ArrayList_vs_LinkedList.md)
+
+
+## User stories overview
+#### [Overview](userstories_overview.md)

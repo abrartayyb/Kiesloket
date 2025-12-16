@@ -37,6 +37,9 @@ public class JWTRequestFilter extends OncePerRequestFilter {
                 requestPath.contains("/authentication/logout") ||
                 requestPath.contains("/api/GetAllPost") ||
                 (requestPath.contains("/api/comments") && request.getMethod().equals("GET")) ||
+                requestPath.startsWith("/actuator") ||
+               requestPath.equals("/") ||
+                requestPath.startsWith("/favicon") ||
                 requestPath.contains("/api/showPostPage") ||
                 requestPath.contains("/v3/api-docs") ||
                 requestPath.contains("/swagger-ui") ||
