@@ -73,7 +73,7 @@ function cancelEdit(){
   <hr>
   <p><strong>Email:</strong>{{profile?.email}}</p>
   <hr>
-  <p><strong>Wachtwoord:</strong>{{profile?.password }}</p>
+  <p><strong>Wachtwoord:</strong>********</p>
   <hr>
   <p><strong>Geboortedatum:</strong> {{ profile?.dateOfBirth }}</p>
   <hr>
