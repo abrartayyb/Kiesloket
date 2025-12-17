@@ -110,10 +110,11 @@ function cancelEdit(){
 <style scoped>
 .profile-container{
   padding: 2rem;
+  color: white;
 }
 
 .profile-box{
-  background: #f5f5f5;
+  background: #0058A8;
   padding: 1.5rem;
   border-radius: 10px;
 }
