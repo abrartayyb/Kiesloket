@@ -37,6 +37,7 @@ async function saveProfile() {
 }
 
 function startEdit(){
+  if(!profile.value) return;
   editEmail.value = profile.value.email;
   isEditing.value = true;
 }
@@ -44,6 +45,7 @@ function startEdit(){
 function cancelEdit(){
   isEditing.value = false;
   newPassword.value = "";
+  successMessage.value= "";
 }
 
 </script>
