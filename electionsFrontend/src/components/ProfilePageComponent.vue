@@ -6,8 +6,8 @@ import {onMounted} from "vue";
 import {getProfilePage, updateProfilePage} from '@/service/profilePageService';
 
 const profile = ref<profileResponseDto| null>(null);
-const passwordDraft= ref("");
-const emailDraft= ref("");
+const newPassword= ref("");
+const editEmail= ref("");
 const isEditing = ref(false);
 const successMessage= ref("");
 const loading = ref(true);
@@ -15,38 +15,35 @@ const errorMessage = ref("");
 
 onMounted(async () => {
   try {
-
-  const data = await getProfilePage();
-  profile.value = data;
-
-  // preload email into input field
-  emailDraft.value= data.email;
-  if (!data) {
-    errorMessage.value = "kan profiel niet laden"
-  } else {
-    profile.value = data;
-  }
-
+ profile.value = await getProfilePage();
 }catch(error) {
     errorMessage.value = "Fout bij ophalen profiel gegevens"
+  } finally {
+    loading.value = false;
   }
-  loading.value = false;
 });
 
 async function saveProfile() {
-  const dto = {
-    email: email.value,
-    password: password.value
-  };
-  const response = await updateProfilePage(dto);
-
-  if (response?.success) {
-    successMessage.value = 'profile updated successfully';
-    profile.value = response; // update shown data
-    password.value = ""; // clear password field
-  }else {
-    errorMessage.value = ' updated failed';
+  try {
+    await updateProfilePage({
+      email: editEmail.value,
+      password: newPassword.value,
+    });
+    successMessage.value = "profiel gegevens succesvol opgeslagen!";
+    isEditing.value = false;
+  } catch (error) {
+    errorMessage.value = "opslaan mislukt";
   }
+}
+
+function startEdit(){
+  editEmail.value = profile.value.email;
+  isEditing.value = true;
+}
+
+function cancelEdit(){
+  isEditing.value = false;
+  newPassword.value = "";
 }
 
 </script>
@@ -65,45 +62,45 @@ async function saveProfile() {
     <p class="error">{{errorMessage}}</p>
   </div>
 
-
-    <!--v-else: this is shown only if all conditions above are false-->
+  <!--profile-->
   <section class="profile-box">
-    <h2>Mijn gegevens</h2>
-      <p><strong>Gebruikersnaam:</strong> {{ profile?.username }}</p>
-      <p><strong>Geboortedatum:</strong> {{ profile?.dateOfBirth }}</p>
 
 
-   <!--EMAIL-->
-<div>
+<div v-if="!isEditing">
+  <h2>Mijn gegevens</h2>
+    <!--v-else: this is shown only if all conditions above are false-->
+  <p><strong>Gebruikersnaam:</strong> {{ profile?.username }}</p>
+  <hr>
+  <p><strong>Email:</strong>{{profile?.email}}</p>
+  <hr>
+  <p><strong>Wachtwoord:</strong>{{profile?.password }}</p>
+  <hr>
+  <p><strong>Geboortedatum:</strong> {{ profile?.dateOfBirth }}</p>
+  <hr>
 
-<strong>Email:</strong>
+  <button @click="startEdit">Bewerken</button>
 
-    <span v-if="!isEditing">
-      {{profile?.email}}
-<button @click="isEditing = true">Bewerken</button>
-    </span>
-    <input v-else v-model="emailDraft" type="email" />
-
-  </div>
-
-   <!--PASSWORD-->
-<div>
-  <strong>Nieuw wachtwoord:</strong>
-  <span v-if="!isEditing">
-  <button @click="isEditing = true">Bewerken</button>
-    </span>
-  <input v-else v-model="passwordDraft" type="password" />
 
 </div>
 
+   <!--email-->
+<div v-else>
+  <h2>Bewerk hier uw gegevens</h2>
+
+  <hr>
+  <label>Email: </label>
+  <input v-model="editEmail" />
+  <hr>
+   <!--password-->
+  <label>Nieuw wachtwoord: </label>
+  <input v-model="newPassword" type="password" />
+  <hr>
+
    <!--Actions-->
-   <div>
      <button @click="saveProfile">Opslaan</button>
-     <button @click="cancleEdit">Annuleren</button>
+     <button @click="cancelEdit">Annuleren</button>
    </div>
    <p v-if="successMessage" class="success">{{successMessage}}</p>
-   <p v-if="errorMessage" class="error">{{errorMessage}}</p>
-
 
  </section>
 </div>

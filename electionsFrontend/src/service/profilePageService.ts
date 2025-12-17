@@ -16,14 +16,14 @@ export async function getProfilePage(): Promise<profileResponseDto>{
     if (!res.ok){
       throw new Error('Could not fetch user information');
     }
-    return res.ok ? ((await res.json()) as profileResponseDto) : [];
+    return (await res.json()) as profileResponseDto;
   } catch (error) {
     console.error('fetch error');
     return [];
   }
 }
 
-export async function updateProfilePage(dto: profileResponseDto): Promise<profileRequestDto | null>{
+export async function updateProfilePage(dto: profileRequestDto ): Promise<profileResponseDto | null>{
   try{
     const res = await authenticatedFetch(`${API_CONFIG.BACKEND_URL}/api/profile/update`, {
       method: 'PUT',
