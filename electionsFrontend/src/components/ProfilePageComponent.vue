@@ -124,4 +124,9 @@ function cancelEdit(){
   font-weight: bold;
 }
 
+.success{
+  color: green;
+  font-weight: bold;
+}
+
 </style>

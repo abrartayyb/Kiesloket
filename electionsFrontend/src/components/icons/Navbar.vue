@@ -28,7 +28,6 @@ const handleLogout = async () => {
 
       <!--  the navbar and the searchbar  -->
       <div class="navbar">
-        <input class="search" type="text" placeholder="zoeken..">
         <!-- Only show if the user has an active session-->
         <div class="auth-links">
           <template v-if="isAuthenticated">
