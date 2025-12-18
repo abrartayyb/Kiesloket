@@ -7,6 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface MunicipalityRepository extends JpaRepository<MunicipalityPartyVotes, Long> {
+public interface MunicipalityPartyRepository extends JpaRepository<MunicipalityPartyVotes, Long> {
     List<MunicipalityPartyVotes> findByElectionId(String electionId);
 }

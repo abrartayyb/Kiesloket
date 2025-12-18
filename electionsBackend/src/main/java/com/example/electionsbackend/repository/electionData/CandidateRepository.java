@@ -7,4 +7,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface CandidateRepository extends JpaRepository<Candidate, String> {
+    String getFirstName(String electionId, String candidateId);
+    String getLastName(String electionId, String candidateId);
+    String getParty(String electionId, String candidateId);
 }
