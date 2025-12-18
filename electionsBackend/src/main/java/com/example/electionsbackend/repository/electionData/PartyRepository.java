@@ -9,5 +9,5 @@ import com.example.electionsbackend.model.electionModels.Party;
 
 @Repository
 public interface PartyRepository extends JpaRepository<Party, Long> {
-    Optional<Party> findByAffiliationId(long affiliationId);
+    Optional<Party> findByAffiliationId(long partyId);
 }

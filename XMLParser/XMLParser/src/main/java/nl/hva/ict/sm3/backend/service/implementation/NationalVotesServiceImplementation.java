@@ -29,8 +29,8 @@ public class NationalVotesServiceImplementation implements NationalVotesServiceI
         for (NationalVotes vote : entities) {
             records.add(new NationalVotesRecord(
                     vote.getId(),
-                    vote.getAffiliationId() != null ? vote.getAffiliationId().getName() : null,
-                    vote.getAffiliationId() != null ? vote.getAffiliationId().getId() : null,
+                    vote.getPartyId() != null ? vote.getPartyId().toString() : null, //.getName() : null,
+                    vote.getPartyId() != null ? vote.getPartyId() : null, // .getId() : null,
                     vote.getRejectedReason(),
                     vote.getUncountedReason(),
                     vote.getCandidateId(),
@@ -66,8 +66,8 @@ public class NationalVotesServiceImplementation implements NationalVotesServiceI
             if (vote.getCandidateId() == null || vote.getCandidateId().isEmpty()) {
                 records.add(new NationalVotesRecord(
                         vote.getId(),
-                        vote.getAffiliationId() != null ? vote.getAffiliationId().getName() : null,
-                        vote.getAffiliationId() != null ? vote.getAffiliationId().getId() : null,
+                        vote.getPartyId() != null ? vote.getPartyId().toString() : null, //.getName() : null,
+                        vote.getPartyId() != null ? vote.getPartyId() : null, // .getId() : null,
                         vote.getRejectedReason(),
                         vote.getUncountedReason(),
                         vote.getCandidateId(),
@@ -94,8 +94,8 @@ public class NationalVotesServiceImplementation implements NationalVotesServiceI
             if (vote.getCandidateId() != null && !vote.getCandidateId().isEmpty()) {
                 records.add(new NationalVotesRecord(
                         vote.getId(),
-                        vote.getAffiliationId() != null ? vote.getAffiliationId().getName() : null,
-                        vote.getAffiliationId() != null ? vote.getAffiliationId().getId() : null,
+                        vote.getPartyId() != null ? vote.getPartyId().toString() : null, //.getName() : null,
+                        vote.getPartyId() != null ? vote.getPartyId() : null, // .getId() : null,
                         vote.getRejectedReason(),
                         vote.getUncountedReason(),
                         vote.getCandidateId(),
@@ -119,7 +119,7 @@ public class NationalVotesServiceImplementation implements NationalVotesServiceI
         long total = 0;
 
         for (NationalVotes vote : entities) {
-            if (vote.getAffiliationId() != null && vote.getAffiliationId().getName().equals(partyName)) {
+            if (vote.getPartyId() != null) {
                 if (vote.getTotalVotes() != null) {
                     total += vote.getTotalVotes();
                 }
