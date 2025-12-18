@@ -37,14 +37,12 @@ public class DutchResultTransformer implements VotesTransformer, TagAndAttribute
         partyId = electionData.get(AFFILIATION_IDENTIFIER_ID);
 
         log.debug("Party Registerd: {} (ID={})", partyName, partyId);
-
-
-
-
     }
     @Override
     public void registerCandidateVotes(boolean aggregated, Map<String, String> electionData) {
         // Read fields from the parsed XML.
+
+        String candidateId = electionData.get(CANDIDATE_IDENTIFIER_SHORT_CODE);
 
         String firstName = electionData.get(FIRST_NAME);
         String lastName = electionData.get(LAST_NAME);
@@ -54,7 +52,7 @@ public class DutchResultTransformer implements VotesTransformer, TagAndAttribute
             return;
         }
 
-        Result result = new Result(partyName, firstName, lastName, localityName);
+        Result result = new Result(partyName, firstName, lastName, localityName, candidateId, partyId, election);
         election.getResult().add(result);
 
         log.debug("Add Candidate: {} {} ({}) - Party: {}",

@@ -13,30 +13,26 @@ public class Result {
     private String lastName;
     private String localityName;
 
+    private String candidateId;
+    private String partyId;
+
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name ="election_id")
+    @JoinColumn(name = "election_id")
     private Election election;
 
 
-
-
-    public Result(String partyName, String firstName, String lastName, String localityName) {
+    public Result(String partyName, String firstName, String lastName, String localityName, String candidateId, String partyId, Election election) {
         this.partyName = partyName;
         this.firstName = firstName;
         this.lastName = lastName;
         this.localityName = localityName;
-
-
+        this.candidateId = candidateId;
+        this.partyId = partyId;
+        this.election = election;
     }
 
-    public Result(){}
-
-    public Result(String partyName) {
+    public Result() {
     }
-
-    public Result(String firstName, String lastName, String localityName) {
-    }
-
 
     public long getId() {
         return id;
@@ -77,11 +73,24 @@ public class Result {
     public Election getElection() {
         return election;
     }
+
     public void setElection(Election election) {
         this.election = election;
     }
 
+    public String getCandidateId() {
+        return candidateId;
+    }
 
+    public String getPartyId() {
+        return partyId;
+    }
 
+    public void setCandidateId(String candidateId) {
+        this.candidateId = candidateId;
+    }
 
+    public void setPartyId(String partyId) {
+        this.partyId = partyId;
+    }
 }
