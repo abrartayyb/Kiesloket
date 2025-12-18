@@ -1,5 +1,5 @@
 import type {ExistingCommentDto} from './response/existingCommentDto'
-import type {PartyResultDto} from "@/dto/response/PartyResultDto.ts";
+import type {PartyResultDto} from "@/dto/response/partyResultDto.ts";
 import type {CandidateResultDto} from "@/dto/response/candidateResultDto.ts";
 
 export interface PaginationRequest {
