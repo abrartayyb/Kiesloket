@@ -122,6 +122,7 @@ public class ElectionResultServiceImplementation implements ElectionResultServic
                     dto.setPartyId(partyResult.getId());
                     dto.setPartyName(partyResult.getParty().getName());
                     dto.setTotalPartyVotes(partyResult.getVotes());
+                    dto.setLocation(partyResult.getContestName());
                     return dto;
                 }).toList();
     }
@@ -134,6 +135,7 @@ public class ElectionResultServiceImplementation implements ElectionResultServic
                     dto.setPartyId(partyResult.getId());
                     dto.setPartyName(partyResult.getParty().getName());
                     dto.setTotalPartyVotes(partyResult.getVotes());
+                    dto.setLocation(partyResult.getMunicipality().getName());
                     return dto;
                 }).toList();
     }
@@ -146,10 +148,18 @@ public class ElectionResultServiceImplementation implements ElectionResultServic
                     dto.setPartyId(partyResult.getId());
                     dto.setPartyName(partyResult.getParty().getName());
                     dto.setTotalPartyVotes(partyResult.getVotes());
+                    dto.setLocation(partyResult.getPollingStation());
                     return dto;
                 }).toList();
     }
 
+    /**
+     * TODO Sort by most total party votes
+     *
+     * @param electionId
+     * @param dataLevel
+     * @return
+     */
     @Override
     public PagingResult<PartyResultDto> returnTotalPartyVotes(String electionId, DataLevel dataLevel) {
         List<PartyResultDto> resultList = getPartyResultDtos(electionId, dataLevel);
@@ -180,6 +190,13 @@ public class ElectionResultServiceImplementation implements ElectionResultServic
         return List.of();
     }
 
+    /**
+     * TODO sort by party
+     *
+     * @param electionId
+     * @param dataLevel
+     * @return
+     */
     @Override
     public PagingResult<CandidateResultsDto> returnCandidateVotes(String electionId, DataLevel dataLevel) {
         List<CandidateResultsDto> resultList = getCandidateResultDtos(electionId, dataLevel);
