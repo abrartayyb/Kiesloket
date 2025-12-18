@@ -5,39 +5,43 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import com.example.electionsbackend.dto.response.electionResults.CandidateResultsDto;
+import com.example.electionsbackend.model.electionModels.*;
+import com.example.electionsbackend.repository.electionData.*;
 import org.springframework.stereotype.Service;
 
 import com.example.electionsbackend.dto.request.DataLevel;
 import com.example.electionsbackend.dto.response.electionResults.PartyResultDto;
 import com.example.electionsbackend.model.dataModel.PagingResult;
-import com.example.electionsbackend.model.electionModels.ConstituencyVotes;
-import com.example.electionsbackend.model.electionModels.MunicipalityPartyVotes;
-import com.example.electionsbackend.model.electionModels.NationalVotes;
-import com.example.electionsbackend.model.electionModels.Party;
-import com.example.electionsbackend.model.electionModels.PollingStationPartyVotes;
-import com.example.electionsbackend.repository.electionData.ConstituencyRepository;
-import com.example.electionsbackend.repository.electionData.MunicipalityRepository;
-import com.example.electionsbackend.repository.electionData.NationalVotesRepository;
-import com.example.electionsbackend.repository.electionData.PartyRepository;
-import com.example.electionsbackend.repository.electionData.PollingStationRepository;
 import com.example.electionsbackend.service.serviceInterface.ElectionResultServiceInterface;
+
+import static org.apache.logging.log4j.util.Strings.concat;
 
 @Service
 public class ElectionResultServiceImplementation implements ElectionResultServiceInterface {
-    private final MunicipalityRepository municipalityRepository;
+    private final MunicipalityPartyRepository municipalityPartyRepository;
+    private final MunicipalityCandidateRepository municipalityCandidateRepository;
     private final NationalVotesRepository nationalVotesRepository;
-    private final PollingStationRepository pollingStationRepository;
+    private final PollingStationPartyRepository pollingStationPartyRepository;
+    private final PollingStationCandidateRepository pollingStationCandidateRepository;
     private final ConstituencyRepository constituencyRepository;
     private final PartyRepository partyRepository;
+    private final CandidateRepository candidateRepository;
+    private StringBuilder stringBuilder = new StringBuilder();
+    private String firstName;
+    private String lastName;
 
-    public ElectionResultServiceImplementation(MunicipalityRepository municipalityRepository,
-            NationalVotesRepository nationalVotesRepository, PollingStationRepository pollingStationRepository,
-            ConstituencyRepository constituencyRepository, PartyRepository partyRepository) {
+    public ElectionResultServiceImplementation(MunicipalityPartyRepository municipalityPartyRepository,
+                                               NationalVotesRepository nationalVotesRepository, PollingStationPartyRepository pollingStationPartyRepository,
+                                               ConstituencyRepository constituencyRepository, PartyRepository partyRepository, PollingStationCandidateRepository pollingStationCandidateRepository, MunicipalityCandidateRepository municipalityCandidateRepository, CandidateRepository candidateRepository) {
         this.constituencyRepository = constituencyRepository;
-        this.municipalityRepository = municipalityRepository;
+        this.municipalityPartyRepository = municipalityPartyRepository;
         this.nationalVotesRepository = nationalVotesRepository;
-        this.pollingStationRepository = pollingStationRepository;
+        this.pollingStationPartyRepository = pollingStationPartyRepository;
         this.partyRepository = partyRepository;
+        this.pollingStationCandidateRepository = pollingStationCandidateRepository;
+        this.municipalityCandidateRepository = municipalityCandidateRepository;
+        this.candidateRepository = candidateRepository;
     }
 
     /**
@@ -123,7 +127,7 @@ public class ElectionResultServiceImplementation implements ElectionResultServic
     }
 
     private List<PartyResultDto> totalMunicipalityPartyVotes(String electionId) {
-        final List<MunicipalityPartyVotes> results = municipalityRepository.findByElectionId(electionId);
+        final List<MunicipalityPartyVotes> results = municipalityPartyRepository.findByElectionId(electionId);
         return results.stream()
                 .map(partyResult -> {
                     PartyResultDto dto = new PartyResultDto();
@@ -135,7 +139,7 @@ public class ElectionResultServiceImplementation implements ElectionResultServic
     }
 
     private List<PartyResultDto> totalPollingStationPartyVotes(String electionId) {
-        final List<PollingStationPartyVotes> results = pollingStationRepository.findByElectionId(electionId);
+        final List<PollingStationPartyVotes> results = pollingStationPartyRepository.findByElectionId(electionId);
         return results.stream()
                 .map(partyResult -> {
                     PartyResultDto dto = new PartyResultDto();
@@ -174,5 +178,93 @@ public class ElectionResultServiceImplementation implements ElectionResultServic
                     break;
             }
         return List.of();
+    }
+
+    @Override
+    public PagingResult<CandidateResultsDto> returnCandidateVotes(String electionId, DataLevel dataLevel) {
+        List<CandidateResultsDto> resultList = getCandidateResultDtos(electionId, dataLevel);
+
+        return new PagingResult<>(
+                resultList,
+                1,
+                resultList.size(),
+                resultList.size(),
+                0,
+                resultList.isEmpty());
+    }
+
+    /**
+     * Candidate votes are NOT available for constituency as oer current data parsing
+     *
+     * @param electionId
+     * @param dataLevel
+     */
+    private List<CandidateResultsDto> getCandidateResultDtos(String electionId, DataLevel dataLevel) {
+        if (null != dataLevel)
+            switch (dataLevel) {
+                case national:
+                    return nationalCandidateVotes(electionId);
+                case municipality:
+                    return municipalityCandidateVotes(electionId);
+                case pollingStation:
+                    return pollingStationCandidateVotes(electionId);
+                default:
+                    break;
+            }
+        return List.of();
+    }
+
+    private List<CandidateResultsDto> nationalCandidateVotes(String electionId) {
+        final List<NationalVotes> results = nationalVotesRepository.findByElectionId(electionId);
+        return results.stream()
+                .map(candidateResult -> {
+                    Candidate candidate = candidateRepository.getCandidateByCandidateId(candidateResult.getCandidateId());
+                    String firstName = candidate.getFirstName();
+                    String lastName = candidate.getLastName();
+                    String fullName = firstName + " " + lastName;
+
+                    CandidateResultsDto dto = new CandidateResultsDto();
+                    dto.setCandidateId(candidateResult.getCandidateId());
+                    dto.setCandidateVotes(candidateResult.getTotalVotes());
+                    dto.setCandidateName(fullName);
+                    dto.setParty(candidate.getParty());
+                    return dto;
+                }).toList();
+    }
+
+    private List<CandidateResultsDto> municipalityCandidateVotes(String electionId) {
+        final List<MunicipalityCandidateVotes> results = municipalityCandidateRepository.findByElectionId(electionId);
+        return results.stream()
+                .map(candidateResult -> {
+                    Candidate candidate = candidateRepository.getCandidateByCandidateId(candidateResult.getCandidateId());
+                    String firstName = candidate.getFirstName();
+                    String lastName = candidate.getLastName();
+                    String fullName = firstName + " " + lastName;
+
+                    CandidateResultsDto dto = new CandidateResultsDto();
+                    dto.setCandidateId(candidateResult.getCandidateId());
+                    dto.setCandidateVotes(candidateResult.getVotes());
+                    dto.setCandidateName(fullName);
+                    dto.setParty(candidate.getParty());
+                    return dto;
+                }).toList();
+    }
+
+    private List<CandidateResultsDto> pollingStationCandidateVotes(String electionId) {
+        final List<PollingStationCandidateVotes> results = pollingStationCandidateRepository.findByElectionId(electionId);
+        return results.stream()
+                .map(candidateResult -> {
+                    Candidate candidate = candidateRepository.getCandidateByCandidateId(candidateResult.getCandidateId());
+                    String firstName = candidate.getFirstName();
+                    String lastName = candidate.getLastName();
+                    String fullName = firstName + " " + lastName;
+
+                    CandidateResultsDto dto = new CandidateResultsDto();
+                    dto.setCandidateId(candidateResult.getCandidateId());
+                    dto.setCandidateVotes(candidateResult.getVotes());
+                    dto.setCandidateName(fullName);
+                    dto.setParty(candidate.getParty());
+                    return dto;
+                }).toList();
     }
 }
