@@ -1,4 +1,6 @@
 import type {ExistingCommentDto} from './response/existingCommentDto'
+import type {PartyResultDto} from "@/dto/response/PartyResultDto.ts";
+import type {CandidateResultDto} from "@/dto/response/candidateResultDto.ts";
 
 export interface PaginationRequest {
   page: number
@@ -17,4 +19,7 @@ export interface PaginationResponse<T> {
 }
 
 // Specific type for comments pagination -- if implemented in multiple instances, create a new export for that instance
-export type CommentPaginationResponse = PaginationResponse<ExistingCommentDto>
+export type CommentPaginationResponse = PaginationResponse<ExistingCommentDto>;
+export type PartyResultPaginationResponse = PaginationResponse<PartyResultDto>;
+export type CandidateResultPaginationResponse = PaginationResponse<CandidateResultDto>;
+
