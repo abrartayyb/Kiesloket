@@ -25,6 +25,8 @@ public class Election {
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Result> result = new ArrayList<>();
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Candidate> candidate = new ArrayList<>();
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ConstituencyVotes> constituencyVotes = new ArrayList<>();
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MunicipalityPartyVotes> municipalityPartyVotes = new ArrayList<>();
@@ -66,6 +68,10 @@ public class Election {
 
     public void setId(String id) {
         this.id = id;
+    }
+
+    public List<Candidate> getCandidates() {
+        return candidate;
     }
 
     public List<Result> getResult() {

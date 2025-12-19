@@ -1,9 +1,6 @@
 package nl.hva.ict.sm3.backend.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Candidate {
@@ -13,25 +10,27 @@ public class Candidate {
 
     private String firstName;
     private String lastName;
-    private String initials;
     private String namePrefix;
     private String gender;
     private String locality;
+    private String partyId;
     private String party;
-    private String candidateId;
-    private int candidateIdentifierId;
+    private String candidateIdentifierId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "election_id")
+    private Election election;
 
-    public Candidate(String firstName, String lastName, String initials, String namePrefix,
-                     String gender, String locality, String party, String candidateId, int candidateIdentifierId) {
+    public Candidate(String firstName, String lastName, String namePrefix,
+                     String gender, String locality, String partyId, String party, String candidateIdentifierId, Election election) {
         this.firstName = firstName;
         this.lastName = lastName;
-        this.initials = initials;
         this.namePrefix = namePrefix;
         this.gender = gender;
         this.locality = locality;
+        this.partyId = partyId;
         this.party = party;
-        this.candidateId = candidateId;
         this.candidateIdentifierId = candidateIdentifierId;
+        this.election = election;
     }
 
     public Candidate() {
@@ -60,14 +59,6 @@ public class Candidate {
 
     public void setLastName(String lastName) {
         this.lastName = lastName;
-    }
-
-    public String getInitials() {
-        return initials;
-    }
-
-    public void setInitials(String initials) {
-        this.initials = initials;
     }
 
     public String getNamePrefix() {
@@ -102,19 +93,27 @@ public class Candidate {
         this.party = party;
     }
 
-    public int getCandidateIdentifierId() {
+    public String getCandidateIdentifierId() {
         return candidateIdentifierId;
     }
 
-    public void setCandidateIdentifierId(int candidateIdentifierId) {
+    public void setCandidateIdentifierId(String candidateIdentifierId) {
         this.candidateIdentifierId = candidateIdentifierId;
     }
 
-    public String getCandidateId() {
-        return candidateId;
+    public String getPartyId() {
+        return partyId;
     }
 
-    public void setCandidateId(String candidateId) {
-        this.candidateId = candidateId;
+    public void setPartyId(String partyId) {
+        this.partyId = partyId;
+    }
+
+    public Election getElection() {
+        return election;
+    }
+
+    public void setElection(Election election) {
+        this.election = election;
     }
 }
