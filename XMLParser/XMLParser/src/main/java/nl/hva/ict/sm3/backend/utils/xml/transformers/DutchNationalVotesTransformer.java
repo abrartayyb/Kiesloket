@@ -19,7 +19,6 @@ public class DutchNationalVotesTransformer implements VotesTransformer, TagAndAt
     private final Election election;
     private static final Logger log = LogManager.getLogger(DutchNationalVotesTransformer.class);
 
-    // Track the current party context for associating candidates with their party
     private Party currentParty = null;
 
     /**
@@ -38,26 +37,27 @@ public class DutchNationalVotesTransformer implements VotesTransformer, TagAndAt
         // Only process aggregated (national level) results
         if (aggregated) {
             try {
-                // Extract party information to track context for subsequent candidate votes
                 String registeredName = electionData.get(REGISTERED_NAME);
                 String affiliationId = electionData.get(AFFILIATION_IDENTIFIER_ID);
 
                 if (registeredName != null) {
                     // Find the party in the election and save it as current context
                     currentParty = election.getParty().stream()
-                            .filter(p -> p.getName().equals(registeredName))
+                            .filter(p -> p.getName() != null && p.getName().equals(registeredName))
                             .findFirst()
                             .orElse(null);
 
                     if (currentParty == null) {
-                        log.warn("Party not found: {}. Candidate votes for this party will have no party association.",
-                                registeredName);
+                        // Party doesn't exist yet - create it
+                        log.info("Party not found in election, creating: {}", registeredName);
+                        long partyId = affiliationId != null ? Long.parseLong(affiliationId) : 0L;
+                        currentParty = new Party(registeredName, partyId, election);
+                        election.addParty(currentParty);
+                        log.debug("Created party: {} (ID: {})", registeredName, affiliationId);
                     } else {
                         log.debug("Set current party context: {} (ID: {})", registeredName, affiliationId);
                     }
                 }
-                // Note: We don't save party-level aggregates separately.
-                // Only candidate votes (with party association) are saved.
             } catch (RuntimeException e) {
                 log.error("Error processing party context: {}", e.getMessage());
             }
@@ -103,7 +103,7 @@ public class DutchNationalVotesTransformer implements VotesTransformer, TagAndAt
                 // Create national votes entry for candidate with party association
                 NationalVotes nationalVotes = new NationalVotes();
                 nationalVotes.setElection(election);
-                nationalVotes.setAffiliationId(currentParty); // Party from context
+                nationalVotes.setAffiliationId(currentParty);
                 nationalVotes.setTotalVotes(votes);
                 nationalVotes.setCandidateId(candidateShortCode != null ? candidateShortCode : candidateId);
 
@@ -138,8 +138,7 @@ public class DutchNationalVotesTransformer implements VotesTransformer, TagAndAt
                 log.info("National total counted: {}", totalCounted);
             }
 
-            // Process rejected votes - they are stored with keys like
-            // "RejectedVotes-ongeldig", "RejectedVotes-blanco"
+            // Process rejected votes
             electionData.entrySet().stream()
                     .filter(entry -> entry.getKey().startsWith("RejectedVotes-"))
                     .forEach(entry -> {
@@ -171,8 +170,7 @@ public class DutchNationalVotesTransformer implements VotesTransformer, TagAndAt
                         }
                     });
 
-            // Process uncounted votes - they are stored similarly with keys like
-            // \"UncountedVotes-<reasonCode>\"
+            // Process uncounted votes
             electionData.entrySet().stream()
                     .filter(entry -> entry.getKey().startsWith("UncountedVotes-"))
                     .forEach(entry -> {

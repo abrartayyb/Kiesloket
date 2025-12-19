@@ -18,7 +18,6 @@ public class Party {
 
     private long partyId;
 
-    private long affiliationId;
     private String name;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -29,7 +28,17 @@ public class Party {
     @JsonManagedReference
     private List<Candidate> candidate = new ArrayList<>();
 
-    public Party(String name) {
+    public Party(String name, Long partyId, Election election) {
+        this.name = name;
+        this.partyId = partyId;
+        this.election = election;
+    }
+
+    /**
+     * This one is used in the tests Abrar has made, DO NOT TOUCH (please)
+     * @param name
+     */
+    public Party(String name){
         this.name = name;
     }
 
@@ -50,14 +59,6 @@ public class Party {
 
     public void setElection(Election election) {
         this.election = election;
-    }
-
-    public long getAffiliationId() {
-        return affiliationId;
-    }
-
-    public void setAffiliationId(long affiliationId) {
-        this.affiliationId = affiliationId;
     }
 
     public long getPartyId() {
