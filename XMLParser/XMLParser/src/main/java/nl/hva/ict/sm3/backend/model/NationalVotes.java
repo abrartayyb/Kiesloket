@@ -26,9 +26,11 @@ public class NationalVotes {
     @JoinColumn(name = "electionId", referencedColumnName = "id", nullable = false)
     private Election election;
 
-    // Store party ID directly as a column instead of a relationship
-    @Column(name = "party_id", nullable = true)
-    private Long partyId;
+    // associated id (party id) -- would have liked to have done this through the
+    // candidateId instead to prevent double data., but alas
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "partyId", referencedColumnName = "id", nullable = true)
+    private Party affiliationId;
 
     // candidate id, currently does not exist so can't be joined -- candidateIs
     // shortcode
@@ -51,12 +53,8 @@ public class NationalVotes {
         return id;
     }
 
-    public Long getPartyId() {
-        return partyId;
-    }
-
-    public void setPartyId(Long partyId) {
-        this.partyId = partyId;
+    public Party getAffiliationId() {
+        return affiliationId;
     }
 
     public Long getTotalVotes() {
@@ -69,6 +67,10 @@ public class NationalVotes {
 
     public void setCandidateId(String candidateId) {
         this.candidateId = candidateId;
+    }
+
+    public void setAffiliationId(Party partyId) {
+        this.affiliationId = partyId;
     }
 
     public void setTotalVotes(Long totalVotes) {
