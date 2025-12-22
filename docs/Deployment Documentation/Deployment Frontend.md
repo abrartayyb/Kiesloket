@@ -39,9 +39,10 @@ Steps:
 Download Docker and make an account.
 
 To ensure Docker continues running after logout or reboot, the following commands are executed:
-`loginctl enable-linger $(whoami)
-systemctl --user enable docker`
+`loginctl enable-linger $(whoami)`
+`systemctl --user enable docker`
 This allows Docker containers to restart automatically.
+
 ---
 
 ## 6 Build configuration
@@ -49,7 +50,8 @@ The frontend is built locally using npm
 The build command is defined in Package.json:
 `npm run build`
 If this step has not been completed yet, the preparation documentation should be followed first:
-[Preparing the Front-end application](Preparing you Front-end application.md)
+(Preparing the Front-end application)[Preparing you Front-end application.md]
+
 ---
 
 
