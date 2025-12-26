@@ -6,6 +6,7 @@ import com.example.electionsbackend.dto.response.ProfileResponseDto;
 import com.example.electionsbackend.model.User;
 import com.example.electionsbackend.repository.UserRepository;
 import com.example.electionsbackend.service.serviceInterface.ProfileServiceInterface;
+import com.example.electionsbackend.service.validation.UserValidationService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Service;
 
@@ -17,9 +18,11 @@ import java.util.Base64;
 public class ProfileServiceImplementation implements ProfileServiceInterface {
 
     private final UserRepository userRepository;
+    private final UserValidationService userValidationService;
 
-    public ProfileServiceImplementation(UserRepository userRepository) {
+    public ProfileServiceImplementation(UserRepository userRepository,  UserValidationService userValidationService) {
         this.userRepository = userRepository;
+        this.userValidationService = userValidationService;
     }
 
     @Override
@@ -81,10 +84,17 @@ public class ProfileServiceImplementation implements ProfileServiceInterface {
                 return new ProfileResponseDto("Username cannot be changed");
         }
 
-        // update email, if provided
+        // update email
+
+        // check email format
         if(dto.getEmail() !=null && !dto.getEmail().isBlank()){
-            if(!userRepository.getUsersByEmail(dto.getEmail()).isEmpty()){
-                return new ProfileResponseDto("Email already exists");
+            if(!userValidationService.checkEmailRegex(dto.getEmail())){
+                return new ProfileResponseDto("ongeldig e-mailadres");
+            }
+
+            // check is email is already exists
+            if(!userValidationService.checkEmailExistence(dto.getEmail())){
+                return new ProfileResponseDto("e-mailadres is al in gebruik");
             }
             user.setEmail(dto.getEmail());
         }
