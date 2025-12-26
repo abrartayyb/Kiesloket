@@ -1,5 +1,7 @@
 package com.example.electionsbackend.service.validation;
 
+import com.example.electionsbackend.dto.request.SignUpRequestDto;
+import com.example.electionsbackend.dto.response.SignUpResponseDto;
 import com.example.electionsbackend.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
@@ -30,6 +32,40 @@ public class UserValidationService {
      */
     public boolean checkUsernameExistence(String username) {
         return !userRepository.getUsersByUsername(username).isEmpty();
+    }
+
+    /**
+     * Check if password is up to required standards
+     * -- if double input for password/password check, check if passwords match
+     * Returns the password requirements if the password is not up to standard.
+     */
+    public String checkPassword(String password) {
+
+
+        // Check password requirements
+        if (password.length() <8) {
+            return "Het wachtwoord moet minimaal 8 tekens lang zijn.";
+        }
+
+        // check if fields match
+        if (!password.matches(".*[A-Z].*")) {
+            return "Het wachtwoord moet minimaal één hoofdletter bevatten.";
+        }
+
+        if (!password.matches(".*[a-z].*")) {
+            return "Het wachtwoord moet minimaal één kleine letter bevatten.";
+        }
+
+        if (!password.matches(".*\\d.*")) {
+            return "Het wachtwoord moet minimaal één cijfer betavtten.";
+        }
+
+        if (!password.matches(".*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>/?].*")) {
+            return "Het wachtwoord moet minimaal één  speciaal teken bevatten.";
+        }
+
+        // All password checks passed
+        return null; // password is correct
     }
 
 }

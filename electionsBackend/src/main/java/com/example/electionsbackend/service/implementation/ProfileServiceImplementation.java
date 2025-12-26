@@ -80,31 +80,37 @@ public class ProfileServiceImplementation implements ProfileServiceInterface {
         // update the fields only if they are not empty
 
         // username can not be changed
-        if(dto.getUsername() !=null){
-                return new ProfileResponseDto("Username cannot be changed");
+        if(dto.getUsername() !=null && !dto.getUsername().isEmpty()){
+                return new ProfileResponseDto("Gebruikersnaam kan niet woden aangepast");
         }
 
         // update email
 
         // check email format
-        if(dto.getEmail() !=null && !dto.getEmail().isBlank()){
-            if(!userValidationService.checkEmailRegex(dto.getEmail())){
-                return new ProfileResponseDto("ongeldig e-mailadres");
-            }
+        if(dto.getEmail() !=null && !dto.getEmail().isBlank()) {
 
-            // check is email is already exists
-            if(!userValidationService.checkEmailExistence(dto.getEmail())){
-                return new ProfileResponseDto("e-mailadres is al in gebruik");
+            // if the email is the same, no checks needed
+            if (!dto.getEmail().equals(user.getEmail())) {
+
+                if (!userValidationService.checkEmailRegex(dto.getEmail())) {
+                    return new ProfileResponseDto("ongeldig e-mailadres");
+                }
+
+                // check is email is already exists
+                if (userValidationService.checkEmailExistence(dto.getEmail())) {
+                    return new ProfileResponseDto("e-mailadres is al in gebruik");
+                }
+                user.setEmail(dto.getEmail());
             }
-            user.setEmail(dto.getEmail());
         }
 
         // update password
         if(dto.getPassword() !=null && !dto.getPassword().isBlank()){
-            String hashedPassword = hashPassword(dto.getPassword());
-            user.setPassword(hashedPassword);
-            // passwords must never be stored in plain text
-            // this will hash the password so it is safely stored in the database
+            String passwordError = userValidationService.checkPassword(dto.getPassword());
+            if(passwordError !=null){
+                return new ProfileResponseDto(passwordError);
+            }
+            user.setPassword(hashPassword(dto.getPassword()));
         }
 
         // save all changes to the database
