@@ -25,14 +25,31 @@ onMounted(async () => {
 
 async function saveProfile() {
   try {
-    await updateProfilePage({
+    const response = await updateProfilePage({
       email: editEmail.value,
       password: newPassword.value,
     });
-    successMessage.value = "profiel gegevens succesvol opgeslagen!";
+
+    if (!response) {
+      errorMessage.value = "Opslaan mislukt";
+      return;
+    }
+
+    if (response.returnMessage) {
+      errorMessage.value = response.returnMessage;
+      return;
+    }
+    profile.value = await getProfilePage();
     isEditing.value = false;
-  } catch (error) {
-    errorMessage.value = "opslaan mislukt";
+
+    editEmail.value = "";
+    newPassword.value = "";
+
+    successMessage.value = "Profielgegevens succesvol opgeslagen!";
+    errorMessage.value = "";
+
+  } catch (e) {
+    errorMessage.value = "Opslaan mislukt";
   }
 }
 
@@ -45,7 +62,9 @@ function startEdit(){
 function cancelEdit(){
   isEditing.value = false;
   newPassword.value = "";
+  editEmail.value = "";
   successMessage.value= "";
+  errorMessage.value = "";
 }
 
 </script>
@@ -60,9 +79,8 @@ function cancelEdit(){
   </div>
   <!--v-else-if: this is checked only if the v-if above was false.
    if this condition is true, this element is shown-->
-  <div v-else-if="errorMessage">
-    <p class="error">{{errorMessage}}</p>
-  </div>
+  <p v-if="errorMessage" class="error">{{ errorMessage }}</p>
+
 
   <!--profile-->
   <section class="profile-box">
@@ -73,9 +91,9 @@ function cancelEdit(){
     <!--v-else: this is shown only if all conditions above are false-->
   <p><strong>Gebruikersnaam:</strong> {{ profile?.username }}</p>
   <hr>
-  <p><strong>Email:</strong>{{profile?.email}}</p>
+  <p><strong>Email:</strong> {{profile?.email}}</p>
   <hr>
-  <p><strong>Wachtwoord:</strong>********</p>
+  <p><strong>Wachtwoord:</strong> ********</p>
   <hr>
   <p><strong>Geboortedatum:</strong> {{ profile?.dateOfBirth }}</p>
   <hr>
@@ -89,7 +107,6 @@ function cancelEdit(){
 <div v-else>
   <h2>Bewerk hier uw gegevens</h2>
 
-  <hr>
   <label>Email: </label>
   <input v-model="editEmail" />
   <hr>

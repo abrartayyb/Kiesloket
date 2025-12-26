@@ -32,12 +32,12 @@ export async function updateProfilePage(dto: profileRequestDto ): Promise<profil
       },
       body: JSON.stringify(dto),
     });
-    if (!res.ok){
-      throw new Error('Could not update profile');
-    }
-    return (await res.json()) as profileResponseDto;
+   const data = (await res.json()) as profileResponseDto;
+   console.log("updateProfilePage: status", res.status,"data", data);
+
+   return data;
   } catch (error) {
     console.error('fetch error');
-    return [];
+    return null;
   }
 }
