@@ -27,3 +27,6 @@ Centrale plek om onze documentatie te navigeren.
 
 ## Deployment Documentations
 #### [Configuring service accounts](ConfiguringServiceAccounts.md)
+#### [Deploying to oege](DeployingToOege.md)
+#### [Deployment frontend](DeploymentFrontend.md)
+#### [Deployment backend & XMLParser](DeploymentBackend&XMLParser.md)
