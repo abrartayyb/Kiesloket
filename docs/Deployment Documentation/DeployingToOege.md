@@ -48,3 +48,7 @@ For example, [http://oege.ie.hva.nl:8080/](http://oege.ie.hva.nl:8080/) is a val
 By default your application will probably run over an unsecure connection. This means you need to use a http-connection (without the 's') to connect to Oege. If you get an error about certificates in your browser, try to select your address-bar in the browser and delete the 's' behind http and press enter.
 
 Best practice would be to enable a secure connections. To do this you should find out how to implement a HTTPS connection in your framework.
+
+- Next Step: [Configuring a database for your application](/doc/db/README.md)
+- Previous Step: [Preparing the containers](/doc/general/containers/README.md)
+- [Home](/README.md)
