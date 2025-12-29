@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // eslint-disable-next-line vue/multi-word-component-names
-defineOptions({name: "Navbar"})
+defineOptions({name: "IconNavbar"})
 
 import {SessionService} from '@/service/sessionService'
 import {ref, onMounted} from 'vue'

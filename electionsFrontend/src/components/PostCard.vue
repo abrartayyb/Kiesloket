@@ -60,8 +60,9 @@ async function send() {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin-left: 220px;
-  margin-right: 220px;
+  max-width: 900px;
+  margin: 0 auto;
+  margin-bottom: 10rem;
 }
 
 label {
@@ -107,6 +108,7 @@ button:hover {
 }
 
 .title {
-  padding-left: 220px;
+  max-width: 900px;
+  margin: 2rem auto 1rem;
 }
 </style>

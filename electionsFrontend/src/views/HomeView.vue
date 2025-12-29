@@ -74,6 +74,8 @@ onMounted(async() =>{
   max-width: 1200px;
   padding: 2rem;
   margin: 0 auto;
+  margin-bottom: 25rem;
+
 }
 
 .hero {
