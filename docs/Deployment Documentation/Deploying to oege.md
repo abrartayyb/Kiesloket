@@ -8,14 +8,13 @@ Oege provides you SSH access. SSH access is a secure way to connect to the Oege 
 
 Make sure you connect to host oege.ie.hva.nl on port 22.
 
-![alt text](img/putty.png)
-
+![alt text](image-1.png)
 If this is the first time you connect to Oege, you will be asked to accept a key. Accept this key. Log in with your HvA-Id (but not your HvA-id password), use the password that was send to your e-mail. 
 
 # Installing Docker
 Once the connection is established, you need to install Docker. Read the welcome message for the correct instruction. Copy-paste this instruction and press enter.
 
-![alt text](img/install_docker.png)
+![alt text](image.png)
 
 # Deploying to Oege
 
