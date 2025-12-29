@@ -24,3 +24,6 @@ Centrale plek om onze documentatie te navigeren.
 
 ## User stories overview
 #### [Overview](userstories_overview.md)
+
+## Deployment Documentations
+#### [Configuring service accounts](Configuring service accounts.md)
