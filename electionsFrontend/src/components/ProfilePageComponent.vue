@@ -35,8 +35,9 @@ async function saveProfile() {
       return;
     }
 
-    if (response.returnMessage) {
+    if (response.success === false) {
       errorMessage.value = response.returnMessage;
+      successMessage.value = "";
       return;
     }
     profile.value = await getProfilePage();
@@ -79,11 +80,12 @@ function cancelEdit(){
   </div>
   <!--v-else-if: this is checked only if the v-if above was false.
    if this condition is true, this element is shown-->
-  <p v-if="errorMessage" class="error">{{ errorMessage }}</p>
 
 
   <!--profile-->
   <section class="profile-box">
+    <p v-if="successMessage" class="success">{{successMessage}}</p>
+    <p v-if="errorMessage" class="error">{{ errorMessage }}</p>
 
 
 
@@ -120,7 +122,6 @@ function cancelEdit(){
      <button @click="saveProfile">Opslaan</button>
      <button @click="cancelEdit">Annuleren</button>
    </div>
-   <p v-if="successMessage" class="success">{{successMessage}}</p>
 
  </section>
 </div>
@@ -132,7 +133,7 @@ function cancelEdit(){
   justify-content: center;
   align-items: flex-start;
   padding: 3rem 1rem;
-  background: linear-gradient(135deg, #003366, #0058A8);
+  background: linear-gradient(135deg, #0058A8, #0058A8);
   font-family: 'Segoe UI', sans-serif;
 }
 
@@ -161,16 +162,39 @@ hr {
   margin: 0.75rem 0;
 }
 
+label{
+  display: block;
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
 
+button{
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  border: none;
+  font-weight:600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
 .error{
-  color: red;
-  font-weight: bold;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: #fdecea;
+  color: #b3261e;
+  font-weight: 600;
+  text-align: center;
 }
 
 .success{
-  background-color: green;
-  color: green;
-  font-weight: bold;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: #e6f4ea;
+  color: #1e7f43;
+  font-weight: 600;
+  text-align: center;
 }
 
 </style>
