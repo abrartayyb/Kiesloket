@@ -86,8 +86,9 @@ function cancelEdit(){
   <section class="profile-box">
 
 
+
 <div v-if="!isEditing">
-  <h2>Mijn gegevens</h2>
+  <h2>Mijn profiel</h2>
     <!--v-else: this is shown only if all conditions above are false-->
   <p><strong>Gebruikersnaam:</strong> {{ profile?.username }}</p>
   <hr>
@@ -126,15 +127,40 @@ function cancelEdit(){
 </template>
 <style scoped>
 .profile-container{
-  padding: 2rem;
-  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 1rem;
+  background: linear-gradient(135deg, #003366, #0058A8);
+  font-family: 'Segoe UI', sans-serif;
 }
 
 .profile-box{
-  background: #0058A8;
-  padding: 1.5rem;
-  border-radius: 10px;
+  background: #ffffff;
+  color: #333;
+  width: 100%;
+  max-width: 480px;
+  padding: 2rem;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
+
+.profile-box p{
+  margin: 0.75rem 0;
+  font-size: 0.95rem;
+}
+
+.profile-box strong{
+ color: #003366;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 0.75rem 0;
+}
+
 
 .error{
   color: red;
@@ -142,6 +168,7 @@ function cancelEdit(){
 }
 
 .success{
+  background-color: green;
   color: green;
   font-weight: bold;
 }
