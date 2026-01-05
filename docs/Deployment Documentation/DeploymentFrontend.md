@@ -56,7 +56,7 @@ If this step has not been completed yet, the preparation documentation should be
 
 
 ## 7 Docker image creating
-A Docker image is created locally for he frontend application using a Dockerfile
+A Docker image is created locally for the frontend application using a Dockerfile
 The image contains:
 
 The production build of the frontend
@@ -64,7 +64,7 @@ The Node.js server configuration
 The startup command (npm start)
 
 The Docker image is built locally using:
-`docker build --tag <your-docker-hub-user>/<your-be-app-name>`
+`docker build --tag <your-docker-hub-user>/<your-be-app-name(electionsfrontend for example)>`
 
 ---
 
@@ -86,7 +86,11 @@ To do that:
 
 ## 10 Running the frontend on Oege
 After the image has been published to Docker Hub, the frontend is deployed on Oege.
-First, the frontend image is downloaded from Docker Hub to the Oege server:
+First, log in with the following user:
+username: bosm29
+password: ++47E0GMDgOlIX 
+
+then, the frontend image is downloaded from Docker Hub to the Oege server:
 `docker pull <your-docker-hub-user><your-fe-app-name>`
 
 To ensure that Docker contains keep running after logout, the following commands are executed:
