@@ -22,4 +22,6 @@ public interface UserRepository extends CrudRepository<User, String> {
      * Get User by email, for getting userRole and username
      */
     User getUserByEmail(String Email);
+
+    User findByUsername(String username);
 }

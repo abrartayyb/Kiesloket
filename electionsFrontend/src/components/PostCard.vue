@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import type { PostResponseDto } from '@/dto/response/postResponseDto'
+import type { PostResponseDto } from '@/dto/postResponseDto'
 import { createPost, getPostCards } from '@/service/postCardService'
 
 

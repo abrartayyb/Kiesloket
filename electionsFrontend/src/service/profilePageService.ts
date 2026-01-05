@@ -18,8 +18,8 @@ export async function getProfilePage(): Promise<profileResponseDto>{
     }
     return (await res.json()) as profileResponseDto;
   } catch (error) {
-    console.error('fetch error');
-    return [];
+    console.error('fetch error', error);
+    throw error;
   }
 }
 

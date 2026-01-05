@@ -16,7 +16,7 @@ onMounted(async () => {
   if (data) {
     title.value = data.title
     content.value = data.content
-    publishedAt.value = data.publishedAt
+    publishedAt.value = data.publishingDate
     publishedBy.value = data.publishedBy
   }
 })
@@ -27,7 +27,7 @@ onMounted(async () => {
     <div class="detail-container">
       <h3 class="title">{{ title }}</h3>
       <p class="content">{{ content }}</p>
-      <p class="date">Post datum: {{ publishedAt.slice(0, 10) }}</p>
+      <p class="date">Post datum: {{ publishedAt?.slice(0, 10) ?? '' }}</p>
       <p class="author">Gepubliceerd door: {{ publishedBy }}</p>
     </div>
   </div>

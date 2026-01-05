@@ -28,4 +28,8 @@ public class UserServiceImplementation implements UserServiceInterface {
         return users.get(0).getUserType().toString();
     }
 
+    @Override
+    public User findByUsername(String username) {
+        return userRepository.findByUsername(username);
+    }
 }

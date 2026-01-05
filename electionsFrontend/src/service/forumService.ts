@@ -1,18 +1,20 @@
 // src/services/postService.ts
 
 
+import { API_CONFIG } from '@/config/api.ts'
+
 export interface Post {
   postId: number
   title: string
   content: string
   publishedBy: string
-  publishedAt: string
+  publishingDate: string
 }
 
 
 export async function getAllPosts(): Promise<Post[] | null> {
   try {
-    const res = await fetch('http://localhost:8080/api/GetAllPost')
+    const res = await fetch (`${API_CONFIG.BACKEND_URL}/api/GetAllPost`)
 
     if (!res.ok) {
       console.error('Fetch failed with status:', res.status)
@@ -30,7 +32,7 @@ export async function getAllPosts(): Promise<Post[] | null> {
 
   export async function getPostDetail(postId: string): Promise<Post | null> {
     try {
-      const res = await fetch(`http://localhost:8080/api/showPostPage/${postId}`)
+      const res = await fetch(`${API_CONFIG.BACKEND_URL}/api/showPostPage/${postId}`)
 
       if (!res.ok) {
         console.error('Fetch failed with status:', res.status)
