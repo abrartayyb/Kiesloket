@@ -1,5 +1,4 @@
 <script setup lang="ts">
-
 </script>
 
 <template>
@@ -12,8 +11,7 @@
 
     <nav class="links">
       <a href="/">Home</a>
-      <a href="/profilePage">Profiel</a>
-      <a href="/about">about</a>
+         <a href="/about">about</a>
     </nav>
   </div>
 
