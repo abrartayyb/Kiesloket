@@ -40,6 +40,9 @@ public class Election {
     private List<NationalVotes> nationalVotes = new ArrayList<>();
 
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ElectionInformation> electionInformation = new ArrayList<>();
+
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Municipality> municipality = new ArrayList<>();
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Constituency> constituency = new ArrayList<>();
@@ -108,6 +111,10 @@ public class Election {
 
     public List<NationalVotes> getNationalVotes() {
         return nationalVotes;
+    }
+
+    public List<ElectionInformation> getElectionInformation() {
+        return electionInformation;
     }
 
     public National getNational() {
@@ -182,5 +189,10 @@ public class Election {
     public void addNationalVotes(NationalVotes nv) {
         nv.setElection(this);
         this.nationalVotes.add(nv);
+    }
+
+    public void addElectionInformation(ElectionInformation info) {
+        info.setElection(this);
+        this.electionInformation.add(info);
     }
 }

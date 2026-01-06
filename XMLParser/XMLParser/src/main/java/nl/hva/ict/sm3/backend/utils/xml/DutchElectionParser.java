@@ -38,18 +38,22 @@ public class DutchElectionParser {
     private final CandidateTransformer candidateTransformer;
     private final VotesTransformer resultTransformer;
     private final VotesTransformer nationalVotesTransformer;
+    private final VotesTransformer electionInformationTransformer;
     private final VotesTransformer constituencyVotesTransformer;
     private final VotesTransformer municipalityVotesTransformer;
 
     /**
      * Creates a new instance that will use the provided transformers for transforming the data into the
      * application specific data model.
-     * @param definitionTransformer the transformer that will be called while processing the structure file.
-     * @param candidateTransformer the transformer that will be called while processing the candidate lists files.
-     * @param resultTransformer the transformer that will be called while processing the result file.
-     * @param nationalVotesTransformer the transformer that will be called while processing the national votes file.
-     * @param constituencyVotesTransformer the transformer that will be called while processing the constituency votes files.
-     * @param municipalityVotesTransformer the transformer that will be called while processing the municipality votes files.
+     *
+     * @param definitionTransformer          the transformer that will be called while processing the structure file.
+     * @param candidateTransformer           the transformer that will be called while processing the candidate lists files.
+     * @param resultTransformer              the transformer that will be called while processing the result file.
+     * @param nationalVotesTransformer       the transformer that will be called while processing the national votes file.
+     * @param electionInformationTransformer the transformer that will be called while processing election information
+     *                                       from the national votes metadata.
+     * @param constituencyVotesTransformer   the transformer that will be called while processing the constituency votes files.
+     * @param municipalityVotesTransformer   the transformer that will be called while processing the municipality votes files.
      */
     // TODO See the DutchElectionService for some refactoring hints for this constructor.
     public DutchElectionParser(DefinitionTransformer definitionTransformer,
@@ -57,13 +61,15 @@ public class DutchElectionParser {
                                VotesTransformer resultTransformer,
                                VotesTransformer nationalVotesTransformer,
                                VotesTransformer constituencyVotesTransformer,
-                               VotesTransformer municipalityVotesTransformer) {
+                               VotesTransformer municipalityVotesTransformer,
+                               VotesTransformer electionInformationTransformer) {
         this.definitionTransformer = definitionTransformer;
         this.candidateTransformer = candidateTransformer;
         this.resultTransformer = resultTransformer;
         this.nationalVotesTransformer = nationalVotesTransformer;
         this.constituencyVotesTransformer = constituencyVotesTransformer;
         this.municipalityVotesTransformer = municipalityVotesTransformer;
+        this.electionInformationTransformer = electionInformationTransformer;
     }
 //    public DutchDefinitionParser(DefinitionTransformer definitionTransformer){
 //        this.definitionTransformer = definitionTransformer;
@@ -76,8 +82,7 @@ public class DutchElectionParser {
      *
      * @param electionId the identifier for the of the files that should be processed, for example <i>TK2023</i>.
      * @param folderName The name of the folder that contains the files containing the election data.
-     * @throws IOException in case something goes wrong while reading the file.
-     * @throws XMLStreamException when a file has not the expected format.
+     * @throws IOException        in case something goes wrong while reading the file.
      */
     public void parseResults(String electionId, String folderName) throws IOException, XMLStreamException, ParserConfigurationException, SAXException {
         // TODO replace with proper usage of a logging framework
@@ -87,7 +92,14 @@ public class DutchElectionParser {
         parseFiles(folderName, "Kandidatenlijsten_%s".formatted(electionId), new EMLHandler(candidateTransformer));
 
         parseFiles(folderName, "Resultaat_%s".formatted(electionId), new EMLHandler(resultTransformer));
+
+        // First pass: national votes (parties/candidates, rejected/uncounted, etc.)
         parseFiles(folderName, "Totaaltelling_%s".formatted(electionId), new EMLHandler(nationalVotesTransformer));
+
+        // Second pass: extract election-level information from the same national totals files.
+        if (electionInformationTransformer != null) {
+            parseFiles(folderName, "Totaaltelling_%s".formatted(electionId), new EMLHandler(electionInformationTransformer));
+        }
         parseFiles(folderName, "Telling_%s_kieskring".formatted(electionId), new EMLHandler(constituencyVotesTransformer));
         parseFiles(folderName, "Telling_%s_gemeente".formatted(electionId), new EMLHandler(municipalityVotesTransformer));
     }
