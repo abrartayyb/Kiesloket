@@ -36,7 +36,7 @@ public class DutchResultTransformer implements VotesTransformer, TagAndAttribute
         partyName = electionData.get(REGISTERED_NAME);
         partyId = electionData.get(AFFILIATION_IDENTIFIER_ID);
 
-        log.debug("Party Registerd: {} (ID={})", partyName, partyId);
+        log.debug("Party Registered: {} (ID={})", partyName, partyId);
     }
     @Override
     public void registerCandidateVotes(boolean aggregated, Map<String, String> electionData) {
