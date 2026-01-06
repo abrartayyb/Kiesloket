@@ -44,7 +44,7 @@ onMounted(async() =>{
       </div>
     </div>
     <div class="top-three">
-      <h2>Top 3 per kieskring</h2>
+      <h2>Overzicht van de top partijen per kieskring</h2>
 
       <div v-if="Object.keys(topThree).length">
         <div class="contest-block">
@@ -68,13 +68,14 @@ onMounted(async() =>{
 <style scoped>
 
 .grid {
-  display: grid;
   grid-template-columns: 1.3fr 1fr;
   gap: 2rem;
   max-width: 1200px;
   padding: 2rem;
   margin: 0 auto;
-  margin-bottom: 25rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 
 }
 
