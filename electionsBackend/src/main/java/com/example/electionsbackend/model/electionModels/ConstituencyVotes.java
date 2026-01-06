@@ -3,14 +3,14 @@ package com.example.electionsbackend.model.electionModels;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name= "constituency_votes")
+@Table(name = "constituency_votes")
 public class ConstituencyVotes {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name= "party_id")
+    @JoinColumn(name = "party_id")
     private Party party;
     private int votes;
     private String contestName;
@@ -29,8 +29,6 @@ public class ConstituencyVotes {
     public ConstituencyVotes() {
     }
 
-
-
     public long getId() {
         return id;
     }
@@ -43,9 +41,13 @@ public class ConstituencyVotes {
         return votes;
     }
 
-    public String getContestName() { return contestName;}
+    public String getContestName() {
+        return contestName;
+    }
 
-    public void setContestName(String contestName) {this.contestName = contestName;}
+    public void setContestName(String contestName) {
+        this.contestName = contestName;
+    }
 
     public void setParty(Party party) {
         this.party = party;
@@ -58,6 +60,7 @@ public class ConstituencyVotes {
     public Election getElection() {
         return this.election;
     }
+
     public void setElection(Election election) {
         this.election = election;
     }

@@ -7,16 +7,15 @@ import jakarta.persistence.*;
 @Table(name = "municipality",
         uniqueConstraints = @UniqueConstraint(columnNames = {"election_id", "name"}))
 public class Municipality {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;  // Changed from regionNumber
+    private Long id;
 
-    private long regionNumber;  // Now just a field
+    private long regionNumber;
     private String name;
 
     @ManyToOne
-    @JoinColumn(name = "constituency_id") // FK to Constituency
+    @JoinColumn(name = "constituency_id")
     @JsonBackReference
     private Constituency constituency;
 
@@ -24,7 +23,8 @@ public class Municipality {
     @JoinColumn(name = "election_id")
     private Election election;
 
-    public Municipality() {}
+    public Municipality() {
+    }
 
     public Municipality(String name, Constituency constituency, long regionNumber) {
         this.name = name;
@@ -33,17 +33,39 @@ public class Municipality {
     }
 
     // Getters and setters
-    public Long getId() { return id; }
+    public Long getId() {
+        return id;
+    }
 
-    public long getRegionNumber() { return regionNumber; }
-    public void setRegionNumber(long regionNumber) { this.regionNumber = regionNumber; }
+    public long getRegionNumber() {
+        return regionNumber;
+    }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public void setRegionNumber(long regionNumber) {
+        this.regionNumber = regionNumber;
+    }
 
-    public Constituency getConstituency() { return constituency; }
-    public void setConstituency(Constituency constituency) { this.constituency = constituency; }
+    public String getName() {
+        return name;
+    }
 
-    public Election getElection() { return election; }
-    public void setElection(Election election) { this.election = election; }
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Constituency getConstituency() {
+        return constituency;
+    }
+
+    public void setConstituency(Constituency constituency) {
+        this.constituency = constituency;
+    }
+
+    public Election getElection() {
+        return election;
+    }
+
+    public void setElection(Election election) {
+        this.election = election;
+    }
 }

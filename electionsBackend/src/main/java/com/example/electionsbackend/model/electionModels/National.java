@@ -12,7 +12,6 @@ import java.util.List;
         uniqueConstraints = @UniqueConstraint(columnNames = {"election_id", "name"}))
 
 public class National {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
@@ -22,31 +21,39 @@ public class National {
     @JsonBackReference
     private Election election;
 
-
     private String name;
     @OneToMany(mappedBy = "national", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
 
     private List<Constituency> constituencies = new ArrayList<>();
 
-    public National() {}
+    public National() {
+    }
 
     public National(String name) {
         this.name = name;
     }
 
     // Getters and setters
-    public long getId() { return id; }
-
-    public void setId(long id) { this.id = id; }
-
-
-    public String getName() { return name; }
-
-    public void setName(String name) {     this.name = (name != null) ? name : "UNKNOWN";
+    public long getId() {
+        return id;
     }
 
-    public List<Constituency> getConstituencies() { return constituencies; }
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = (name != null) ? name : "UNKNOWN";
+    }
+
+    public List<Constituency> getConstituencies() {
+        return constituencies;
+    }
 
     public void setConstituencies(List<Constituency> constituencies) {
         this.constituencies = constituencies;
@@ -61,6 +68,7 @@ public class National {
         constituencies.remove(constituency);
         constituency.setNational(null);
     }
+
     public Election getElection() {
         return election;
     }

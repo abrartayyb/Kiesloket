@@ -11,13 +11,10 @@ import java.util.List;
 @Table(name = "party",
         uniqueConstraints = @UniqueConstraint(columnNames = {"election_id", "name"}))
 public class Party {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-
     private long partyId;
-
     private long affiliationId;
     private String name;
 

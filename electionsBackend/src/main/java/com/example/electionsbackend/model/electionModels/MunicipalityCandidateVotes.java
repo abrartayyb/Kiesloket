@@ -5,7 +5,6 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "municipality_candidate_votes")
 public class MunicipalityCandidateVotes {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
@@ -22,7 +21,7 @@ public class MunicipalityCandidateVotes {
     private long votes;
 
     private String pollingStation;
-    
+
     public MunicipalityCandidateVotes() {
     }
 

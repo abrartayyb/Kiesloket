@@ -19,17 +19,22 @@ public class Election {
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Result> result = new ArrayList<>();
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Candidate> candidate = new ArrayList<>();
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ConstituencyVotes> constituencyVotes = new ArrayList<>();
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MunicipalityPartyVotes> municipalityPartyVotes = new ArrayList<>();
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MunicipalityCandidateVotes> municipalityCandidateVotes = new ArrayList<>();
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<com.example.electionsbackend.model.electionModels.PollingStationPartyVotes> PollingStationPartyVotes = new ArrayList<>();
+    private List<PollingStationPartyVotes> PollingStationPartyVotes = new ArrayList<>();
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<com.example.electionsbackend.model.electionModels.PollingStationCandidateVotes> PollingStationCandidateVotes = new ArrayList<>();
+    private List<PollingStationCandidateVotes> PollingStationCandidateVotes = new ArrayList<>();
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<NationalVotes> nationalVotes = new ArrayList<>();
+
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ElectionInformation> electionInformation = new ArrayList<>();
 
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Municipality> municipality = new ArrayList<>();
@@ -62,6 +67,10 @@ public class Election {
         this.id = id;
     }
 
+    public List<Candidate> getCandidates() {
+        return candidate;
+    }
+
     public List<Result> getResult() {
         return result;
     }
@@ -86,16 +95,20 @@ public class Election {
         return municipalityCandidateVotes;
     }
 
-    public List<com.example.electionsbackend.model.electionModels.PollingStationCandidateVotes> getPollingStationCandidateVotes() {
+    public List<PollingStationCandidateVotes> getPollingStationCandidateVotes() {
         return PollingStationCandidateVotes;
     }
 
-    public List<com.example.electionsbackend.model.electionModels.PollingStationPartyVotes> getPollingStationPartyVotes() {
+    public List<PollingStationPartyVotes> getPollingStationPartyVotes() {
         return PollingStationPartyVotes;
     }
 
     public List<NationalVotes> getNationalVotes() {
         return nationalVotes;
+    }
+
+    public List<ElectionInformation> getElectionInformation() {
+        return electionInformation;
     }
 
     public National getNational() {
@@ -157,12 +170,12 @@ public class Election {
 
     }
 
-    public void addPollingStationPartyVotes(com.example.electionsbackend.model.electionModels.PollingStationPartyVotes pvpv) {
+    public void addPollingStationPartyVotes(PollingStationPartyVotes pvpv) {
         pvpv.setElection(this);
         this.PollingStationPartyVotes.add(pvpv);
     }
 
-    public void addPollingStationCandidateVotes(com.example.electionsbackend.model.electionModels.PollingStationCandidateVotes pvcv) {
+    public void addPollingStationCandidateVotes(PollingStationCandidateVotes pvcv) {
         pvcv.setElection(this);
         this.PollingStationCandidateVotes.add(pvcv);
     }
@@ -170,5 +183,10 @@ public class Election {
     public void addNationalVotes(NationalVotes nv) {
         nv.setElection(this);
         this.nationalVotes.add(nv);
+    }
+
+    public void addElectionInformation(ElectionInformation info) {
+        info.setElection(this);
+        this.electionInformation.add(info);
     }
 }

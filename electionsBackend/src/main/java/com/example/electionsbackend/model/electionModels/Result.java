@@ -14,29 +14,24 @@ public class Result {
     private String localityName;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name ="election_id")
+    @JoinColumn(name = "election_id")
     private Election election;
-
-
-
 
     public Result(String partyName, String firstName, String lastName, String localityName) {
         this.partyName = partyName;
         this.firstName = firstName;
         this.lastName = lastName;
         this.localityName = localityName;
-
-
     }
 
-    public Result(){}
+    public Result() {
+    }
 
     public Result(String partyName) {
     }
 
     public Result(String firstName, String lastName, String localityName) {
     }
-
 
     public long getId() {
         return id;
@@ -77,11 +72,8 @@ public class Result {
     public Election getElection() {
         return election;
     }
+
     public void setElection(Election election) {
         this.election = election;
     }
-
-
-
-
 }

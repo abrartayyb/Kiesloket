@@ -54,7 +54,6 @@ public class MunicipalityPartyVotes {
         this.municipality = municipality;
     }
 
-
     public long getVotes() {
         return votes;
     }

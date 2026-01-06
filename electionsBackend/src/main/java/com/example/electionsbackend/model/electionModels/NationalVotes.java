@@ -11,7 +11,6 @@ import jakarta.persistence.ManyToOne;
 
 @Entity
 public class NationalVotes {
-    // generated id
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -27,16 +26,13 @@ public class NationalVotes {
     private Election election;
 
     // Store party ID directly as a Long (affiliation ID from XML)
-    // This stores the party's affiliation ID, not the database primary key
     @Column(name = "party_id", nullable = true)
     private Long partyId;
 
-    // candidate id, currently does not exist so can't be joined -- candidateIs
-    // shortcode
+    // candidate shortcode
     @Column(name = "candidateId")
     private String candidateId;
 
-    // amount of votes
     @Column(name = "totalVotes")
     private Long totalVotes;
 
