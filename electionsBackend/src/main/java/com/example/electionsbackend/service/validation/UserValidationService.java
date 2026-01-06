@@ -5,6 +5,9 @@ import com.example.electionsbackend.dto.response.SignUpResponseDto;
 import com.example.electionsbackend.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
+/**
+ * Britt wrote these methods, I just added them here so others can implement them.
+ */
 @Service
 public class UserValidationService {
 
@@ -66,6 +69,22 @@ public class UserValidationService {
 
         // All password checks passed
         return null; // password is correct
+    }
+
+    /**
+     * Hash password using Argon
+     * Note to self: Spring security not allowed.
+     */
+    public String hashPassword(String plainTextPassword) {
+        de.mkammerer.argon2.Argon2 argon2 = de.mkammerer.argon2.Argon2Factory.create();
+        try {
+            // Use the newer method with char array
+            char[] passwordChars = plainTextPassword.toCharArray();
+            return argon2.hash(3, 65536, 1, passwordChars);
+        } finally {
+            // Wipe the password from memory for security
+            argon2.wipeArray(plainTextPassword.toCharArray());
+        }
     }
 
 }

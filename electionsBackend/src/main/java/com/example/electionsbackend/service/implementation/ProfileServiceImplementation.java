@@ -107,10 +107,14 @@ public class ProfileServiceImplementation implements ProfileServiceInterface {
         // update password
         if(dto.getPassword() !=null && !dto.getPassword().isBlank()){
             String passwordError = userValidationService.checkPassword(dto.getPassword());
+
+            if(Boolean.parseBoolean(userValidationService.hashPassword(dto.getPassword()))){
+                return new ProfileResponseDto(passwordError);
+            }
             if(passwordError !=null){
                 return new ProfileResponseDto(passwordError);
             }
-            user.setPassword(hashPassword(dto.getPassword()));
+            user.setPassword((dto.getPassword()));
         }
 
         // save all changes to the database
@@ -126,27 +130,5 @@ public class ProfileServiceImplementation implements ProfileServiceInterface {
 
 
     }
-
-    /*
-    * ref: https://www.baeldung.com/sha-256-hashing-java
-    * */
-    // This method turns a normal password into a secure hashed version
-    private String hashPassword(String password) {
-        try {
-            // MessageDigest is a built-in java tool used to create hashes, like sha 256
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-           // a byte is a list of small numbers that represent data
-            // here we convert the password text into (numbers)bytes and hash them
-            byte[] hashedPassword = messageDigest.digest(password.getBytes(StandardCharsets.UTF_8));
-           // Base64 turns the byte[] (raw data) into a readable string so we can store it in the database
-            // getEncoder gives us the tool to do that.
-            return Base64.getEncoder().encodeToString(hashedPassword);
-        } catch (Exception e) {
-            throw new RuntimeException("Error hashing password",e);
-        }
-    }
-
-
-
 
 }
