@@ -1,17 +1,25 @@
 <script setup lang="ts">
 import {RouterView} from 'vue-router'
-import Navbar from "@/components/icons/Navbar.vue";
+import IconNavbar from "@/components/icons/IconNavbar.vue";
+import IconFooter from "@/components/icons/IconFooter.vue";
 </script>
 
 <template>
-  <Navbar/>
-  <RouterView/>
+  <IconNavbar/>
+  <main class="main-content">
+    <RouterView/>
+  </main>
+  <IconFooter/>
+
 </template>
 
 <style scoped>
 header {
   line-height: 1.5;
   max-height: 100vh;
+}
+.main-content {
+  flex: 1;
 }
 
 .logo {

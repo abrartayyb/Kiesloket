@@ -16,7 +16,7 @@ public class ProfileResponseDto {
         this.dateOfBirth = dateOfBirth;
         this.role = role;
         this.success = true;
-        this.returnMessage = "profile loaded successfully";
+        this.returnMessage = "profielgegevens succesvol opgeslagen!";
 
 
     }

@@ -22,3 +22,22 @@ export async function getProfilePage(): Promise<profileResponseDto>{
     throw error;
   }
 }
+
+export async function updateProfilePage(dto: profileRequestDto ): Promise<profileResponseDto | null>{
+  try{
+    const res = await authenticatedFetch(`${API_CONFIG.BACKEND_URL}/api/profile/update`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(dto),
+    });
+   const data = (await res.json()) as profileResponseDto;
+   console.log("updateProfilePage: status", res.status,"data", data);
+
+   return data;
+  } catch (error) {
+    console.error('fetch error');
+    return null;
+  }
+}
