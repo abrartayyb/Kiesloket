@@ -1,9 +1,9 @@
 package com.example.electionsbackend.service.validation;
 
-import com.example.electionsbackend.dto.request.SignUpRequestDto;
-import com.example.electionsbackend.dto.response.SignUpResponseDto;
 import com.example.electionsbackend.repository.UserRepository;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
 
 /**
  * Britt wrote these methods, I just added them here so others can implement them.
@@ -85,6 +85,12 @@ public class UserValidationService {
             // Wipe the password from memory for security
             argon2.wipeArray(plainTextPassword.toCharArray());
         }
+    }
+
+    public java.sql.Date generateExpiryDate(String password) {
+        LocalDateTime expiryDateTime = LocalDateTime.now().plusDays(90);
+        // Convert LocalDateTime to sql.Date properly
+        return java.sql.Date.valueOf(expiryDateTime.toLocalDate());
     }
 
 }

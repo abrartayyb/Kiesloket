@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.time.LocalDate;
 import java.util.Base64;
 
 @Service
@@ -108,13 +109,16 @@ public class ProfileServiceImplementation implements ProfileServiceInterface {
         if(dto.getPassword() !=null && !dto.getPassword().isBlank()){
             String passwordError = userValidationService.checkPassword(dto.getPassword());
 
-            if(Boolean.parseBoolean(userValidationService.hashPassword(dto.getPassword()))){
-                return new ProfileResponseDto(passwordError);
-            }
             if(passwordError !=null){
                 return new ProfileResponseDto(passwordError);
             }
-            user.setPassword((dto.getPassword()));
+
+            // hash with Argon2
+            user.setPassword(userValidationService.hashPassword(dto.getPassword()));
+
+            // update expiry date
+            user.setPasswordExpiresAt(userValidationService.generateExpiryDate(dto.getPassword()));
+
         }
 
         // save all changes to the database
