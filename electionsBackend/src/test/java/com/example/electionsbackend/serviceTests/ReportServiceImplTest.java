@@ -65,38 +65,43 @@ class ReportServiceImplTest {
 
             when(commentRepository.getCommentByCommentId(1)).thenReturn(comment);
             when(userRepository.findByUsername("TestUser")).thenReturn(user);
+            when(reportRepository.save(any(Report.class)))
+                    .thenAnswer(invocation -> invocation.getArgument(0));
 
             // Act
-            boolean result = reportService.saveReport(dto, dto.getCommentId(), "TestUser");
+            Report result = reportService.saveReport(dto, dto.getCommentId(), "TestUser");
 
             // Assert
-            assertTrue(result);
+            assertNotNull(result);
+            assertEquals(comment, result.getComment());
+            assertEquals(user, result.getUser());
+            assertEquals("Inappropriate comment", result.getReportContent());
+            assertEquals(SPAM, result.getReportReason());
+
             verify(reportRepository, times(1)).save(any(Report.class));
         }
 
+
         @Test
-        @DisplayName("Should fail to save report when comment does not exist")
+        @DisplayName("Should return null when comment does not exist")
         void shouldFailWhenCommentNotFound() {
             NewReportDto dto = new NewReportDto();
             dto.setCommentId(1);
-            dto.setReportContent("Inappropriate comment");
-            dto.setReportReason(SPAM);
 
             when(commentRepository.getCommentByCommentId(1)).thenReturn(null);
 
-            boolean result = reportService.saveReport(dto, dto.getCommentId(), "TestUser");
+            Report result = reportService.saveReport(dto, dto.getCommentId(), "TestUser");
 
-            assertFalse(result);
+            assertNull(result);
             verify(reportRepository, never()).save(any());
         }
 
+
         @Test
-        @DisplayName("Should fail to save report when user does not exist")
+        @DisplayName("Should return null when user does not exist")
         void shouldFailWhenUserNotFound() {
             NewReportDto dto = new NewReportDto();
             dto.setCommentId(1);
-            dto.setReportContent("Inappropriate comment");
-            dto.setReportReason(SPAM);
 
             Comment comment = new Comment();
             comment.setCommentId(1);
@@ -104,26 +109,26 @@ class ReportServiceImplTest {
             when(commentRepository.getCommentByCommentId(1)).thenReturn(comment);
             when(userRepository.findByUsername("TestUser")).thenReturn(null);
 
-            boolean result = reportService.saveReport(dto, dto.getCommentId(), "TestUser");
+            Report result = reportService.saveReport(dto, dto.getCommentId(), "TestUser");
 
-            assertFalse(result);
+            assertNull(result);
             verify(reportRepository, never()).save(any());
         }
 
         @Test
-        @DisplayName("Should handle exceptions and return false")
+        @DisplayName("Should return null when exception occurs")
         void shouldHandleException() {
             NewReportDto dto = new NewReportDto();
             dto.setCommentId(1);
-            dto.setReportContent("Inappropriate comment");
-            dto.setReportReason(SPAM);
 
-            when(commentRepository.getCommentByCommentId(1)).thenThrow(new RuntimeException("DB error"));
+            when(commentRepository.getCommentByCommentId(1))
+                    .thenThrow(new RuntimeException("DB error"));
 
-            boolean result = reportService.saveReport(dto, dto.getCommentId(), "TestUser");
+            Report result = reportService.saveReport(dto, dto.getCommentId(), "TestUser");
 
-            assertFalse(result);
+            assertNull(result);
             verify(reportRepository, never()).save(any());
         }
+
     }
 }

@@ -37,8 +37,8 @@ public class ReportController {
      *
      * @return success
      */
-    @PostMapping("/createReport")
-    public ResponseEntity<?> createReport(
+    @PostMapping("/reports")
+    public ResponseEntity<Report> createReport(
             @Valid @RequestBody NewReportDto dto,
             @RequestHeader("Authorization") String token) {
 
@@ -46,18 +46,23 @@ public class ReportController {
                 authenticationUtils.authenticateUser(token);
 
         if (!authResult.isAuthenticated()) {
-            return authResult.getErrorResponse();
+            return ResponseEntity.status(401).build();
         }
-
 
         User user = authResult.getUser();
-        String username = user.getUsername();
-        boolean saved = reportService.saveReport(dto, dto.getCommentId(), username);
 
-        if (!saved) {
-            return ResponseEntity.badRequest().body("Failed to create report");
+        Report report = reportService.saveReport(
+                dto,
+                dto.getCommentId(),
+                user.getUsername()
+        );
+
+        if (report == null) {
+            return ResponseEntity.badRequest().build();
         }
 
-        return ResponseEntity.status(201).body("Report created successfully");
+        return ResponseEntity
+                .status(201)
+                .body(report);
     }
 }

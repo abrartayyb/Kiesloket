@@ -1,5 +1,6 @@
 import {authenticatedFetch} from "@/service/sessionService.ts";
 import {API_CONFIG} from '@/config/api'
+import type { NewReportDto } from '@/dto/request/NewReportDto.ts'
 
 export class ReportService {
   /**
@@ -12,7 +13,7 @@ export class ReportService {
     }
 
     const response = await authenticatedFetch(
-      `${API_CONFIG.BACKEND_URL}/api/createReport`,
+      `${API_CONFIG.BACKEND_URL}/api/reports`,
       {
         method: 'POST',
         headers: {
