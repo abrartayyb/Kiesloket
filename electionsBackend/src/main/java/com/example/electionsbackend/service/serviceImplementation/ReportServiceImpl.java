@@ -36,16 +36,16 @@ public class ReportServiceImpl implements IReportService {
      * @return success and saves report to the database.
      */
     @Override
-    public boolean saveReport(NewReportDto reportDto, Integer commentId, String username) {
+    public Report saveReport(NewReportDto reportDto, Integer commentId, String username) {
         try {
             Comment comment = commentRepository.getCommentByCommentId(commentId);
             if (comment == null) {
-                return false;
+                return null;
             }
 
             User user = userRepository.findByUsername(username);
             if (user == null) {
-                return false;
+                return null;
             }
 
             Report report = new Report();
@@ -54,11 +54,10 @@ public class ReportServiceImpl implements IReportService {
             report.setReportContent(reportDto.getReportContent());
             report.setReportReason(reportDto.getReportReason());
 
-            reportRepository.save(report);
-            return true;
+            return reportRepository.save(report);
 
         } catch (Exception e) {
-            return false;
+            return null;
         }
     }
 

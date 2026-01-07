@@ -13,5 +13,5 @@ import java.util.List;
  * @Author Michel Bos
  */
 public interface IReportService {
-    public boolean saveReport(NewReportDto reportDto, Integer commentId, String username );
+    public Report saveReport(NewReportDto reportDto, Integer commentId, String username );
 }

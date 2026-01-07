@@ -1,6 +1,8 @@
 package com.example.electionsbackend.controllerTests;
 
+import com.example.electionsbackend.controller.ReportController;
 import com.example.electionsbackend.dto.request.NewReportDto;
+import com.example.electionsbackend.model.Report;
 import com.example.electionsbackend.model.User;
 import com.example.electionsbackend.service.serviceInterface.IReportService;
 import com.example.electionsbackend.util.AuthenticationUtils;
@@ -27,7 +29,7 @@ class ReportControllerTest {
     private IReportService reportService;
 
     @InjectMocks
-    private com.example.electionsbackend.controller.ReportController reportController;
+    private ReportController reportController;
 
     @BeforeEach
     void setUp() {
@@ -50,26 +52,32 @@ class ReportControllerTest {
             User mockUser = new User();
             mockUser.setUsername("TestUser");
 
-            AuthenticationUtils.AuthenticationResult authResult = mock(AuthenticationUtils.AuthenticationResult.class);
+            Report mockReport = new Report();
+            mockReport.setReportContent(dto.getReportContent());
+            mockReport.setReportReason(dto.getReportReason());
+            mockReport.setUser(mockUser);
 
+            // Mock authentication
+            AuthenticationUtils.AuthenticationResult authResult = mock(AuthenticationUtils.AuthenticationResult.class);
             when(authResult.isAuthenticated()).thenReturn(true);
             when(authResult.getUser()).thenReturn(mockUser);
-            when(authResult.getErrorResponse()).thenReturn(null);
-
             when(authenticationUtils.authenticateUser("validToken")).thenReturn(authResult);
-            when(reportService.saveReport(dto, dto.getCommentId(), "TestUser")).thenReturn(true);
+
+            // Mock reportService
+            when(reportService.saveReport(dto, dto.getCommentId(), "TestUser")).thenReturn(mockReport);
 
             // Act
-            ResponseEntity<?> response = reportController.createReport(dto, "validToken");
+            ResponseEntity<Report> response = reportController.createReport(dto, "validToken");
 
             // Assert
             assertEquals(201, response.getStatusCodeValue());
-            assertEquals("Report created successfully", response.getBody());
+            assertEquals(mockReport, response.getBody());
         }
 
         @Test
         @DisplayName("Should return 400 when report fails to save")
         void shouldReturn400WhenReportFails() {
+            // Arrange
             NewReportDto dto = new NewReportDto();
             dto.setCommentId(1);
             dto.setReportContent("Offensive content");
@@ -79,43 +87,42 @@ class ReportControllerTest {
             mockUser.setUsername("TestUser");
 
             AuthenticationUtils.AuthenticationResult authResult = mock(AuthenticationUtils.AuthenticationResult.class);
-
             when(authResult.isAuthenticated()).thenReturn(true);
             when(authResult.getUser()).thenReturn(mockUser);
-            when(authResult.getErrorResponse()).thenReturn(null);
-
             when(authenticationUtils.authenticateUser("validToken")).thenReturn(authResult);
-            when(reportService.saveReport(dto, dto.getCommentId(), "TestUser")).thenReturn(false);
 
-            ResponseEntity<?> response = reportController.createReport(dto, "validToken");
+            // Service returns null to simulate failure
+            when(reportService.saveReport(dto, dto.getCommentId(), "TestUser")).thenReturn(null);
 
+            // Act
+            ResponseEntity<Report> response = reportController.createReport(dto, "validToken");
+
+            // Assert
             assertEquals(400, response.getStatusCodeValue());
-            assertEquals("Failed to create report", response.getBody());
+            assertNull(response.getBody());
         }
 
         @Test
-        @DisplayName("Should return unauthorized when token is invalid")
+        @DisplayName("Should return 401 when token is invalid")
         void shouldReturnUnauthorizedWhenTokenInvalid() {
+            // Arrange
             NewReportDto dto = new NewReportDto();
             dto.setCommentId(1);
             dto.setReportContent("Offensive content");
             dto.setReportReason(SPAM);
 
-            // Mock AuthenticationResult
             AuthenticationUtils.AuthenticationResult authResult = mock(AuthenticationUtils.AuthenticationResult.class);
             when(authResult.isAuthenticated()).thenReturn(false);
-            when(authResult.getUser()).thenReturn(null);
-
-            ResponseEntity errorResponse = ResponseEntity.status(401).body("Unauthorized");
-            when(authResult.getErrorResponse()).thenReturn(errorResponse);
+            when(authResult.getErrorResponse()).thenReturn(ResponseEntity.status(401).build());
 
             when(authenticationUtils.authenticateUser("invalidToken")).thenReturn(authResult);
 
-            ResponseEntity<?> response = reportController.createReport(dto, "invalidToken");
+            // Act
+            ResponseEntity<Report> response = reportController.createReport(dto, "invalidToken");
 
+            // Assert
             assertEquals(401, response.getStatusCodeValue());
-            assertEquals("Unauthorized", response.getBody());
+            assertNull(response.getBody());
         }
-
     }
 }
