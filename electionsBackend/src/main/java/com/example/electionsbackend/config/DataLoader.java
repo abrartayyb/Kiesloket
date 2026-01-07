@@ -1,7 +1,7 @@
 package com.example.electionsbackend.config;
 
-import com.example.electionsbackend.model.Party;
-import com.example.electionsbackend.repository.PartyRepository;
+import com.example.electionsbackend.model.PartyInformation;
+import com.example.electionsbackend.repository.PartyInformationalRepository;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.boot.CommandLineRunner;
@@ -13,23 +13,23 @@ import java.util.List;
 @Component
 public class DataLoader implements CommandLineRunner {
 
-    private final PartyRepository partyRepository;
+    private final PartyInformationalRepository partyInformationalRepository;
 
-    public DataLoader(PartyRepository partyRepository) {
-        this.partyRepository = partyRepository;
+    public DataLoader(PartyInformationalRepository partyInformationalRepository) {
+        this.partyInformationalRepository = partyInformationalRepository;
     }
 
     @Override
     public void run(String... args) throws Exception {
-        if (partyRepository.count() == 0) {
+        if (partyInformationalRepository.count() == 0) {
             ObjectMapper mapper = new ObjectMapper();
-            TypeReference<List<Party>> typeReference = new TypeReference<>() {
+            TypeReference<List<PartyInformation>> typeReference = new TypeReference<>() {
             };
             InputStream inputStream = getClass().getResourceAsStream("/JsonFiles/partijen.json");
 
             try {
-                List<Party> parties = mapper.readValue(inputStream, typeReference);
-                partyRepository.saveAll(parties);
+                List<PartyInformation> parties = mapper.readValue(inputStream, typeReference);
+                partyInformationalRepository.saveAll(parties);
                 System.out.println(parties.size() + " partijen geladen in de database.");
             } catch (Exception e) {
                 System.err.println("Fout bij laden JSON: " + e.getMessage());

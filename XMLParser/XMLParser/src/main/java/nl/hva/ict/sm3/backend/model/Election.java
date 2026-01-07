@@ -25,6 +25,8 @@ public class Election {
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Result> result = new ArrayList<>();
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Candidate> candidate = new ArrayList<>();
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ConstituencyVotes> constituencyVotes = new ArrayList<>();
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MunicipalityPartyVotes> municipalityPartyVotes = new ArrayList<>();
@@ -36,6 +38,9 @@ public class Election {
     private List<PollingStationCandidateVotes> PollingStationCandidateVotes = new ArrayList<>();
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<NationalVotes> nationalVotes = new ArrayList<>();
+
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ElectionInformation> electionInformation = new ArrayList<>();
 
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Municipality> municipality = new ArrayList<>();
@@ -66,6 +71,10 @@ public class Election {
 
     public void setId(String id) {
         this.id = id;
+    }
+
+    public List<Candidate> getCandidates() {
+        return candidate;
     }
 
     public List<Result> getResult() {
@@ -102,6 +111,10 @@ public class Election {
 
     public List<NationalVotes> getNationalVotes() {
         return nationalVotes;
+    }
+
+    public List<ElectionInformation> getElectionInformation() {
+        return electionInformation;
     }
 
     public National getNational() {
@@ -176,5 +189,10 @@ public class Election {
     public void addNationalVotes(NationalVotes nv) {
         nv.setElection(this);
         this.nationalVotes.add(nv);
+    }
+
+    public void addElectionInformation(ElectionInformation info) {
+        info.setElection(this);
+        this.electionInformation.add(info);
     }
 }

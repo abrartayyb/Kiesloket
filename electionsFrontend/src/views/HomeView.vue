@@ -49,10 +49,10 @@ onMounted(async() =>{
 
           <ul>
             <li
-              v-for="party in topThree[Object.keys(topThree)[activeIndex % Object.keys(topThree).length]]"
-              :key="party.partyName"
+              v-for="partyInformation in topThree[Object.keys(topThree)[activeIndex % Object.keys(topThree).length]]"
+              :key="partyInformation.partyName"
             >
-              {{ party.partyName }} - {{ party.votes }} stemmen
+              {{ partyInformation.partyName }} - {{ partyInformation.votes }} stemmen
             </li>
           </ul>
         </div>

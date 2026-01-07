@@ -1,13 +1,20 @@
 package nl.hva.ict.sm3.backend.utils.xml;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
-
-import java.util.*;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-@Disabled("diabled it because it was giving errors everytime i install maven.")
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+
+@Disabled("disabled it because it was giving errors everytime i install maven.")
 
 abstract class AbstractParserTests {
     protected TestTransformer transformer;
@@ -74,6 +81,7 @@ abstract class AbstractParserTests {
         transformer = new TestTransformer();
 
         electionProcessor = new nl.hva.ict.sm3.backend.utils.xml.DutchElectionParser(
+                transformer,
                 transformer,
                 transformer,
                 transformer,

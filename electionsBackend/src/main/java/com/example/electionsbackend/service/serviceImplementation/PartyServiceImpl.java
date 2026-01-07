@@ -1,7 +1,7 @@
 package com.example.electionsbackend.service.serviceImplementation;
 
-import com.example.electionsbackend.model.Party;
-import com.example.electionsbackend.repository.PartyRepository;
+import com.example.electionsbackend.model.PartyInformation;
+import com.example.electionsbackend.repository.PartyInformationalRepository;
 import com.example.electionsbackend.service.serviceInterface.IPartyService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,21 +20,21 @@ import java.util.Optional;
 public class PartyServiceImpl implements IPartyService {
 
     @Autowired
-    private PartyRepository partyRepository;
+    private PartyInformationalRepository partyInformationalRepository;
 
     @Override
-    public Party saveParty(Party party) {
-        return partyRepository.save(party);
+    public PartyInformation saveParty(PartyInformation partyInformation) {
+        return partyInformationalRepository.save(partyInformation);
     }
 
     @Override
-    public List<Party> getLatestParties() {
-        return partyRepository.findAll();
+    public List<PartyInformation> getLatestParties() {
+        return partyInformationalRepository.findAll();
     }
 
     @Override
-    public Party getPartyById(int id) {
-        Optional<Party> optional = partyRepository.findByPartyId(id);
+    public PartyInformation getPartyById(int id) {
+        Optional<PartyInformation> optional = partyInformationalRepository.findByPartyId(id);
         if(optional.isPresent()){
             return optional.get();
         } else {
@@ -43,13 +43,13 @@ public class PartyServiceImpl implements IPartyService {
     }
 
     @Override
-    public void updateParty(Party party) {
-        partyRepository.save(party);
+    public void updateParty(PartyInformation partyInformation) {
+        partyInformationalRepository.save(partyInformation);
     }
 
     @Override
     public void deleteParty(int id) {
-        partyRepository.delete(getPartyById(id));
+        partyInformationalRepository.delete(getPartyById(id));
     }
 
 }

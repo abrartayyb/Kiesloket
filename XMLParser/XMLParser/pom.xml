@@ -63,6 +63,13 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- Add H2 for tests using an in-memory datasource -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
+        </dependency>
+
         <!-- Swagger endpoint documentation -->
         <dependency>
             <groupId>org.springdoc</groupId>
