@@ -34,11 +34,8 @@ onMounted(async() =>{
         en ontdek alles over de deelnemende partijen.
         Deel je mening, vergelijk standpunten en neem een kijkje in het forum. </p>
       <div class="links">
-        <RouterLink to="/uitslagen" class="btn">Nieuwe Uitslagen</RouterLink>
-        <RouterLink to="/partijen" class="btn">Partijen</RouterLink>
         <RouterLink to="/municipalityMap" class="btn">Gemeente kaart</RouterLink>
         <RouterLink to="/forum" class="btn">Forum</RouterLink>
-        <RouterLink to="/keuzehelper" class="btn">Keuzehelper</RouterLink>
         <RouterLink to="/post" class="btn">Posten</RouterLink>
         <RouterLink to="/partyVotesResult" class="btn">Totale Verkiezingsuitslagen</RouterLink>
       </div>
