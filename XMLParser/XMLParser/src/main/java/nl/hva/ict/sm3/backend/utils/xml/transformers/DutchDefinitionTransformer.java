@@ -1,11 +1,14 @@
 package nl.hva.ict.sm3.backend.utils.xml.transformers;
 
-import nl.hva.ict.sm3.backend.model.*;
-//
+import java.util.Map;
+
+import nl.hva.ict.sm3.backend.model.Constituency;
+import nl.hva.ict.sm3.backend.model.Election;
+import nl.hva.ict.sm3.backend.model.Municipality;
+import nl.hva.ict.sm3.backend.model.National;
+import nl.hva.ict.sm3.backend.model.Party;
 import nl.hva.ict.sm3.backend.utils.xml.DefinitionTransformer;
 import nl.hva.ict.sm3.backend.utils.xml.TagAndAttributeNames;
-
-import java.util.Map;
 
 /**
  * Just prints to content of electionData to the standard output.>br/>
@@ -39,7 +42,6 @@ public class DutchDefinitionTransformer implements DefinitionTransformer, TagAnd
                     election.setNational(national);
                 }
             }
-
 
 
             case "KIESKRING" -> {
@@ -96,25 +98,29 @@ public class DutchDefinitionTransformer implements DefinitionTransformer, TagAnd
         }
     }
 
-
     @Override
     public void registerParty(Map<String, String> electionData) {
-        String appellation = electionData.get(TagAndAttributeNames.REGISTERED_APPELLATION);
+        // Try REGISTERED_NAME (votes files) and REGISTERED_PARTY (definition files)
+        final String partyName = electionData.get(REGISTERED_NAME) != null
+                ? electionData.get(REGISTERED_NAME)
+                : electionData.get(REGISTERED_PARTY);
 
+        if (partyName == null) {
+            System.err.println("Skipping party registration: no party name found in " + electionData);
+            return;
+        }
+
+        // Get where partyName matches registered name -- partyId = affiliationIdentifier
+        String partyIdStr = electionData.get(AFFILIATION_IDENTIFIER_ID);
+        long partyId = partyIdStr != null ? Long.parseLong(partyIdStr) : 0L;
+
+        // Check to avoid duplicates
         boolean exists = election.getParty().stream()
-                .anyMatch(p -> p.getName().equals(appellation));
+                .anyMatch(p -> p.getName() != null && p.getName().equals(partyName));
 
         if (!exists) {
-            Party party = new Party(appellation);
-            election.addParty(party);  // ✅ Use addParty() to set both sides
-        } else {
-            System.out.println("Party " + appellation + " already exists in election " + election.getId());
+            Party party = new Party(partyName, partyId, election);
+            election.addParty(party);
         }
     }
-
-
-    }
-
-
-
-
+}

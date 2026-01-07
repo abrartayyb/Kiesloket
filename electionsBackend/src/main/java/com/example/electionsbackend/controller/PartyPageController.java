@@ -1,6 +1,6 @@
 package com.example.electionsbackend.controller;
 
-import com.example.electionsbackend.model.Party;
+import com.example.electionsbackend.model.PartyInformation;
 import com.example.electionsbackend.service.serviceInterface.IPartyService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -17,28 +17,28 @@ public class PartyPageController {
 
     // GET all parties
     @GetMapping
-    public List<Party> getAllParties() {
+    public List<PartyInformation> getAllParties() {
         return partyService.getLatestParties();
     }
 
     // GET party by ID
     @GetMapping("/{id}")
-    public Party getPartyById(@PathVariable int id) {
+    public PartyInformation getPartyById(@PathVariable int id) {
         return partyService.getPartyById(id);
     }
 
     // POST new party
     @PostMapping
-    public Party createParty(@RequestBody Party party) {
-        return partyService.saveParty(party);
+    public PartyInformation createParty(@RequestBody PartyInformation partyInformation) {
+        return partyService.saveParty(partyInformation);
     }
 
     // PUT update party
     @PutMapping("/{id}")
-    public Party updateParty(@PathVariable int id, @RequestBody Party party) {
-        party.setPartyId(id);  // zet ID van path
-        partyService.updateParty(party);
-        return party;
+    public PartyInformation updateParty(@PathVariable int id, @RequestBody PartyInformation partyInformation) {
+        partyInformation.setPartyId(id);  // zet ID van path
+        partyService.updateParty(partyInformation);
+        return partyInformation;
     }
 
     // DELETE party

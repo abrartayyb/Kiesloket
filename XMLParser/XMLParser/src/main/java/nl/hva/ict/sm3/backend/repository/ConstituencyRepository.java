@@ -1,8 +1,7 @@
 package nl.hva.ict.sm3.backend.repository;
 
-import nl.hva.ict.sm3.backend.model.Constituency;
 import org.springframework.data.jpa.repository.JpaRepository;
+import nl.hva.ict.sm3.backend.model.Constituency;
 
-public interface ConstituencyRepository extends JpaRepository<Constituency,String> {
-
+public interface ConstituencyRepository extends JpaRepository<Constituency, String> {
 }

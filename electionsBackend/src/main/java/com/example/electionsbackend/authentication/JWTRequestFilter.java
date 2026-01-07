@@ -42,7 +42,10 @@ public class JWTRequestFilter extends OncePerRequestFilter {
                 requestPath.startsWith("/favicon") ||
                 requestPath.contains("/api/showPostPage") ||
                 requestPath.contains("/v3/api-docs") ||
-                requestPath.contains("/swagger-ui") ) {
+                requestPath.contains("/swagger-ui") ||
+                requestPath.contains("/api/partyResults") ||
+                requestPath.contains("/api/candidateResults")
+        ) {
             chain.doFilter(request, response);
             return;
         }
