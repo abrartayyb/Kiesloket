@@ -3,9 +3,9 @@ import { ref, onMounted, computed, watch } from 'vue'
 import PartyPieChart from '@/components/charts/PartyPieChart.vue'
 import PartyBarChart from '@/components/charts/PartyBarChart.vue'
 import CandidateBarChart from '@/components/charts/CandidateBarChart.vue'
-import { 
-  getPartyResults, 
-  getCandidateResults, 
+import {
+  getPartyResults,
+  getCandidateResults,
   getAvailableElections,
   getConstituencies,
   getMunicipalities,
@@ -52,7 +52,7 @@ const isLocationSelected = computed(() => {
 
 const loadLocations = async () => {
   if (!selectedElection.value) return
-  
+
   try {
     // Load locations based on data level
     if (dataLevel.value === 'constituency') {
@@ -121,7 +121,7 @@ const loadResults = async () => {
 const loadAvailableElections = async () => {
   try {
     availableElections.value = await getAvailableElections()
-    
+
     // Set the most recent election as default if available
     if (availableElections.value.length > 0) {
       selectedElection.value = availableElections.value[0].electionId
@@ -141,12 +141,12 @@ watch([selectedElection, dataLevel, location, resultType], () => {
 watch([selectedElection, dataLevel], () => {
   // Reset location when data level changes
   location.value = ''
-  
+
   // If switching to constituency level and candidate is selected, switch to party
   if (dataLevel.value === 'constituency' && resultType.value === 'candidate') {
     resultType.value = 'party'
   }
-  
+
   // Load locations for the new data level
   if (dataLevel.value !== 'national') {
     loadLocations()
@@ -155,19 +155,18 @@ watch([selectedElection, dataLevel], () => {
 
 onMounted(async () => {
   await loadAvailableElections()
-  // loadResults will be triggered by the watch on selectedElection
 })
 
 // Filter out uncounted and invalid votes for main display
 const validPartyResults = computed(() => {
-  return partyResults.value.filter(party => 
+  return partyResults.value.filter(party =>
     !party.rejectedReason && !party.uncountedReason
   )
 })
 
 // Get uncounted and invalid votes separately
 const specialVotes = computed(() => {
-  return partyResults.value.filter(party => 
+  return partyResults.value.filter(party =>
     party.rejectedReason || party.uncountedReason
   )
 })
@@ -178,7 +177,7 @@ const totalVotes = computed(() => {
 
 const topParty = computed(() => {
   if (validPartyResults.value.length === 0) return null
-  return validPartyResults.value.reduce((top, party) => 
+  return validPartyResults.value.reduce((top, party) =>
     party.totalPartyVotes > top.totalPartyVotes ? party : top
   )
 })
@@ -195,9 +194,9 @@ const topParty = computed(() => {
           <label for="election">Election:</label>
           <select id="election" v-model="selectedElection" :disabled="availableElections.length === 0">
             <option value="" disabled>{{ availableElections.length === 0 ? 'Loading elections...' : 'Select an election' }}</option>
-            <option 
-              v-for="election in availableElections" 
-              :key="election.electionId" 
+            <option
+              v-for="election in availableElections"
+              :key="election.electionId"
               :value="election.electionId"
             >
               {{ election.electionName }} ({{ new Date(election.electionDate).toLocaleDateString() }})
@@ -217,17 +216,17 @@ const topParty = computed(() => {
 
         <div class="control-group" v-if="dataLevel === 'constituency'">
           <label for="constituency">Constituency:</label>
-          <select 
-            id="constituency" 
+          <select
+            id="constituency"
             v-model="location"
             :disabled="availableConstituencies.length === 0"
           >
             <option value="" disabled>
               {{ availableConstituencies.length === 0 ? 'Loading constituencies...' : 'Select a constituency' }}
             </option>
-            <option 
-              v-for="constituency in availableConstituencies" 
-              :key="constituency.id" 
+            <option
+              v-for="constituency in availableConstituencies"
+              :key="constituency.id"
               :value="constituency.name"
             >
               {{ constituency.name }}
@@ -237,17 +236,17 @@ const topParty = computed(() => {
 
         <div class="control-group" v-if="dataLevel === 'municipality'">
           <label for="municipality">Municipality:</label>
-          <select 
-            id="municipality" 
+          <select
+            id="municipality"
             v-model="location"
             :disabled="availableMunicipalities.length === 0"
           >
             <option value="" disabled>
               {{ availableMunicipalities.length === 0 ? 'Loading municipalities...' : 'Select a municipality' }}
             </option>
-            <option 
-              v-for="municipality in availableMunicipalities" 
-              :key="municipality.id" 
+            <option
+              v-for="municipality in availableMunicipalities"
+              :key="municipality.id"
               :value="municipality.id"
             >
               {{ municipality.name }}
@@ -257,17 +256,17 @@ const topParty = computed(() => {
 
         <div class="control-group" v-if="dataLevel === 'pollingStation'">
           <label for="pollingStation">Polling Station:</label>
-          <select 
-            id="pollingStation" 
+          <select
+            id="pollingStation"
             v-model="location"
             :disabled="availablePollingStations.length === 0"
           >
             <option value="" disabled>
               {{ availablePollingStations.length === 0 ? 'Loading polling stations...' : 'Select a polling station' }}
             </option>
-            <option 
-              v-for="pollingStation in availablePollingStations" 
-              :key="pollingStation.name" 
+            <option
+              v-for="pollingStation in availablePollingStations"
+              :key="pollingStation.name"
               :value="pollingStation.name"
             >
               {{ pollingStation.name }}
@@ -294,16 +293,16 @@ const topParty = computed(() => {
         </div>
 
         <div class="control-group checkbox-group">
-          <input 
-            id="showPercentages" 
-            v-model="showPercentages" 
+          <input
+            id="showPercentages"
+            v-model="showPercentages"
             type="checkbox"
           />
           <label for="showPercentages">Show Percentages</label>
         </div>
 
-        <button 
-          class="refresh-btn" 
+        <button
+          class="refresh-btn"
           @click="loadResults"
           :disabled="loading"
         >
@@ -370,13 +369,13 @@ const topParty = computed(() => {
         <section v-if="resultType === 'party' && validPartyResults.length > 0" class="chart-section">
           <h2>Party Results</h2>
           <div class="chart-wrapper">
-            <PartyPieChart 
+            <PartyPieChart
               v-if="chartType === 'pie'"
               :data="validPartyResults"
               :title="`${selectedElection} - ${dataLevel} Party Results`"
               :show-percentages="showPercentages"
             />
-            <PartyBarChart 
+            <PartyBarChart
               v-else
               :data="validPartyResults"
               :title="`${selectedElection} - ${dataLevel} Party Results`"
@@ -390,7 +389,7 @@ const topParty = computed(() => {
         <section v-if="resultType === 'candidate' && candidateResults.length > 0" class="chart-section">
           <h2>Top Candidates (Top 20)</h2>
           <div class="chart-wrapper">
-            <CandidateBarChart 
+            <CandidateBarChart
               :data="candidateResults"
               :title="`${selectedElection} - Top Candidates`"
               :horizontal="true"
@@ -413,8 +412,8 @@ const topParty = computed(() => {
               </tr>
             </thead>
             <tbody>
-              <tr 
-                v-for="(party, index) in validPartyResults" 
+              <tr
+                v-for="(party, index) in validPartyResults"
                 :key="party.partyId"
                 :class="{ 'top-party': index === 0 }"
               >
@@ -423,8 +422,8 @@ const topParty = computed(() => {
                 <td>{{ party.totalPartyVotes.toLocaleString() }}</td>
                 <td>
                   <div class="percentage-bar">
-                    <div 
-                      class="percentage-fill" 
+                    <div
+                      class="percentage-fill"
                       :style="{ width: `${party.votePercentage}%` }"
                     ></div>
                     <span class="percentage-text">{{ party.votePercentage.toFixed(2) }}%</span>
@@ -436,7 +435,7 @@ const topParty = computed(() => {
           </table>
         </section>
 
-        <!-- Special Votes Section (Uncounted/Invalid/Blanco) -->
+        <!-- Special Votes (Uncounted/Invalid/Blanco) -->
         <section class="table-section special-votes-section" v-if="resultType === 'party' && specialVotes.length > 0">
           <h2>Other Votes (Rejected/Uncounted)</h2>
           <p class="section-note">These votes are excluded from the percentage calculations and charts above.</p>
@@ -450,8 +449,8 @@ const topParty = computed(() => {
               </tr>
             </thead>
             <tbody>
-              <tr 
-                v-for="vote in specialVotes" 
+              <tr
+                v-for="vote in specialVotes"
                 :key="vote.partyId"
                 class="special-vote-row"
               >
@@ -482,8 +481,8 @@ const topParty = computed(() => {
               </tr>
             </thead>
             <tbody>
-              <tr 
-                v-for="(candidate, index) in candidateResults" 
+              <tr
+                v-for="(candidate, index) in candidateResults"
                 :key="candidate.candidateId"
                 :class="{ 'top-party': index === 0 }"
               >
@@ -493,8 +492,8 @@ const topParty = computed(() => {
                 <td>{{ candidate.candidateVotes.toLocaleString() }}</td>
                 <td>
                   <div class="percentage-bar">
-                    <div 
-                      class="percentage-fill" 
+                    <div
+                      class="percentage-fill"
                       :style="{ width: `${candidate.votePercentage}%` }"
                     ></div>
                     <span class="percentage-text">{{ candidate.votePercentage.toFixed(2) }}%</span>

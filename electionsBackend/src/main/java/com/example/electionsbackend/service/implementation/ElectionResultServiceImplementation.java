@@ -95,7 +95,7 @@ public class ElectionResultServiceImplementation implements ElectionResultServic
     }
 
     /**
-     * Add the amount of votes where the candidates have the same party 
+     * Add the amount of votes where the candidates have the same party.
      * Party id and election id to get the name from the party table
      * Includes rejected and uncounted votes with their reasons as party names
      */
@@ -216,8 +216,6 @@ public class ElectionResultServiceImplementation implements ElectionResultServic
      *
      * @param electionId
      * @param dataLevel
-     * @param locationId
-     * @return
      */
     @Override
     public PagingResult<PartyResultDto> returnTotalPartyVotes(String electionId, DataLevel dataLevel, String location) {
@@ -275,8 +273,6 @@ public class ElectionResultServiceImplementation implements ElectionResultServic
      *
      * @param electionId
      * @param dataLevel
-     * @param locationId
-     * @return
      */
     @Override
     public PagingResult<CandidateResultsDto> returnCandidateVotes(String electionId, DataLevel dataLevel, String location) {

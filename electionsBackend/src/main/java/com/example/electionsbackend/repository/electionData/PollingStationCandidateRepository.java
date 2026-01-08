@@ -10,6 +10,5 @@ import com.example.electionsbackend.model.electionModels.PollingStationCandidate
 @Repository
 public interface PollingStationCandidateRepository extends JpaRepository<PollingStationCandidateVotes, Long> {
     List<PollingStationCandidateVotes> findByElectionId(String electionId);
-    List<PollingStationCandidateVotes> findByElectionIdAndId(String electionId, Long id);
     List<PollingStationCandidateVotes> findByElectionIdAndPollingStation(String electionId, String pollingStation);
 }

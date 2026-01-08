@@ -169,8 +169,6 @@ public class ElectionResultController {
             int pageSize = (size != null && size > 0) ? size : 10;
             paginationRequest.setSize(pageSize);
 
-            // Figure out what the sort field should be
-
             // Set and validate sort direction
             Sort.Direction sortDir = (direction != null) ? direction : Sort.Direction.DESC;
             paginationRequest.setDirection(sortDir);
@@ -218,8 +216,6 @@ public class ElectionResultController {
             // Set and validate page size
             int pageSize = (size != null && size > 0) ? size : 10;
             paginationRequest.setSize(pageSize);
-
-            // Figure out what the sort field should be
 
             // Set and validate sort direction
             Sort.Direction sortDir = (direction != null) ? direction : Sort.Direction.DESC;

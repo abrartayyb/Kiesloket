@@ -11,7 +11,5 @@ import com.example.electionsbackend.model.electionModels.ConstituencyVotes;
 public interface ConstituencyVotesRepository extends JpaRepository<ConstituencyVotes, Long> {
     List<ConstituencyVotes> findByElectionId(String electionId);
 
-    List<ConstituencyVotes> findByElectionIdAndId(String electionId, Long id);
-    
     List<ConstituencyVotes> findByElectionIdAndContestName(String electionId, String contestName);
 }
