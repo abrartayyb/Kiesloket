@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import {profileResponseDto} from '@/dto/response/profileResponseDto';
-import {profileRequestDto} from '@/dto/request/profileRequestDto';
 import {ref} from "vue";
 import {onMounted} from "vue";
 import {getProfilePage, updateProfilePage} from '@/service/profilePageService';
+import type { ProfileResponseDto } from '@/dto/response/profileResponseDto.ts'
 
-const profile = ref<profileResponseDto| null>(null);
+const profile = ref<ProfileResponseDto| null>(null);
 const newPassword= ref("");
 const editEmail= ref("");
 const isEditing = ref(false);

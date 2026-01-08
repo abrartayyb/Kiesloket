@@ -1,10 +1,10 @@
 //?: optional
-export interface profileResponseDto {
+export interface ProfileResponseDto {
   username: string;
   email: string;
   dateOfBirth: string;
   role: string;
   success?: boolean;
-  returnMessage?: string;
+  returnMessage: string;
 
 }
