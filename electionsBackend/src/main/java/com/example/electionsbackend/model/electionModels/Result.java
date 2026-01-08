@@ -1,10 +1,18 @@
 package com.example.electionsbackend.model.electionModels;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "result")
 public class Result {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
@@ -13,24 +21,25 @@ public class Result {
     private String lastName;
     private String localityName;
 
+    private String candidateId;
+    private String partyId;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "election_id")
     private Election election;
 
-    public Result(String partyName, String firstName, String lastName, String localityName) {
+    public Result(String partyName, String firstName, String lastName, String localityName, String candidateId,
+            String partyId, Election election) {
         this.partyName = partyName;
         this.firstName = firstName;
         this.lastName = lastName;
         this.localityName = localityName;
+        this.candidateId = candidateId;
+        this.partyId = partyId;
+        this.election = election;
     }
 
     public Result() {
-    }
-
-    public Result(String partyName) {
-    }
-
-    public Result(String firstName, String lastName, String localityName) {
     }
 
     public long getId() {
@@ -75,5 +84,21 @@ public class Result {
 
     public void setElection(Election election) {
         this.election = election;
+    }
+
+    public String getCandidateId() {
+        return candidateId;
+    }
+
+    public String getPartyId() {
+        return partyId;
+    }
+
+    public void setCandidateId(String candidateId) {
+        this.candidateId = candidateId;
+    }
+
+    public void setPartyId(String partyId) {
+        this.partyId = partyId;
     }
 }

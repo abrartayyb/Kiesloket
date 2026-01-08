@@ -12,7 +12,6 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-
 @Component
 public class JWTRequestFilter extends OncePerRequestFilter {
 
@@ -24,7 +23,7 @@ public class JWTRequestFilter extends OncePerRequestFilter {
 
     @Override
     public void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
-                                 FilterChain chain) throws IOException, ServletException {
+            FilterChain chain) throws IOException, ServletException {
         // Skip JWT validation for preflight requests
         if (request.getMethod().equals("OPTIONS")) {
             chain.doFilter(request, response);
@@ -32,20 +31,23 @@ public class JWTRequestFilter extends OncePerRequestFilter {
         }
         // Exception for JWT validation for the authentication endpoints (login, signup, logout)
         String requestPath = request.getRequestURI();
-        if (requestPath.contains("/authentication/logIn") ||
-                requestPath.contains("/authentication/signUp") ||
-                requestPath.contains("/authentication/logout") ||
-                requestPath.contains("/api/GetAllPost") ||
-                (requestPath.contains("/api/comments") && request.getMethod().equals("GET")) ||
-                requestPath.startsWith("/actuator") ||
-               requestPath.equals("/") ||
-                requestPath.startsWith("/favicon") ||
-                requestPath.contains("/api/showPostPage") ||
-                requestPath.contains("/v3/api-docs") ||
-                requestPath.contains("/swagger-ui") ||
-                requestPath.contains("/api/partyResults") ||
-                requestPath.contains("/api/candidateResults")
-        ) {
+        if (requestPath.contains("/authentication/logIn")
+                || requestPath.contains("/authentication/signUp")
+                || requestPath.contains("/authentication/logout")
+                || requestPath.contains("/api/GetAllPost")
+                || (requestPath.contains("/api/comments") && request.getMethod().equals("GET"))
+                || requestPath.startsWith("/actuator")
+                || requestPath.equals("/")
+                || requestPath.startsWith("/favicon")
+                || requestPath.contains("/api/showPostPage")
+                || requestPath.contains("/v3/api-docs")
+                || requestPath.contains("/swagger-ui")
+                || requestPath.contains("/api/partyResults")
+                || requestPath.contains("/api/candidateResults")
+                || requestPath.contains("/api/availableElections")
+                || requestPath.contains("/api/constituencies")
+                || requestPath.contains("/api/municipalities")
+                || requestPath.contains("/api/pollingStations")) {
             chain.doFilter(request, response);
             return;
         }

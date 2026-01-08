@@ -1,9 +1,12 @@
 package com.example.electionsbackend.model.electionModels;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Candidate {
@@ -20,6 +23,10 @@ public class Candidate {
     private String party;
     private String candidateId;
     private int candidateIdentifierId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "election_id")
+    private Election election;
 
     public Candidate(String firstName, String lastName, String initials, String namePrefix,
                      String gender, String locality, String party, String candidateId, int candidateIdentifierId) {
@@ -116,5 +123,13 @@ public class Candidate {
 
     public void setCandidateId(String candidateId) {
         this.candidateId = candidateId;
+    }
+
+    public Election getElection() {
+        return election;
+    }
+
+    public void setElection(Election election) {
+        this.election = election;
     }
 }

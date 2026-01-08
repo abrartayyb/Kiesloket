@@ -1,12 +1,14 @@
 package com.example.electionsbackend.repository.electionData;
 
-import com.example.electionsbackend.model.electionModels.ConstituencyVotes;
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
+import com.example.electionsbackend.model.electionModels.Constituency;
 
 @Repository
-public interface ConstituencyRepository extends JpaRepository<ConstituencyVotes, Long> {
-    List<ConstituencyVotes> findByElectionId(String electionId);
+public interface ConstituencyRepository extends JpaRepository<Constituency, Long> {
+    List<Constituency> findByElection_IdOrderByNameAsc(String electionId);
 }

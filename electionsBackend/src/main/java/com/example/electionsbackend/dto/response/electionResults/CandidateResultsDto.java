@@ -5,6 +5,8 @@ public class CandidateResultsDto {
     private String candidateName;
     private String party;
     private Long candidateVotes;
+    // Percentage of total candidate votes (0-100) within the current data level
+    private double votePercentage;
 
     public String getCandidateId() {
         return candidateId;
@@ -18,6 +20,10 @@ public class CandidateResultsDto {
 
     public String getParty() {
         return party;
+    }
+
+    public double getVotePercentage() {
+        return votePercentage;
     }
 
     public void setCandidateId(String candidateId) {
@@ -34,5 +40,9 @@ public class CandidateResultsDto {
 
     public void setParty(String party) {
         this.party = party;
+    }
+
+    public void setVotePercentage(double votePercentage) {
+        this.votePercentage = votePercentage;
     }
 }

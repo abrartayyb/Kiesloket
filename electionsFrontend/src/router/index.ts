@@ -60,7 +60,11 @@ const routes = [
     name: 'partyVotesResult',
     component: () => import('../views/PartyVotesResultView.vue'),
   },
-
+  {
+    path: '/results-visualization',
+    name: 'resultsVisualization',
+    component: () => import('../views/ElectionResultsVisualizationView.vue'),
+  },
   {
     path:'/profilePage',
     name: 'profilePage',

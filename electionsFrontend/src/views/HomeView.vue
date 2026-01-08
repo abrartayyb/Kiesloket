@@ -38,6 +38,7 @@ onMounted(async() =>{
         <RouterLink to="/forum" class="btn">Forum</RouterLink>
         <RouterLink to="/post" class="btn">Posten</RouterLink>
         <RouterLink to="/partyVotesResult" class="btn">Totale Verkiezingsuitslagen</RouterLink>
+        <RouterLink to="/results-visualization" class="btn">Results</RouterLink>
       </div>
     </div>
     <div class="top-three">

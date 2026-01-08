@@ -6,7 +6,7 @@ import com.example.electionsbackend.dto.response.electionResults.PartyResultDto;
 import com.example.electionsbackend.model.dataModel.PagingResult;
 
 public interface ElectionResultServiceInterface {
-    PagingResult<PartyResultDto> returnTotalPartyVotes(String electionId, DataLevel dataLevel);
+    PagingResult<PartyResultDto> returnTotalPartyVotes(String electionId, DataLevel dataLevel, String location);
 
-    PagingResult<CandidateResultsDto> returnCandidateVotes(String electionId, DataLevel dataLevel);
+    PagingResult<CandidateResultsDto> returnCandidateVotes(String electionId, DataLevel dataLevel, String location);
 }
